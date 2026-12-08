@@ -6,7 +6,7 @@ This repository is the home for the [Citrix Experience Insights (CEI)](https://w
 
 1. Select the Git branch that matches your installed CEI version.
 2. Clone this repository to your machine.
-3. Update the files in your [CEI configuration](https://docs.citrix.com/en-us/uberagent/current-release/planning/configuration-options)
+3. Update the files in your [CEI configuration](https://docs.citrix.com/us/en/citrix-experience-insights/current-release/planning/configuration-options.html)
    - Choose either the files from the `config` or the `config-dist` folder of this repository, depending on your CEI version (see [Folder Structure](#folder-structure)).
 
 ## Repository Structure
@@ -38,4 +38,4 @@ The configuration is uploaded to this repository at the end of each release cycl
 
 ## Help and Support
 
-Please see the [CEI documentation portal](https://docs.citrix.com/en-us/uberagent/current-release/) for docs, help and support options.
+Please see the [CEI documentation portal](https://docs.citrix.com/us/en/citrix-experience-insights/current-release.html) for docs, help and support options.
