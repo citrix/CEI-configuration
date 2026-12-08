@@ -1,0 +1,3991 @@
+{
+  "$defs": {
+    "application-mapping-ignored-process-entry": {
+      "additionalProperties": false,
+      "description": "List of regex patterns for processes to ignore in application lookup. An entry is a regex string, or a mapping with regex and an optional platform gate.",
+      "properties": {
+        "platform": {
+          "$ref": "#/$defs/platform"
+        },
+        "regex": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "regex"
+      ],
+      "type": "object"
+    },
+    "azure-event-hubs-configuration": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "not": {
+              "propertyNames": {
+                "const": "platform"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "id",
+              "namespace",
+              "hub-name",
+              "tenant-id",
+              "client-id",
+              "client-secret"
+            ]
+          }
+        }
+      ],
+      "description": "Azure Event Hubs credential and endpoint blocks. Referenced from receivers via azure-event-hubs-configuration-id.",
+      "properties": {
+        "authentication-url": {
+          "description": "Azure AD token endpoint URL.",
+          "format": "uri",
+          "minLength": 1,
+          "not": {
+            "pattern": "^[uU][aA][qQ][lL]\\((.+)\\)\\s*$",
+            "type": "string"
+          },
+          "type": "string"
+        },
+        "client-id": {
+          "description": "Azure AD application (client) ID.",
+          "not": {
+            "pattern": "^[uU][aA][qQ][lL]\\((.+)\\)\\s*$",
+            "type": "string"
+          },
+          "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
+          "type": "string"
+        },
+        "client-secret": {
+          "description": "Azure AD client secret.",
+          "minLength": 1,
+          "not": {
+            "pattern": "^[uU][aA][qQ][lL]\\((.+)\\)\\s*$",
+            "type": "string"
+          },
+          "pattern": "^(?![\\s\\S]*###UA_CREDENTIAL_)|^###UA_CREDENTIAL_(?:#{0,2}[^#])+###(?![\\s\\S])",
+          "type": "string"
+        },
+        "hub-name": {
+          "description": "Event Hub name.",
+          "minLength": 1,
+          "not": {
+            "pattern": "^[uU][aA][qQ][lL]\\((.+)\\)\\s*$",
+            "type": "string"
+          },
+          "type": "string"
+        },
+        "id": {
+          "anyOf": [
+            {
+              "description": "Unique identifier (GUID) for this configuration block.",
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
+              "type": "string"
+            },
+            {
+              "pattern": "^[uU][aA][qQ][lL]\\((.+)\\)\\s*$",
+              "type": "string"
+            }
+          ],
+          "description": "Unique identifier (GUID) for this configuration block."
+        },
+        "namespace": {
+          "anyOf": [
+            {
+              "description": "Event Hubs namespace.",
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "pattern": "^[uU][aA][qQ][lL]\\((.+)\\)\\s*$",
+              "type": "string"
+            }
+          ],
+          "description": "Event Hubs namespace."
+        },
+        "platform": {
+          "$ref": "#/$defs/platform",
+          "description": "Restrict this configuration to specific platforms."
+        },
+        "send-data-url": {
+          "description": "Event Hubs data plane endpoint URL.",
+          "format": "uri",
+          "minLength": 1,
+          "not": {
+            "pattern": "^[uU][aA][qQ][lL]\\((.+)\\)\\s*$",
+            "type": "string"
+          },
+          "type": "string"
+        },
+        "tenant-id": {
+          "description": "Azure AD tenant ID.",
+          "not": {
+            "pattern": "^[uU][aA][qQ][lL]\\((.+)\\)\\s*$",
+            "type": "string"
+          },
+          "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "browser-web-app-url-component-detail-entry": {
+      "additionalProperties": false,
+      "description": "Browser web app URL component detail configuration.",
+      "properties": {
+        "component": {
+          "description": "Component detail spec for URLs that match the entry's regex: host[:path[(depth)]][:query[(parameters)]], case-insensitive. path(2) keeps the first two path segments; query(id,page) keeps only the query parameters whose names match one of these comma-separated regular expressions. Two specs separated by ';' apply to tab URLs and to request URLs respectively.",
+          "minLength": 1,
+          "pattern": "^[hH][oO][sS][tT](?::[pP][aA][tT][hH](?:\\([0-9]+\\)?)?)?(?::[qQ][uU][eE][rR][yY](?:\\([^)]+\\)?)?)?(?:;[hH][oO][sS][tT](?::[pP][aA][tT][hH](?:\\([0-9]+\\)?)?)?(?::[qQ][uU][eE][rR][yY](?:\\([^)]+\\)?)?)?)?$",
+          "type": "string"
+        },
+        "platform": {
+          "$ref": "#/$defs/platform"
+        },
+        "regex": {
+          "description": "URL regex pattern.",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "regex",
+        "component"
+      ],
+      "type": "object"
+    },
+    "browser-web-app-url-filter-entry": {
+      "additionalProperties": false,
+      "description": "Filter for browser web app metrics and SessionFgBrowserActiveTabHost. URLs can be allowed or denied.",
+      "properties": {
+        "action": {
+          "description": "Filter action.",
+          "oneOf": [
+            {
+              "enum": [
+                "allow",
+                "deny"
+              ],
+              "type": "string"
+            },
+            {
+              "not": {
+                "pattern": "^(?:allow|deny)$"
+              },
+              "pattern": "^(?:[aA][lL][lL][oO][wW]|[dD][eE][nN][yY])$",
+              "type": "string"
+            }
+          ]
+        },
+        "platform": {
+          "$ref": "#/$defs/platform"
+        },
+        "regex": {
+          "description": "URL regex pattern.",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "regex",
+        "action"
+      ],
+      "type": "object"
+    },
+    "citrix-adc-config": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "collect-adc-information": {
+                "pattern": "^[mM][aA][cC][hH][iI][nN][eE][lL][iI][sS][tT]$",
+                "type": "string"
+              }
+            },
+            "required": [
+              "collect-adc-information"
+            ]
+          },
+          "then": {
+            "properties": {
+              "collect-adc-information-machines": {
+                "minItems": 1
+              }
+            },
+            "required": [
+              "collect-adc-information-machines"
+            ]
+          }
+        },
+        {
+          "if": {
+            "not": {
+              "propertyNames": {
+                "const": "platform"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "servers"
+            ]
+          }
+        }
+      ],
+      "description": "Citrix NetScaler / ADC configuration (Windows-only). One entry per ADC pair.",
+      "properties": {
+        "collect-adc-information": {
+          "description": "ADC information collection scope.",
+          "oneOf": [
+            {
+              "enum": [
+                "true",
+                "false",
+                "none",
+                "DDCOnly",
+                "MachineList"
+              ],
+              "type": "string"
+            },
+            {
+              "not": {
+                "pattern": "^(?:true|false|none|DDCOnly|MachineList)$"
+              },
+              "pattern": "^(?:[tT][rR][uU][eE]|[fF][aA][lL][sS][eE]|[nN][oO][nN][eE]|[dD][dD][cC][oO][nN][lL][yY]|[mM][aA][cC][hH][iI][nN][eE][lL][iI][sS][tT])$",
+              "type": "string"
+            },
+            {
+              "const": true,
+              "type": "boolean"
+            },
+            {
+              "const": false,
+              "type": "boolean"
+            }
+          ]
+        },
+        "collect-adc-information-machines": {
+          "description": "Machine list for ADC information collection (when scope is MachineList), one machine per entry.",
+          "items": {
+            "minLength": 1,
+            "pattern": "^[^,]*[^,\\t\\n\\v\\f\\r \\u0085\\u00A0\\u1680\\u180E\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000\\uFEFF][^,]*$",
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "https": {
+          "description": "Use HTTPS for NetScaler communication.",
+          "type": "boolean"
+        },
+        "password": {
+          "description": "NetScaler password.",
+          "pattern": "^(?![\\s\\S]*###UA_CREDENTIAL_)|^###UA_CREDENTIAL_(?:#{0,2}[^#])+###(?![\\s\\S])",
+          "type": "string"
+        },
+        "platform": {
+          "$ref": "#/$defs/platform",
+          "description": "Restrict to specific platforms."
+        },
+        "servers": {
+          "description": "The Citrix ADC (NetScaler) appliances of one HA pair (two entries) or one standalone appliance (one entry), as host names or IP addresses. The order does not matter: uberAgent asks each appliance for its HA state. Use one citrix-adc-configs entry for each pair.",
+          "oneOf": [
+            {
+              "minLength": 1,
+              "pattern": "^[^,;]*[^,;\\t\\n\\v\\f\\r \\u0085\\u00A0\\u1680\\u180E\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000\\uFEFF][^,;]*$",
+              "type": "string"
+            },
+            {
+              "items": {
+                "minLength": 1,
+                "pattern": "^[^,;]*[^,;\\t\\n\\v\\f\\r \\u0085\\u00A0\\u1680\\u180E\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000\\uFEFF][^,;]*$",
+                "type": "string"
+              },
+              "maxItems": 2,
+              "minItems": 1,
+              "type": "array"
+            }
+          ]
+        },
+        "username": {
+          "description": "NetScaler username.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "citrix-cloud-config": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "collect-citrix-cloud-information": {
+                "pattern": "^[mM][aA][cC][hH][iI][nN][eE][lL][iI][sS][tT]$",
+                "type": "string"
+              }
+            },
+            "required": [
+              "collect-citrix-cloud-information"
+            ]
+          },
+          "then": {
+            "properties": {
+              "collect-citrix-cloud-information-machines": {
+                "minItems": 1
+              }
+            },
+            "required": [
+              "collect-citrix-cloud-information-machines"
+            ]
+          }
+        },
+        {
+          "if": {
+            "not": {
+              "propertyNames": {
+                "const": "platform"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "customer-id",
+              "client-id",
+              "client-secret"
+            ]
+          }
+        }
+      ],
+      "description": "Citrix Cloud configuration (Windows-only).",
+      "properties": {
+        "api-endpoint": {
+          "description": "Citrix Cloud API endpoint URL.",
+          "type": "string"
+        },
+        "client-id": {
+          "description": "Citrix Cloud API client ID.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "client-secret": {
+          "description": "Citrix Cloud API client secret.",
+          "minLength": 1,
+          "pattern": "^(?![\\s\\S]*###UA_CREDENTIAL_)|^###UA_CREDENTIAL_(?:#{0,2}[^#])+###(?![\\s\\S])",
+          "type": "string"
+        },
+        "collect-citrix-cloud-information": {
+          "description": "Citrix Cloud information collection scope.",
+          "oneOf": [
+            {
+              "enum": [
+                "true",
+                "false",
+                "DDCOnly",
+                "MachineList"
+              ],
+              "type": "string"
+            },
+            {
+              "not": {
+                "pattern": "^(?:true|false|DDCOnly|MachineList)$"
+              },
+              "pattern": "^(?:[tT][rR][uU][eE]|[fF][aA][lL][sS][eE]|[dD][dD][cC][oO][nN][lL][yY]|[mM][aA][cC][hH][iI][nN][eE][lL][iI][sS][tT])$",
+              "type": "string"
+            },
+            {
+              "const": true,
+              "type": "boolean"
+            },
+            {
+              "const": false,
+              "type": "boolean"
+            }
+          ]
+        },
+        "collect-citrix-cloud-information-machines": {
+          "description": "Machine list for Citrix Cloud information collection, one machine per entry.",
+          "items": {
+            "minLength": 1,
+            "pattern": "^[^,]*[^,\\t\\n\\v\\f\\r \\u0085\\u00A0\\u1680\\u180E\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000\\uFEFF][^,]*$",
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "customer-id": {
+          "description": "Citrix Cloud customer ID.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "platform": {
+          "$ref": "#/$defs/platform",
+          "description": "Restrict to specific platforms."
+        }
+      },
+      "type": "object"
+    },
+    "configuration-settings": {
+      "additionalProperties": false,
+      "description": "Configuration management settings.",
+      "properties": {
+        "config-cache-poll-interval": {
+          "$ref": "#/$defs/duration",
+          "description": "Interval at which the configuration cache is polled for changes."
+        },
+        "config-change-restart-timeout": {
+          "$ref": "#/$defs/duration",
+          "description": "Delay before restarting the agent after a configuration change."
+        },
+        "license-cache-poll-interval": {
+          "$ref": "#/$defs/duration",
+          "description": "Interval at which the license cache is polled for changes."
+        },
+        "platform": {
+          "$ref": "#/$defs/platform"
+        },
+        "version": {
+          "description": "Configuration version identifier.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "duration": {
+      "description": "A duration value. A unit suffix is required: 'w' (weeks), 'd' (days), 'h' (hours), 'm' (minutes), 's' (seconds), 'ms' (milliseconds), in strictly descending order and each unit used at most once. Compound durations like '4m20s' are supported. A bare integer is rejected because its meaning would depend on the field's native unit; the sole exception is 0, which is unit-independent. Examples: '30s', '5m', '2h', '500ms', '1d', '1w', '1w2d3h', 0.",
+      "oneOf": [
+        {
+          "const": 0,
+          "type": "integer"
+        },
+        {
+          "pattern": "^(?=.)(([0-9]+w)?([0-9]+d)?([0-9]+h)?([0-9]+m)?([0-9]+s)?([0-9]+ms)?|0+)$",
+          "type": "string"
+        }
+      ]
+    },
+    "event-data-filter": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "action": {
+                "pattern": "^[cC][lL][eE][aA][rR]$",
+                "type": "string"
+              }
+            },
+            "required": [
+              "action"
+            ]
+          },
+          "then": {
+            "required": [
+              "field"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "action": {
+                "pattern": "^[aA][lL][lL][oO][wW]$",
+                "type": "string"
+              }
+            },
+            "required": [
+              "action"
+            ]
+          },
+          "then": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "field"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "action": {
+                "pattern": "^[dD][eE][nN][yY]$",
+                "type": "string"
+              }
+            },
+            "required": [
+              "action"
+            ]
+          },
+          "then": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "field"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "action": {
+                "pattern": "^[dD][eE][fF][eE][rR]$",
+                "type": "string"
+              }
+            },
+            "required": [
+              "action"
+            ]
+          },
+          "then": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "field"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "action": {
+                "oneOf": [
+                  {
+                    "enum": [
+                      "clear"
+                    ],
+                    "type": "string"
+                  },
+                  {
+                    "not": {
+                      "pattern": "^(?:clear)$"
+                    },
+                    "pattern": "^(?:[cC][lL][eE][aA][rR])$",
+                    "type": "string"
+                  }
+                ],
+                "pattern": "^(?:[cC][lL][eE][aA][rR])$"
+              }
+            },
+            "required": [
+              "action"
+            ]
+          },
+          "then": {
+            "required": [
+              "field"
+            ]
+          }
+        },
+        {
+          "if": {
+            "anyOf": [
+              {
+                "properties": {
+                  "action": {
+                    "oneOf": [
+                      {
+                        "enum": [
+                          "allow"
+                        ],
+                        "type": "string"
+                      },
+                      {
+                        "not": {
+                          "pattern": "^(?:allow)$"
+                        },
+                        "pattern": "^(?:[aA][lL][lL][oO][wW])$",
+                        "type": "string"
+                      }
+                    ],
+                    "pattern": "^(?:[aA][lL][lL][oO][wW])$"
+                  }
+                },
+                "required": [
+                  "action"
+                ]
+              },
+              {
+                "properties": {
+                  "action": {
+                    "oneOf": [
+                      {
+                        "enum": [
+                          "deny"
+                        ],
+                        "type": "string"
+                      },
+                      {
+                        "not": {
+                          "pattern": "^(?:deny)$"
+                        },
+                        "pattern": "^(?:[dD][eE][nN][yY])$",
+                        "type": "string"
+                      }
+                    ],
+                    "pattern": "^(?:[dD][eE][nN][yY])$"
+                  }
+                },
+                "required": [
+                  "action"
+                ]
+              },
+              {
+                "properties": {
+                  "action": {
+                    "oneOf": [
+                      {
+                        "enum": [
+                          "defer"
+                        ],
+                        "type": "string"
+                      },
+                      {
+                        "not": {
+                          "pattern": "^(?:defer)$"
+                        },
+                        "pattern": "^(?:[dD][eE][fF][eE][rR])$",
+                        "type": "string"
+                      }
+                    ],
+                    "pattern": "^(?:[dD][eE][fF][eE][rR])$"
+                  }
+                },
+                "required": [
+                  "action"
+                ]
+              }
+            ]
+          },
+          "then": {
+            "not": {
+              "required": [
+                "field"
+              ]
+            }
+          }
+        }
+      ],
+      "description": "Per-sourcetype event-shaping filters. Each entry drops, allows, redacts, or defers events whose payload matches a uAQL query.",
+      "properties": {
+        "action": {
+          "description": "Filter action: allow, deny, clear, or defer.",
+          "oneOf": [
+            {
+              "enum": [
+                "allow",
+                "deny",
+                "clear",
+                "defer"
+              ],
+              "type": "string"
+            },
+            {
+              "not": {
+                "pattern": "^(?:allow|deny|clear|defer)$"
+              },
+              "pattern": "^(?:[aA][lL][lL][oO][wW]|[dD][eE][nN][yY]|[cC][lL][eE][aA][rR]|[dD][eE][fF][eE][rR])$",
+              "type": "string"
+            }
+          ]
+        },
+        "comment": {
+          "description": "Optional human-readable comment.",
+          "type": "string"
+        },
+        "field": {
+          "description": "Field name to clear, or a list of field names. Required when action is 'clear'.",
+          "oneOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "items": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "minItems": 1,
+              "type": "array"
+            }
+          ]
+        },
+        "platform": {
+          "$ref": "#/$defs/platform",
+          "description": "Restrict this filter to specific platforms."
+        },
+        "query": {
+          "description": "uAQL query (required) that selects the events the action applies to; use true to match every event of the listed sourcetypes.",
+          "minLength": 1,
+          "type": [
+            "string",
+            "boolean"
+          ]
+        },
+        "sourcetypes": {
+          "description": "One or more sourcetypes this filter applies to.",
+          "oneOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "items": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "minItems": 1,
+              "type": "array"
+            }
+          ]
+        }
+      },
+      "required": [
+        "sourcetypes",
+        "action",
+        "query"
+      ],
+      "type": "object"
+    },
+    "event-log": {
+      "description": "Event log forwarding entries. Each entry configures platform-specific event log collection (Windows Event Log or macOS Unified Log).",
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "channel": {
+              "description": "Windows Event Log channel to subscribe to, e.g. Security or Application.",
+              "minLength": 1,
+              "type": "string"
+            },
+            "event-filter-xpaths": {
+              "description": "Additional XPath filter expressions applied to the channel subscription.",
+              "oneOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                }
+              ]
+            },
+            "event-ids": {
+              "description": "Restrict collection to these Windows event IDs.",
+              "oneOf": [
+                {
+                  "type": [
+                    "string",
+                    "integer"
+                  ]
+                },
+                {
+                  "items": {
+                    "type": [
+                      "string",
+                      "integer"
+                    ]
+                  },
+                  "type": "array"
+                }
+              ]
+            },
+            "levels": {
+              "description": "Restrict collection to events of these severity levels.",
+              "oneOf": [
+                {
+                  "oneOf": [
+                    {
+                      "enum": [
+                        "critical",
+                        "error",
+                        "warning",
+                        "information",
+                        "verbose"
+                      ],
+                      "type": "string"
+                    },
+                    {
+                      "not": {
+                        "pattern": "^(?:critical|error|warning|information|verbose)$"
+                      },
+                      "pattern": "^(?:[cC][rR][iI][tT][iI][cC][aA][lL]|[eE][rR][rR][oO][rR]|[wW][aA][rR][nN][iI][nN][gG]|[iI][nN][fF][oO][rR][mM][aA][tT][iI][oO][nN]|[vV][eE][rR][bB][oO][sS][eE])$",
+                      "type": "string"
+                    }
+                  ]
+                },
+                {
+                  "items": {
+                    "oneOf": [
+                      {
+                        "enum": [
+                          "critical",
+                          "error",
+                          "warning",
+                          "information",
+                          "verbose"
+                        ],
+                        "type": "string"
+                      },
+                      {
+                        "not": {
+                          "pattern": "^(?:critical|error|warning|information|verbose)$"
+                        },
+                        "pattern": "^(?:[cC][rR][iI][tT][iI][cC][aA][lL]|[eE][rR][rR][oO][rR]|[wW][aA][rR][nN][iI][nN][gG]|[iI][nN][fF][oO][rR][mM][aA][tT][iI][oO][nN]|[vV][eE][rR][bB][oO][sS][eE])$",
+                        "type": "string"
+                      }
+                    ]
+                  },
+                  "type": "array"
+                }
+              ]
+            },
+            "name": {
+              "description": "Event log name. Referenced from a timer's event-logs field.",
+              "minLength": 1,
+              "type": "string"
+            },
+            "platform": {
+              "oneOf": [
+                {
+                  "enum": [
+                    "windows"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "not": {
+                    "pattern": "^(?:windows)$"
+                  },
+                  "pattern": "^(?:[wW][iI][nN][dD][oO][wW][sS])$",
+                  "type": "string"
+                }
+              ],
+              "pattern": "^(?:[wW][iI][nN][dD][oO][wW][sS])$"
+            },
+            "providers": {
+              "description": "Restrict collection to events from these Windows event providers.",
+              "oneOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                }
+              ]
+            }
+          },
+          "required": [
+            "name",
+            "platform",
+            "channel"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "max-message-length-bytes": {
+              "description": "Truncate collected log messages to this many bytes.",
+              "maximum": 9223372036854775807,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "name": {
+              "description": "Event log name. Referenced from a timer's event-logs field.",
+              "minLength": 1,
+              "type": "string"
+            },
+            "platform": {
+              "oneOf": [
+                {
+                  "enum": [
+                    "macos"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "not": {
+                    "pattern": "^(?:macos)$"
+                  },
+                  "pattern": "^(?:[mM][aA][cC][oO][sS])$",
+                  "type": "string"
+                }
+              ],
+              "pattern": "^(?:[mM][aA][cC][oO][sS])$"
+            },
+            "predicate": {
+              "description": "macOS Unified Log predicate string.",
+              "minLength": 1,
+              "type": "string"
+            },
+            "rate-limit": {
+              "description": "Maximum number of messages collected per interval.",
+              "maximum": 9223372036854775807,
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "name",
+            "platform",
+            "predicate"
+          ],
+          "type": "object"
+        }
+      ],
+      "type": "object"
+    },
+    "event-trigger": {
+      "additionalProperties": false,
+      "description": "Event triggers that can additionally trigger timers on specific events (Windows only).",
+      "properties": {
+        "name": {
+          "description": "Event trigger name. Referenced by timers via the event-trigger field.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "platform": {
+          "$ref": "#/$defs/platform",
+          "description": "Restrict this event trigger to specific platforms."
+        },
+        "query": {
+          "description": "Optional uAQL filter query. The trigger fires only when the query matches.",
+          "type": [
+            "string",
+            "boolean"
+          ]
+        },
+        "types": {
+          "description": "Event types that fire this trigger.",
+          "oneOf": [
+            {
+              "oneOf": [
+                {
+                  "enum": [
+                    "user-logon",
+                    "session-connection-state-change",
+                    "session-roaming"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "not": {
+                    "pattern": "^(?:user-logon|session-connection-state-change|session-roaming)$"
+                  },
+                  "pattern": "^(?:[uU][sS][eE][rR]-[lL][oO][gG][oO][nN]|[sS][eE][sS][sS][iI][oO][nN]-[cC][oO][nN][nN][eE][cC][tT][iI][oO][nN]-[sS][tT][aA][tT][eE]-[cC][hH][aA][nN][gG][eE]|[sS][eE][sS][sS][iI][oO][nN]-[rR][oO][aA][mM][iI][nN][gG])$",
+                  "type": "string"
+                }
+              ]
+            },
+            {
+              "items": {
+                "oneOf": [
+                  {
+                    "enum": [
+                      "user-logon",
+                      "session-connection-state-change",
+                      "session-roaming"
+                    ],
+                    "type": "string"
+                  },
+                  {
+                    "not": {
+                      "pattern": "^(?:user-logon|session-connection-state-change|session-roaming)$"
+                    },
+                    "pattern": "^(?:[uU][sS][eE][rR]-[lL][oO][gG][oO][nN]|[sS][eE][sS][sS][iI][oO][nN]-[cC][oO][nN][nN][eE][cC][tT][iI][oO][nN]-[sS][tT][aA][tT][eE]-[cC][hH][aA][nN][gG][eE]|[sS][eE][sS][sS][iI][oO][nN]-[rR][oO][aA][mM][iI][nN][gG])$",
+                    "type": "string"
+                  }
+                ]
+              },
+              "minItems": 1,
+              "type": "array"
+            }
+          ]
+        }
+      },
+      "required": [
+        "name",
+        "types"
+      ],
+      "type": "object"
+    },
+    "filesystem-monitoring": {
+      "additionalProperties": false,
+      "description": "Filesystem monitoring settings (ESA).",
+      "properties": {
+        "enable-bypass-io": {
+          "description": "Allow Windows BypassIO for filesystem monitoring. When disabled, uberAgentFilter blocks BypassIO requests so that file events keep being reported. Applies to Windows only.",
+          "type": "boolean"
+        },
+        "enabled": {
+          "description": "Enable filesystem monitoring.",
+          "type": "boolean"
+        },
+        "hotplug": {
+          "description": "Monitor hotplug filesystem events.",
+          "type": "boolean"
+        },
+        "monitor": {
+          "description": "Filesystem object types to monitor.",
+          "oneOf": [
+            {
+              "oneOf": [
+                {
+                  "enum": [
+                    "disks",
+                    "network-shares",
+                    "named-pipes",
+                    "mailslots"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "not": {
+                    "pattern": "^(?:disks|network-shares|named-pipes|mailslots)$"
+                  },
+                  "pattern": "^(?:[dD][iI][sS][kK][sS]|[nN][eE][tT][wW][oO][rR][kK]-[sS][hH][aA][rR][eE][sS]|[nN][aA][mM][eE][dD]-[pP][iI][pP][eE][sS]|[mM][aA][iI][lL][sS][lL][oO][tT][sS])$",
+                  "type": "string"
+                }
+              ]
+            },
+            {
+              "items": {
+                "oneOf": [
+                  {
+                    "enum": [
+                      "disks",
+                      "network-shares",
+                      "named-pipes",
+                      "mailslots"
+                    ],
+                    "type": "string"
+                  },
+                  {
+                    "not": {
+                      "pattern": "^(?:disks|network-shares|named-pipes|mailslots)$"
+                    },
+                    "pattern": "^(?:[dD][iI][sS][kK][sS]|[nN][eE][tT][wW][oO][rR][kK]-[sS][hH][aA][rR][eE][sS]|[nN][aA][mM][eE][dD]-[pP][iI][pP][eE][sS]|[mM][aA][iI][lL][sS][lL][oO][tT][sS])$",
+                    "type": "string"
+                  }
+                ]
+              },
+              "type": "array"
+            }
+          ]
+        },
+        "platform": {
+          "$ref": "#/$defs/platform"
+        },
+        "queue-priority": {
+          "description": "Scheduling priority of the macOS filesystem event queue. Defaults to background (QOS_CLASS_BACKGROUND). Use default (QOS_CLASS_DEFAULT) or higher to reduce event loss under CPU load. Requires an agent restart. Applies to macOS only.",
+          "oneOf": [
+            {
+              "enum": [
+                "background",
+                "utility",
+                "default",
+                "user-initiated",
+                "user-interactive"
+              ],
+              "type": "string"
+            },
+            {
+              "not": {
+                "pattern": "^(?:background|utility|default|user-initiated|user-interactive)$"
+              },
+              "pattern": "^(?:[bB][aA][cC][kK][gG][rR][oO][uU][nN][dD]|[uU][tT][iI][lL][iI][tT][yY]|[dD][eE][fF][aA][uU][lL][tT]|[uU][sS][eE][rR]-[iI][nN][iI][tT][iI][aA][tT][eE][dD]|[uU][sS][eE][rR]-[iI][nN][tT][eE][rR][aA][cC][tT][iI][vV][eE])$",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "ignore-logon-monitoring-process-entry": {
+      "additionalProperties": false,
+      "description": "List of process name patterns to ignore during logon monitoring (Windows-only). An entry is a regex string, or a mapping with regex and an optional platform gate.",
+      "properties": {
+        "platform": {
+          "$ref": "#/$defs/platform"
+        },
+        "regex": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "regex"
+      ],
+      "type": "object"
+    },
+    "include-entry": {
+      "additionalProperties": false,
+      "description": "Additional configuration files to include. Replaces the legacy @ConfigInclude directive.",
+      "properties": {
+        "path": {
+          "description": "Path to the configuration file to include.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "platform": {
+          "$ref": "#/$defs/platform",
+          "description": "Restrict this include to specific platforms."
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "type": "object"
+    },
+    "miscellaneous": {
+      "additionalProperties": false,
+      "description": "General agent settings and implementation-defined flags.",
+      "patternProperties": {
+        "^no-telemetry$(?![\\s\\S])": {
+          "type": "boolean"
+        },
+        "^telemetry-staging$(?![\\s\\S])": {
+          "type": "boolean"
+        }
+      },
+      "properties": {
+        "browser-data-collection": {
+          "description": "Enable or disable data collection of uberAgent's browser extensions.",
+          "oneOf": [
+            {
+              "enum": [
+                "do-nothing",
+                "enable",
+                "disable"
+              ],
+              "type": "string"
+            },
+            {
+              "not": {
+                "pattern": "^(?:do-nothing|enable|disable)$"
+              },
+              "pattern": "^(?:[dD][oO]-[nN][oO][tT][hH][iI][nN][gG]|[eE][nN][aA][bB][lL][eE]|[dD][iI][sS][aA][bB][lL][eE])$",
+              "type": "string"
+            }
+          ]
+        },
+        "citrix-monitor-odata-protocol": {
+          "description": "Protocol uberAgent uses for the Citrix Monitor Service OData API on a Delivery Controller. Set this to https on a site hardened to HTTPS-only. Applies to Windows only.",
+          "oneOf": [
+            {
+              "enum": [
+                "http",
+                "https"
+              ],
+              "type": "string"
+            },
+            {
+              "not": {
+                "pattern": "^(?:http|https)$"
+              },
+              "pattern": "^(?:[hH][tT][tT][pP]|[hH][tT][tT][pP][sS])$",
+              "type": "string"
+            }
+          ]
+        },
+        "config-flags": {
+          "additionalProperties": false,
+          "description": "Implementation-defined flags. Boolean flags default to false; parameterized flags are typed.",
+          "properties": {
+            "app-name-is-app-id": {
+              "type": "boolean"
+            },
+            "azure-event-hubs-max-event-size-kb": {
+              "maximum": 9223372036854775807,
+              "minimum": 10,
+              "type": "integer"
+            },
+            "boot-detail-timeout": {
+              "$ref": "#/$defs/duration"
+            },
+            "citrix-odata-api-maximum-attempts": {
+              "maximum": 9223372036854775807,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "citrix-sdk-max-record-count": {
+              "maximum": 9223372036854775807,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "credential-store-service-name": {
+              "type": "string"
+            },
+            "disable-browser-integrity-check": {
+              "type": "boolean"
+            },
+            "disable-citrix-nsap-integrity-check": {
+              "description": "Applies to Windows only.",
+              "type": "boolean"
+            },
+            "disable-set-file-permissions-on-exec": {
+              "type": "boolean"
+            },
+            "disable-user-input-delay": {
+              "type": "boolean"
+            },
+            "enable-system-log": {
+              "type": "boolean"
+            },
+            "force-citrix-metrics-determination": {
+              "type": "boolean"
+            },
+            "http-redirect-restrictions-disabled": {
+              "type": "boolean"
+            },
+            "ie-ignore-frames": {
+              "description": "Applies to Windows only.",
+              "type": "boolean"
+            },
+            "internal-script-timeout": {
+              "$ref": "#/$defs/duration"
+            },
+            "lock-enter-max-wait": {
+              "$ref": "#/$defs/duration"
+            },
+            "lock-held-max-wait": {
+              "$ref": "#/$defs/duration"
+            },
+            "max-libraries-batch-size": {
+              "maximum": 4294967295,
+              "minimum": 100,
+              "type": "integer"
+            },
+            "max-library-event-queue-size": {
+              "maximum": 9223372036854775807,
+              "minimum": 100,
+              "type": "integer"
+            },
+            "max-process-batch-size": {
+              "maximum": 4294967295,
+              "minimum": 100,
+              "type": "integer"
+            },
+            "max-process-event-queue-size": {
+              "maximum": 9223372036854775807,
+              "minimum": 100,
+              "type": "integer"
+            },
+            "max-registry-event-queue-size": {
+              "maximum": 9223372036854775807,
+              "minimum": 100,
+              "type": "integer"
+            },
+            "max-thread-event-queue-size": {
+              "maximum": 9223372036854775807,
+              "minimum": 100,
+              "type": "integer"
+            },
+            "network-communication-timeout": {
+              "$ref": "#/$defs/duration"
+            },
+            "network-driver-maximum-connection-limit": {
+              "description": "Applies to Windows only.",
+              "maximum": 65535,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "no-gateway-check": {
+              "type": "boolean"
+            },
+            "no-interpreted-vm": {
+              "type": "boolean"
+            },
+            "poq-send-wait-delay": {
+              "$ref": "#/$defs/duration"
+            },
+            "poq-timeout": {
+              "$ref": "#/$defs/duration"
+            },
+            "reg-data-max-length": {
+              "description": "Maximum registry value data length in bytes. The agent rounds an odd value down to the next even number.",
+              "maximum": 18446744073709551615,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "reg-mon-svc-debug-output": {
+              "type": "boolean"
+            },
+            "registry-events-cache-size": {
+              "description": "Applies to Windows only.",
+              "maximum": 18446744073709551615,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "registry-events-cache-ttl": {
+              "$ref": "#/$defs/duration",
+              "description": "Applies to Windows only."
+            },
+            "session-helper-query-delay": {
+              "$ref": "#/$defs/duration"
+            },
+            "tls-revocation-checks-best-effort": {
+              "description": "Best-effort TLS certificate revocation checks (Windows).",
+              "type": "boolean"
+            },
+            "tls-revocation-checks-disabled": {
+              "description": "Disable TLS certificate revocation checks (Windows).",
+              "type": "boolean"
+            },
+            "tls-verify-host-disabled": {
+              "type": "boolean"
+            },
+            "tls-verify-peer-disabled": {
+              "type": "boolean"
+            },
+            "trace-locking": {
+              "type": "boolean"
+            },
+            "trace-log-filter-expression": {
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "debug-mode": {
+          "description": "When enabled, uberAgent's log file is more verbose.",
+          "type": "boolean"
+        },
+        "encrypt-user-names": {
+          "description": "Obfuscate user and domain names in the agent before sending.",
+          "type": "boolean"
+        },
+        "license-file-path": {
+          "description": "Path to a directory where uberAgent searches for license files. Supports environment variable expansion.",
+          "type": "string"
+        },
+        "log-file-count": {
+          "description": "Number of log files to keep (current + historical). When exceeded, the oldest log file is deleted.",
+          "maximum": 4294967295,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "platform": {
+          "$ref": "#/$defs/platform"
+        },
+        "register-ie-addon": {
+          "description": "Register or deregister uberAgent's Internet Explorer add-on through the service. Applies to Windows only.",
+          "oneOf": [
+            {
+              "enum": [
+                "do-nothing",
+                "register",
+                "deregister"
+              ],
+              "type": "string"
+            },
+            {
+              "not": {
+                "pattern": "^(?:do-nothing|register|deregister)$"
+              },
+              "pattern": "^(?:[dD][oO]-[nN][oO][tT][hH][iI][nN][gG]|[rR][eE][gG][iI][sS][tT][eE][rR]|[dD][eE][rR][eE][gG][iI][sS][tT][eE][rR])$",
+              "type": "string"
+            }
+          ]
+        },
+        "registry-monitoring": {
+          "description": "Enable registry monitoring. Requires ESA and Threat Detection Engine. Applies to Windows only.",
+          "type": "boolean"
+        },
+        "remote-thread-monitoring": {
+          "description": "Enable remote thread monitoring. Requires ESA and Threat Detection Engine. Applies to Windows only.",
+          "type": "boolean"
+        },
+        "wmi-provider": {
+          "description": "Specifies the WMI query provider. Applies to Windows only.",
+          "oneOf": [
+            {
+              "enum": [
+                "powershell",
+                "uberAgent"
+              ],
+              "type": "string"
+            },
+            {
+              "not": {
+                "pattern": "^(?:powershell|uberAgent)$"
+              },
+              "pattern": "^(?:[pP][oO][wW][eE][rR][sS][hH][eE][lL][lL]|[uU][bB][eE][rR][aA][gG][eE][nN][tT])$",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "network-target-performance-process-config": {
+      "additionalProperties": false,
+      "description": "Network target performance process-level configuration.",
+      "properties": {
+        "ignore-loopback-traffic": {
+          "description": "Ignore loopback traffic.",
+          "type": "boolean"
+        },
+        "ignore-low-activity": {
+          "description": "Ignore processes with low network activity.",
+          "type": "boolean"
+        },
+        "key": {
+          "description": "Grouping key: process-id or process-name (the aliases id and name are accepted, case-insensitive).",
+          "oneOf": [
+            {
+              "enum": [
+                "process-id",
+                "process-name"
+              ],
+              "type": "string"
+            },
+            {
+              "not": {
+                "pattern": "^(?:process-id|process-name)$"
+              },
+              "pattern": "^(?:[pP][rR][oO][cC][eE][sS][sS]-[iI][dD]|[pP][rR][oO][cC][eE][sS][sS]-[nN][aA][mM][eE]|[iI][dD]|[nN][aA][mM][eE])$",
+              "type": "string"
+            }
+          ]
+        },
+        "network-driver-enabled": {
+          "description": "Enable network driver for this process. Applies to Windows only.",
+          "type": "boolean"
+        },
+        "network-driver-legacy-api": {
+          "description": "Use legacy network driver API. Applies to Windows only.",
+          "type": "boolean"
+        },
+        "platform": {
+          "$ref": "#/$defs/platform"
+        },
+        "test-compare-network-driver-and-etw": {
+          "description": "Compare network driver and ETW data (diagnostic). Applies to Windows only.",
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "nutanix-frame": {
+      "additionalProperties": false,
+      "description": "Nutanix Frame virtual desktop integration settings.",
+      "properties": {
+        "enable-integration": {
+          "description": "Enable Nutanix Frame integration.",
+          "type": "boolean"
+        },
+        "frame-agent-detection-path": {
+          "description": "Registry key below HKLM whose presence tells the agent that the Frame agent is installed (default SOFTWARE\\Nutanix\\Frame\\FGA).",
+          "type": "string"
+        },
+        "platform": {
+          "$ref": "#/$defs/platform"
+        }
+      },
+      "type": "object"
+    },
+    "on-demand": {
+      "additionalProperties": false,
+      "description": "On-demand metrics configuration. Metrics collected outside periodic timer intervals.",
+      "properties": {
+        "platform": {
+          "$ref": "#/$defs/platform"
+        },
+        "receivers": {
+          "description": "Receivers for on-demand metric results.",
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          ]
+        },
+        "ua-metrics": {
+          "description": "Metrics to collect on demand.",
+          "oneOf": [
+            {
+              "$ref": "#/$defs/on-demand-ua-metric-name"
+            },
+            {
+              "items": {
+                "$ref": "#/$defs/on-demand-ua-metric-name"
+              },
+              "type": "array"
+            }
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "on-demand-ua-metric-name": {
+      "description": "A valid uberAgent on-demand metric name.",
+      "oneOf": [
+        {
+          "const": "ApplicationErrors",
+          "description": "Detects application crashes, hangs, and error events"
+        },
+        {
+          "const": "ApplicationUIDelay",
+          "description": "Detects application UI unresponsiveness and input delays"
+        },
+        {
+          "const": "BootDetail",
+          "description": "Computer startup duration and phase timing breakdown"
+        },
+        {
+          "const": "LogonDetail",
+          "description": "User logon timing, group policies, and process performance data"
+        },
+        {
+          "const": "LogonProcesses",
+          "description": "Process performance and I/O during user logon"
+        },
+        {
+          "const": "OutlookPerformanceEvents",
+          "description": "Outlook plugin load duration and performance metrics"
+        },
+        {
+          "const": "ScheduledTaskMonitoring",
+          "description": "Scheduled task configuration, triggers, and actions (ESA)"
+        },
+        {
+          "const": "SessionProfile",
+          "description": "User session profile information and attributes"
+        },
+        {
+          "const": "ShutdownDetail",
+          "description": "Computer shutdown duration and phase timing breakdown"
+        },
+        {
+          "const": "StandbyDetail",
+          "description": "Standby/resume timing, wake sources, and duration metrics"
+        }
+      ],
+      "type": "string"
+    },
+    "platform": {
+      "description": "Platform restriction. A single platform string or a list of platforms. Omit for all platforms.",
+      "oneOf": [
+        {
+          "oneOf": [
+            {
+              "enum": [
+                "windows",
+                "macos",
+                "linux"
+              ],
+              "type": "string"
+            },
+            {
+              "not": {
+                "pattern": "^(?:windows|macos|linux)$"
+              },
+              "pattern": "^(?:[wW][iI][nN][dD][oO][wW][sS]|[mM][aA][cC][oO][sS]|[lL][iI][nN][uU][xX])$",
+              "type": "string"
+            }
+          ],
+          "pattern": "^(?:[wW][iI][nN][dD][oO][wW][sS]|[mM][aA][cC][oO][sS]|[lL][iI][nN][uU][xX])$"
+        },
+        {
+          "items": {
+            "oneOf": [
+              {
+                "enum": [
+                  "windows",
+                  "macos",
+                  "linux"
+                ],
+                "type": "string"
+              },
+              {
+                "not": {
+                  "pattern": "^(?:windows|macos|linux)$"
+                },
+                "pattern": "^(?:[wW][iI][nN][dD][oO][wW][sS]|[mM][aA][cC][oO][sS]|[lL][iI][nN][uU][xX])$",
+                "type": "string"
+              }
+            ],
+            "pattern": "^(?:[wW][iI][nN][dD][oO][wW][sS]|[mM][aA][cC][oO][sS]|[lL][iI][nN][uU][xX])$"
+          },
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true
+        }
+      ]
+    },
+    "process-detail-send-commandline-entry": {
+      "additionalProperties": false,
+      "description": "Optionally add the command line to the ProcessDetail metrics. Use allow/deny lists to control which processes include command lines.",
+      "properties": {
+        "action": {
+          "description": "Filter action.",
+          "oneOf": [
+            {
+              "enum": [
+                "allow",
+                "deny"
+              ],
+              "type": "string"
+            },
+            {
+              "not": {
+                "pattern": "^(?:allow|deny)$"
+              },
+              "pattern": "^(?:[aA][lL][lL][oO][wW]|[dD][eE][nN][yY])$",
+              "type": "string"
+            }
+          ]
+        },
+        "platform": {
+          "$ref": "#/$defs/platform"
+        },
+        "regex": {
+          "description": "Process name regex pattern.",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "regex",
+        "action"
+      ],
+      "type": "object"
+    },
+    "process-startup-duration-wait-interval-override": {
+      "additionalProperties": false,
+      "description": "Override the default wait intervals for process startup duration measurement.",
+      "properties": {
+        "dll-load-wait-duration-global": {
+          "$ref": "#/$defs/duration",
+          "description": "Global DLL load wait duration override."
+        },
+        "iops-dropoff-duration-global": {
+          "$ref": "#/$defs/duration",
+          "description": "Global IOPS dropoff duration override."
+        },
+        "per-process": {
+          "description": "Per-process wait interval overrides.",
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "dll-load-wait-duration": {
+                "$ref": "#/$defs/duration",
+                "description": "DLL load wait duration for this process."
+              },
+              "executable": {
+                "description": "Executable name for the per-process override.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "executable",
+              "dll-load-wait-duration"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "platform": {
+          "$ref": "#/$defs/platform"
+        }
+      },
+      "type": "object"
+    },
+    "process-startup-settings": {
+      "additionalProperties": false,
+      "description": "Process startup monitoring and hashing settings (ESA).",
+      "properties": {
+        "authenticode-cache-max-size": {
+          "description": "Maximum entries in the Authenticode cache. Applies to Windows only.",
+          "maximum": 2000000,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "authenticode-image-types": {
+          "description": "Image types for Authenticode validation. Applies to Windows only.",
+          "oneOf": [
+            {
+              "enum": [
+                "processes",
+                "libraries",
+                "processes-and-libraries"
+              ],
+              "type": "string"
+            },
+            {
+              "not": {
+                "pattern": "^(?:processes|libraries|processes-and-libraries)$"
+              },
+              "pattern": "^(?:[pP][rR][oO][cC][eE][sS][sS][eE][sS]|[lL][iI][bB][rR][aA][rR][iI][eE][sS]|[pP][rR][oO][cC][eE][sS][sS][eE][sS]-[aA][nN][dD]-[lL][iI][bB][rR][aA][rR][iI][eE][sS])$",
+              "type": "string"
+            }
+          ]
+        },
+        "enable-authenticode": {
+          "description": "Validate Authenticode signatures (Windows only). Applies to Windows only.",
+          "type": "boolean"
+        },
+        "enable-blocked-execs": {
+          "description": "Detect blocked executable launches. Applies to macOS only.",
+          "type": "boolean"
+        },
+        "enable-calculate-hash": {
+          "description": "Calculate file hashes for process images. Applies to Windows only.",
+          "type": "boolean"
+        },
+        "enable-cd-hash": {
+          "description": "Calculate code directory hashes. Applies to macOS only.",
+          "type": "boolean"
+        },
+        "enable-extended-info": {
+          "description": "Collect extended process startup information.",
+          "type": "boolean"
+        },
+        "enable-process-tampering": {
+          "description": "Detect process tampering (Windows only). Applies to Windows only.",
+          "type": "boolean"
+        },
+        "hash-algorithm": {
+          "description": "Hash algorithm for process image hashing, or a list of algorithms to compute together. Applies to Windows only.",
+          "oneOf": [
+            {
+              "oneOf": [
+                {
+                  "enum": [
+                    "sha-1",
+                    "sha-256",
+                    "md5",
+                    "imphash"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "not": {
+                    "pattern": "^(?:sha-1|sha-256|md5|imphash)$"
+                  },
+                  "pattern": "^(?:[sS][hH][aA]-1|[sS][hH][aA]-256|[mM][dD]5|[iI][mM][pP][hH][aA][sS][hH])$",
+                  "type": "string"
+                }
+              ]
+            },
+            {
+              "items": {
+                "oneOf": [
+                  {
+                    "enum": [
+                      "sha-1",
+                      "sha-256",
+                      "md5",
+                      "imphash"
+                    ],
+                    "type": "string"
+                  },
+                  {
+                    "not": {
+                      "pattern": "^(?:sha-1|sha-256|md5|imphash)$"
+                    },
+                    "pattern": "^(?:[sS][hH][aA]-1|[sS][hH][aA]-256|[mM][dD]5|[iI][mM][pP][hH][aA][sS][hH])$",
+                    "type": "string"
+                  }
+                ]
+              },
+              "minItems": 1,
+              "type": "array"
+            }
+          ]
+        },
+        "hash-image-types": {
+          "description": "Image types to hash. Applies to Windows only.",
+          "oneOf": [
+            {
+              "enum": [
+                "processes",
+                "libraries",
+                "processes-and-libraries"
+              ],
+              "type": "string"
+            },
+            {
+              "not": {
+                "pattern": "^(?:processes|libraries|processes-and-libraries)$"
+              },
+              "pattern": "^(?:[pP][rR][oO][cC][eE][sS][sS][eE][sS]|[lL][iI][bB][rR][aA][rR][iI][eE][sS]|[pP][rR][oO][cC][eE][sS][sS][eE][sS]-[aA][nN][dD]-[lL][iI][bB][rR][aA][rR][iI][eE][sS])$",
+              "type": "string"
+            }
+          ]
+        },
+        "hashes-cache-max-size": {
+          "description": "Maximum number of entries in the hash cache. Applies to Windows only.",
+          "maximum": 2000000,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "platform": {
+          "$ref": "#/$defs/platform"
+        }
+      },
+      "type": "object"
+    },
+    "process-to-application-mapping-entry": {
+      "additionalProperties": false,
+      "description": "Override uberAgent's automatic application identification. Each entry maps a regex pattern (matched against the full executable path) to an application name.",
+      "properties": {
+        "name": {
+          "description": "Application name to assign to matching processes.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "platform": {
+          "$ref": "#/$defs/platform"
+        },
+        "regex": {
+          "description": "Regex pattern matched against the full executable path.",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "regex",
+        "name"
+      ],
+      "type": "object"
+    },
+    "product-components": {
+      "additionalProperties": false,
+      "description": "Product component toggles.",
+      "properties": {
+        "enable-esa": {
+          "description": "Enable the Endpoint Security Analytics (ESA) component. ESA requires UXM.",
+          "type": "boolean"
+        },
+        "platform": {
+          "$ref": "#/$defs/platform"
+        }
+      },
+      "type": "object"
+    },
+    "proxy": {
+      "additionalProperties": false,
+      "description": "Proxy settings for receiver communication.",
+      "properties": {
+        "honor-environment-proxy": {
+          "description": "Honor proxy settings from environment variables when no configured proxy route matches (all platforms).",
+          "type": "boolean"
+        },
+        "platform": {
+          "$ref": "#/$defs/platform"
+        }
+      },
+      "type": "object"
+    },
+    "proxy-credential": {
+      "additionalProperties": false,
+      "description": "Proxy authentication credentials. Each entry maps a proxy endpoint to a credential (plaintext, XOR/Base64, or platform credential store reference).",
+      "properties": {
+        "credential": {
+          "description": "Proxy credential (plaintext, XOR/Base64, or credential store reference).",
+          "minLength": 1,
+          "pattern": "^(?![\\s\\S]*###UA_CREDENTIAL_)|^###UA_CREDENTIAL_(?:#{0,2}[^#])+###(?![\\s\\S])",
+          "type": "string"
+        },
+        "platform": {
+          "$ref": "#/$defs/platform",
+          "description": "Restrict this credential to specific platforms."
+        },
+        "proxy": {
+          "description": "Proxy endpoint this credential applies to.",
+          "minLength": 1,
+          "pattern": "^(?![\\s\\S]*://)[^:]*[^:\\t\\n\\v\\f\\r ]|^(?:(?!://)[\\s\\S])*://[^:]*[^:\\t\\n\\v\\f\\r ]",
+          "type": "string"
+        }
+      },
+      "required": [
+        "proxy",
+        "credential"
+      ],
+      "type": "object"
+    },
+    "proxy-route": {
+      "additionalProperties": false,
+      "description": "Proxy routing rules. Each entry maps a hostname regex to a proxy endpoint. Evaluated in declaration order; first match wins.",
+      "properties": {
+        "host-pattern": {
+          "description": "Hostname regex pattern to match.",
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "platform": {
+          "$ref": "#/$defs/platform",
+          "description": "Restrict this route to specific platforms."
+        },
+        "proxy": {
+          "description": "Proxy endpoint in host:port format.",
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        }
+      },
+      "required": [
+        "host-pattern",
+        "proxy"
+      ],
+      "type": "object"
+    },
+    "receiver": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "pattern": "^[aA][zZ][uU][rR][eE]-[eE][vV][eE][nN][tT]-[hH][uU][bB][sS]$",
+                "type": "string"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "required": [
+              "azure-event-hubs-configuration-id"
+            ]
+          }
+        }
+      ],
+      "description": "Data receivers. uberAgent sends data to each configured receiver. Override per timer with the timer-level 'receivers' field.",
+      "properties": {
+        "azure-event-hubs-configuration-id": {
+          "description": "Reference to an azure-event-hubs-configurations entry by its id GUID.",
+          "not": {
+            "pattern": "^[uU][aA][qQ][lL]\\((.+)\\)\\s*$",
+            "type": "string"
+          },
+          "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
+          "type": "string"
+        },
+        "elastic-ingest-pipeline": {
+          "description": "Elasticsearch ingest pipeline name.",
+          "not": {
+            "pattern": "^[uU][aA][qQ][lL]\\((.+)\\)\\s*$",
+            "type": "string"
+          },
+          "type": "string"
+        },
+        "enable-extended-info": {
+          "description": "Send extended event information to this receiver. Overrides the global process-startup-settings enable-extended-info for this receiver only.",
+          "type": "boolean"
+        },
+        "etw-provider-guid": {
+          "description": "ETW provider GUID for the ETW receiver type.",
+          "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
+          "type": "string"
+        },
+        "host": {
+          "anyOf": [
+            {
+              "description": "Override the host field value sent to the receiver.",
+              "type": "string"
+            },
+            {
+              "pattern": "^[uU][aA][qQ][lL]\\((.+)\\)\\s*$",
+              "type": "string"
+            }
+          ],
+          "description": "Override the host field value sent to the receiver."
+        },
+        "index": {
+          "anyOf": [
+            {
+              "description": "Destination index name (Splunk or Elasticsearch).",
+              "type": "string"
+            },
+            {
+              "pattern": "^[uU][aA][qQ][lL]\\((.+)\\)\\s*$",
+              "type": "string"
+            }
+          ],
+          "description": "Destination index name (Splunk or Elasticsearch)."
+        },
+        "kafka-topic-name": {
+          "description": "Kafka topic name for the receiver.",
+          "pattern": "^[uU][aA][qQ][lL]\\((.+)\\)\\s*$",
+          "type": "string"
+        },
+        "max-event-length-bytes": {
+          "description": "Optional event-length override in bytes. Splunk's effective default is 10000 bytes when unset; 0 disables the limit. Valid range: 0..4294967295 bytes. Other receiver types accept but ignore the option. Configuration-only; this setting is not enforced at runtime.",
+          "maximum": 4294967295,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "max-events-per-send-operation": {
+          "description": "Maximum events per send operation.",
+          "maximum": 4294967295,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "max-queue-size-ram-mb": {
+          "description": "Maximum RAM queue size in megabytes.",
+          "maximum": 17592186044415,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "name": {
+          "description": "A human-readable name for this receiver. Used to reference the receiver from timers.",
+          "type": "string"
+        },
+        "persistent-output-queue": {
+          "additionalProperties": false,
+          "description": "Persistent output queue settings for this receiver.",
+          "properties": {
+            "backend": {
+              "description": "POQ backend implementation.",
+              "oneOf": [
+                {
+                  "enum": [
+                    "SQLite",
+                    "Off"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "not": {
+                    "pattern": "^(?:SQLite|Off)$"
+                  },
+                  "pattern": "^(?:[sS][qQ][lL][iI][tT][eE]|[oO][fF][fF])$",
+                  "type": "string"
+                }
+              ]
+            },
+            "error-handling": {
+              "description": "Error handling strategy for the POQ.",
+              "oneOf": [
+                {
+                  "enum": [
+                    "None",
+                    "IgnoreFile",
+                    "StopReceiver",
+                    "Shutdown"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "not": {
+                    "pattern": "^(?:None|IgnoreFile|StopReceiver|Shutdown)$"
+                  },
+                  "pattern": "^(?:[nN][oO][nN][eE]|[iI][gG][nN][oO][rR][eE][fF][iI][lL][eE]|[sS][tT][oO][pP][rR][eE][cC][eE][iI][vV][eE][rR]|[sS][hH][uU][tT][dD][oO][wW][nN])$",
+                  "type": "string"
+                }
+              ]
+            },
+            "max-age": {
+              "$ref": "#/$defs/duration",
+              "description": "Maximum age of events in the POQ before discard."
+            },
+            "max-in-memory-bulk-operations": {
+              "description": "Maximum number of in-memory bulk operations for the POQ.",
+              "maximum": 4294967295,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "max-size-mb": {
+              "description": "Maximum size of the POQ in megabytes.",
+              "maximum": 4294967295,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "next-send-attempt": {
+              "$ref": "#/$defs/duration",
+              "description": "Delay before retrying a failed send operation."
+            },
+            "path-linux": {
+              "description": "POQ storage path on Linux.",
+              "not": {
+                "pattern": "^[uU][aA][qQ][lL]\\((.+)\\)\\s*$",
+                "type": "string"
+              },
+              "type": "string"
+            },
+            "path-macos": {
+              "description": "POQ storage path on macOS.",
+              "not": {
+                "pattern": "^[uU][aA][qQ][lL]\\((.+)\\)\\s*$",
+                "type": "string"
+              },
+              "type": "string"
+            },
+            "path-windows": {
+              "description": "POQ storage path on Windows.",
+              "not": {
+                "pattern": "^[uU][aA][qQ][lL]\\((.+)\\)\\s*$",
+                "type": "string"
+              },
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "platform": {
+          "$ref": "#/$defs/platform"
+        },
+        "rest-token": {
+          "description": "Splunk HEC authentication token (splunk-http) or Log Analytics workspace key (azure-monitor).",
+          "not": {
+            "pattern": "^[uU][aA][qQ][lL]\\((.+)\\)\\s*$",
+            "type": "string"
+          },
+          "pattern": "^(?![\\s\\S]*###UA_CREDENTIAL_)|^###UA_CREDENTIAL_(?:#{0,2}[^#])+###(?![\\s\\S])",
+          "type": "string"
+        },
+        "servers": {
+          "description": "One or more server endpoints: host:port for splunk-tcp, an http:// or https:// URL for splunk-http, elasticsearch, kafka and azure-monitor. Use an array for failover or load distribution.",
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          ]
+        },
+        "source": {
+          "anyOf": [
+            {
+              "description": "Override the source field value sent to the receiver.",
+              "type": "string"
+            },
+            {
+              "pattern": "^[uU][aA][qQ][lL]\\((.+)\\)\\s*$",
+              "type": "string"
+            }
+          ],
+          "description": "Override the source field value sent to the receiver."
+        },
+        "tls-client-certificate": {
+          "description": "Path to TLS client certificate (PEM on macOS/Linux, thumbprint on Windows).",
+          "not": {
+            "pattern": "^[uU][aA][qQ][lL]\\((.+)\\)\\s*$",
+            "type": "string"
+          },
+          "pattern": "^(?![\\s\\S]*###UA_CREDENTIAL_)|^###UA_CREDENTIAL_(?:#{0,2}[^#])+###(?![\\s\\S])",
+          "type": "string"
+        },
+        "type": {
+          "description": "The backend this receiver sends to, including its network protocol where there is a choice. Splunk offers both, so pick splunk-tcp or splunk-http; every other backend has exactly one transport.",
+          "oneOf": [
+            {
+              "enum": [
+                "splunk-tcp",
+                "splunk-http",
+                "elasticsearch",
+                "kafka",
+                "azure-event-hubs",
+                "uaes",
+                "etw",
+                "azure-monitor"
+              ],
+              "type": "string"
+            },
+            {
+              "not": {
+                "pattern": "^(?:splunk-tcp|splunk-http|elasticsearch|kafka|azure-event-hubs|uaes|etw|azure-monitor)$"
+              },
+              "pattern": "^(?:[sS][pP][lL][uU][nN][kK]-[tT][cC][pP]|[sS][pP][lL][uU][nN][kK]-[hH][tT][tT][pP]|[eE][lL][aA][sS][tT][iI][cC][sS][eE][aA][rR][cC][hH]|[kK][aA][fF][kK][aA]|[aA][zZ][uU][rR][eE]-[eE][vV][eE][nN][tT]-[hH][uU][bB][sS]|[uU][aA][eE][sS]|[eE][tT][wW]|[aA][zZ][uU][rR][eE]-[mM][oO][nN][iI][tT][oO][rR])$",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "type": "object"
+    },
+    "remote-configuration": {
+      "additionalProperties": false,
+      "description": "macOS/Linux remote-configuration descriptor only (uberAgent-remote-config-macOS.yaml or uberAgent-remote-config-linux.yaml); a main configuration ignores it. Windows uses the registry-based central configuration instead.",
+      "properties": {
+        "config-file-path": {
+          "description": "Path to the remote configuration file.",
+          "type": "string"
+        },
+        "platform": {
+          "$ref": "#/$defs/platform"
+        }
+      },
+      "type": "object"
+    },
+    "script-interpreter": {
+      "additionalProperties": false,
+      "description": "Script interpreter definitions for Security & Compliance Inventory test execution. Each entry maps a name to an executable and an argv template.",
+      "properties": {
+        "args-template": {
+          "description": "Argument template for the interpreter's command line. Use ###UA_SCRIPT### as the placeholder for the script path.",
+          "type": "string"
+        },
+        "executable": {
+          "description": "Path to the interpreter executable.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "name": {
+          "description": "Interpreter name. Referenced from security-inventory-test entries.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "platform": {
+          "$ref": "#/$defs/platform",
+          "description": "Restrict to specific platforms."
+        }
+      },
+      "required": [
+        "name",
+        "executable"
+      ],
+      "type": "object"
+    },
+    "security-inventory-test": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "not": {
+              "propertyNames": {
+                "const": "platform"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "script-id",
+              "script-commandline"
+            ]
+          }
+        },
+        {
+          "if": {
+            "allOf": [
+              {
+                "anyOf": [
+                  {
+                    "not": {
+                      "required": [
+                        "platform"
+                      ]
+                    }
+                  },
+                  {
+                    "properties": {
+                      "platform": {
+                        "anyOf": [
+                          {
+                            "pattern": "^[wW][iI][nN][dD][oO][wW][sS]$",
+                            "type": "string"
+                          },
+                          {
+                            "contains": {
+                              "pattern": "^[wW][iI][nN][dD][oO][wW][sS]$",
+                              "type": "string"
+                            },
+                            "type": "array"
+                          }
+                        ]
+                      }
+                    }
+                  }
+                ]
+              }
+            ],
+            "properties": {
+              "integrity-level": {
+                "pattern": "^[\\t\\n\\v\\f\\r ]*[lL][oO][wW][\\t\\n\\v\\f\\r ]*(?:[+-]|$)",
+                "type": "string"
+              },
+              "script-context": {
+                "pattern": "^[uU][sS][eE][rR]-[sS][eE][sS][sS][iI][oO][nN]-[aA][sS]-[uU][sS][eE][rR]$",
+                "type": "string"
+              }
+            },
+            "required": [
+              "script-context",
+              "integrity-level"
+            ]
+          },
+          "then": {
+            "properties": {
+              "integrity-level": false
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "platform": {
+                "anyOf": [
+                  {
+                    "pattern": "^(?:[mM][aA][cC][oO][sS]|[lL][iI][nN][uU][xX])$",
+                    "type": "string"
+                  },
+                  {
+                    "items": {
+                      "pattern": "^(?:[mM][aA][cC][oO][sS]|[lL][iI][nN][uU][xX])$",
+                      "type": "string"
+                    },
+                    "type": "array"
+                  }
+                ]
+              },
+              "script-context": {
+                "pattern": "^(?:[sS][eE][sS][sS][iI][oO][nN]-0-[aA][sS]-[sS][yY][sS][tT][eE][mM]|[uU][sS][eE][rR]-[sS][eE][sS][sS][iI][oO][nN]-[aA][sS]-[sS][yY][sS][tT][eE][mM]|[uU][sS][eE][rR]-[sS][eE][sS][sS][iI][oO][nN]-[aA][sS]-[uU][sS][eE][rR])$",
+                "type": "string"
+              }
+            },
+            "required": [
+              "script-context",
+              "platform"
+            ]
+          },
+          "then": {
+            "properties": {
+              "script-context": false
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "platform": {
+                "anyOf": [
+                  {
+                    "pattern": "^(?:[wW][iI][nN][dD][oO][wW][sS])$",
+                    "type": "string"
+                  },
+                  {
+                    "items": {
+                      "pattern": "^(?:[wW][iI][nN][dD][oO][wW][sS])$",
+                      "type": "string"
+                    },
+                    "type": "array"
+                  }
+                ]
+              },
+              "script-context": {
+                "pattern": "^(?:[rR][oO][oO][tT]|[uU][sS][eE][rR])$",
+                "type": "string"
+              }
+            },
+            "required": [
+              "script-context",
+              "platform"
+            ]
+          },
+          "then": {
+            "properties": {
+              "script-context": false
+            }
+          }
+        }
+      ],
+      "description": "Security & Compliance Inventory test definitions.",
+      "properties": {
+        "category": {
+          "description": "Test category.",
+          "type": "string"
+        },
+        "integrity-level": {
+          "description": "Required integrity level (Windows only).",
+          "pattern": "^([lL][oO][wW]|[mM][eE][dD][iI][uU][mM]|[hH][iI][gG][hH])(?:\\s*[+-]\\s*[A-Za-z]+(?:=[0-9]+)?)*$",
+          "type": "string"
+        },
+        "interpreter": {
+          "description": "Script interpreter name.",
+          "type": "string"
+        },
+        "name": {
+          "description": "Test name.",
+          "type": "string"
+        },
+        "output-format": {
+          "description": "Expected output format.",
+          "oneOf": [
+            {
+              "enum": [
+                "json",
+                "kv"
+              ],
+              "type": "string"
+            },
+            {
+              "not": {
+                "pattern": "^(?:json|kv)$"
+              },
+              "pattern": "^(?:[jJ][sS][oO][nN]|[kK][vV])$",
+              "type": "string"
+            }
+          ]
+        },
+        "platform": {
+          "$ref": "#/$defs/platform",
+          "description": "Restrict to specific platforms."
+        },
+        "script-commandline": {
+          "description": "Script command line.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "script-context": {
+          "description": "Execution context. Windows: session-0-as-system, user-session-as-system, user-session-as-user. macOS and Linux: root, user.",
+          "oneOf": [
+            {
+              "enum": [
+                "session-0-as-system",
+                "user-session-as-system",
+                "user-session-as-user",
+                "root",
+                "user"
+              ],
+              "type": "string"
+            },
+            {
+              "not": {
+                "pattern": "^(?:session-0-as-system|user-session-as-system|user-session-as-user|root|user)$"
+              },
+              "pattern": "^(?:[sS][eE][sS][sS][iI][oO][nN]-0-[aA][sS]-[sS][yY][sS][tT][eE][mM]|[uU][sS][eE][rR]-[sS][eE][sS][sS][iI][oO][nN]-[aA][sS]-[sS][yY][sS][tT][eE][mM]|[uU][sS][eE][rR]-[sS][eE][sS][sS][iI][oO][nN]-[aA][sS]-[uU][sS][eE][rR]|[rR][oO][oO][tT]|[uU][sS][eE][rR])$",
+              "type": "string"
+            }
+          ]
+        },
+        "script-id": {
+          "description": "Script identifier.",
+          "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
+          "type": "string"
+        },
+        "script-timeout": {
+          "$ref": "#/$defs/duration",
+          "description": "Maximum script execution time."
+        }
+      },
+      "type": "object"
+    },
+    "session-detail-config": {
+      "additionalProperties": false,
+      "description": "Session detail metric configuration.",
+      "properties": {
+        "platform": {
+          "$ref": "#/$defs/platform"
+        },
+        "session-fg-window-title-max-length": {
+          "description": "Maximum number of characters of the foreground window title to include in SessionDetail; 0 sends no window title.",
+          "maximum": 2147483647,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "threat-detection-expression": {
+      "additionalProperties": false,
+      "description": "Reusable named uAQL functions referenced from threat-detection-rules and other expressions (ESA only).",
+      "properties": {
+        "name": {
+          "description": "Expression name. Referenced from detection rules.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "platform": {
+          "$ref": "#/$defs/platform",
+          "description": "Restrict this expression to specific platforms."
+        },
+        "query": {
+          "description": "uAQL expression body.",
+          "minLength": 1,
+          "type": [
+            "string",
+            "boolean"
+          ]
+        }
+      },
+      "required": [
+        "name",
+        "query"
+      ],
+      "type": "object"
+    },
+    "threat-detection-rule": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "anyOf": [
+            {
+              "required": [
+                "event-type"
+              ]
+            },
+            {
+              "required": [
+                "event-types"
+              ]
+            }
+          ]
+        },
+        {
+          "else": {
+            "properties": {
+              "hive": false
+            }
+          },
+          "if": {
+            "anyOf": [
+              {
+                "properties": {
+                  "event-type": {
+                    "pattern": "^[rR][eE][gG]",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "event-type"
+                ]
+              },
+              {
+                "properties": {
+                  "event-types": {
+                    "anyOf": [
+                      {
+                        "pattern": "^[rR][eE][gG]",
+                        "type": "string"
+                      },
+                      {
+                        "contains": {
+                          "pattern": "^[rR][eE][gG]",
+                          "type": "string"
+                        },
+                        "type": "array"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "event-types"
+                ]
+              }
+            ]
+          },
+          "then": {
+            "required": [
+              "hive"
+            ]
+          }
+        }
+      ],
+      "description": "Threat detection engine rules. Each entry is a uAQL-based detection over a specific event type (ESA only).",
+      "properties": {
+        "annotation": {
+          "description": "Human-readable annotation for triggered detections.",
+          "type": [
+            "string",
+            "object",
+            "array"
+          ]
+        },
+        "event-type": {
+          "description": "Primary event type this rule detects.",
+          "oneOf": [
+            {
+              "enum": [
+                "Process.Start",
+                "ProcessStart",
+                "Process.Stop",
+                "ProcessStop",
+                "Image.Load",
+                "ImageLoad",
+                "Net.Connect",
+                "NetConnect",
+                "Net.Receive",
+                "NetReceive",
+                "Net.Reconnect",
+                "NetReconnect",
+                "Net.Retransmit",
+                "NetRetransmit",
+                "Net.Send",
+                "NetSend",
+                "Net.Any",
+                "NetAny",
+                "Reg.Key.Create",
+                "Reg.Value.Write",
+                "Reg.Delete",
+                "Reg.Key.Delete",
+                "Reg.Value.Delete",
+                "Reg.Key.SecurityChange",
+                "Reg.Key.Rename",
+                "Reg.Key.SetInformation",
+                "Reg.Key.Load",
+                "Reg.Key.Unload",
+                "Reg.Key.Restore",
+                "Reg.Key.Save",
+                "Reg.Key.Replace",
+                "Reg.Any",
+                "Reg_Key_Create",
+                "Reg_Value_Write",
+                "Reg_Delete",
+                "Reg_Key_Delete",
+                "Reg_Value_Delete",
+                "Reg_Key_SecurityChange",
+                "Reg_Key_Rename",
+                "Reg_Key_SetInformation",
+                "Reg_Key_Load",
+                "Reg_Key_Unload",
+                "Reg_Key_Restore",
+                "Reg_Key_Save",
+                "Reg_Key_Replace",
+                "Reg_Any",
+                "Dns.Query",
+                "Process.CreateRemoteThread",
+                "Process.TamperingEvent",
+                "File.ChangeCreationTime",
+                "File.RawAccessRead",
+                "File.Create",
+                "File.CreateStream",
+                "File.PipeCreate",
+                "File.PipeConnected",
+                "File.Delete",
+                "File.Rename",
+                "File.Write",
+                "File.Read",
+                "File.SecurityChange",
+                "Driver.Load",
+                "DriverLoad"
+              ],
+              "type": "string"
+            },
+            {
+              "not": {
+                "pattern": "^(?:Process\\.Start|ProcessStart|Process\\.Stop|ProcessStop|Image\\.Load|ImageLoad|Net\\.Connect|NetConnect|Net\\.Receive|NetReceive|Net\\.Reconnect|NetReconnect|Net\\.Retransmit|NetRetransmit|Net\\.Send|NetSend|Net\\.Any|NetAny|Reg\\.Key\\.Create|Reg\\.Value\\.Write|Reg\\.Delete|Reg\\.Key\\.Delete|Reg\\.Value\\.Delete|Reg\\.Key\\.SecurityChange|Reg\\.Key\\.Rename|Reg\\.Key\\.SetInformation|Reg\\.Key\\.Load|Reg\\.Key\\.Unload|Reg\\.Key\\.Restore|Reg\\.Key\\.Save|Reg\\.Key\\.Replace|Reg\\.Any|Reg_Key_Create|Reg_Value_Write|Reg_Delete|Reg_Key_Delete|Reg_Value_Delete|Reg_Key_SecurityChange|Reg_Key_Rename|Reg_Key_SetInformation|Reg_Key_Load|Reg_Key_Unload|Reg_Key_Restore|Reg_Key_Save|Reg_Key_Replace|Reg_Any|Dns\\.Query|Process\\.CreateRemoteThread|Process\\.TamperingEvent|File\\.ChangeCreationTime|File\\.RawAccessRead|File\\.Create|File\\.CreateStream|File\\.PipeCreate|File\\.PipeConnected|File\\.Delete|File\\.Rename|File\\.Write|File\\.Read|File\\.SecurityChange|Driver\\.Load|DriverLoad)$"
+              },
+              "pattern": "^(?:[pP][rR][oO][cC][eE][sS][sS]\\.[sS][tT][aA][rR][tT]|[pP][rR][oO][cC][eE][sS][sS][sS][tT][aA][rR][tT]|[pP][rR][oO][cC][eE][sS][sS]\\.[sS][tT][oO][pP]|[pP][rR][oO][cC][eE][sS][sS][sS][tT][oO][pP]|[iI][mM][aA][gG][eE]\\.[lL][oO][aA][dD]|[iI][mM][aA][gG][eE][lL][oO][aA][dD]|[nN][eE][tT]\\.[cC][oO][nN][nN][eE][cC][tT]|[nN][eE][tT][cC][oO][nN][nN][eE][cC][tT]|[nN][eE][tT]\\.[rR][eE][cC][eE][iI][vV][eE]|[nN][eE][tT][rR][eE][cC][eE][iI][vV][eE]|[nN][eE][tT]\\.[rR][eE][cC][oO][nN][nN][eE][cC][tT]|[nN][eE][tT][rR][eE][cC][oO][nN][nN][eE][cC][tT]|[nN][eE][tT]\\.[rR][eE][tT][rR][aA][nN][sS][mM][iI][tT]|[nN][eE][tT][rR][eE][tT][rR][aA][nN][sS][mM][iI][tT]|[nN][eE][tT]\\.[sS][eE][nN][dD]|[nN][eE][tT][sS][eE][nN][dD]|[nN][eE][tT]\\.[aA][nN][yY]|[nN][eE][tT][aA][nN][yY]|[rR][eE][gG]\\.[kK][eE][yY]\\.[cC][rR][eE][aA][tT][eE]|[rR][eE][gG]\\.[vV][aA][lL][uU][eE]\\.[wW][rR][iI][tT][eE]|[rR][eE][gG]\\.[dD][eE][lL][eE][tT][eE]|[rR][eE][gG]\\.[kK][eE][yY]\\.[dD][eE][lL][eE][tT][eE]|[rR][eE][gG]\\.[vV][aA][lL][uU][eE]\\.[dD][eE][lL][eE][tT][eE]|[rR][eE][gG]\\.[kK][eE][yY]\\.[sS][eE][cC][uU][rR][iI][tT][yY][cC][hH][aA][nN][gG][eE]|[rR][eE][gG]\\.[kK][eE][yY]\\.[rR][eE][nN][aA][mM][eE]|[rR][eE][gG]\\.[kK][eE][yY]\\.[sS][eE][tT][iI][nN][fF][oO][rR][mM][aA][tT][iI][oO][nN]|[rR][eE][gG]\\.[kK][eE][yY]\\.[lL][oO][aA][dD]|[rR][eE][gG]\\.[kK][eE][yY]\\.[uU][nN][lL][oO][aA][dD]|[rR][eE][gG]\\.[kK][eE][yY]\\.[rR][eE][sS][tT][oO][rR][eE]|[rR][eE][gG]\\.[kK][eE][yY]\\.[sS][aA][vV][eE]|[rR][eE][gG]\\.[kK][eE][yY]\\.[rR][eE][pP][lL][aA][cC][eE]|[rR][eE][gG]\\.[aA][nN][yY]|[rR][eE][gG]_[kK][eE][yY]_[cC][rR][eE][aA][tT][eE]|[rR][eE][gG]_[vV][aA][lL][uU][eE]_[wW][rR][iI][tT][eE]|[rR][eE][gG]_[dD][eE][lL][eE][tT][eE]|[rR][eE][gG]_[kK][eE][yY]_[dD][eE][lL][eE][tT][eE]|[rR][eE][gG]_[vV][aA][lL][uU][eE]_[dD][eE][lL][eE][tT][eE]|[rR][eE][gG]_[kK][eE][yY]_[sS][eE][cC][uU][rR][iI][tT][yY][cC][hH][aA][nN][gG][eE]|[rR][eE][gG]_[kK][eE][yY]_[rR][eE][nN][aA][mM][eE]|[rR][eE][gG]_[kK][eE][yY]_[sS][eE][tT][iI][nN][fF][oO][rR][mM][aA][tT][iI][oO][nN]|[rR][eE][gG]_[kK][eE][yY]_[lL][oO][aA][dD]|[rR][eE][gG]_[kK][eE][yY]_[uU][nN][lL][oO][aA][dD]|[rR][eE][gG]_[kK][eE][yY]_[rR][eE][sS][tT][oO][rR][eE]|[rR][eE][gG]_[kK][eE][yY]_[sS][aA][vV][eE]|[rR][eE][gG]_[kK][eE][yY]_[rR][eE][pP][lL][aA][cC][eE]|[rR][eE][gG]_[aA][nN][yY]|[dD][nN][sS]\\.[qQ][uU][eE][rR][yY]|[pP][rR][oO][cC][eE][sS][sS]\\.[cC][rR][eE][aA][tT][eE][rR][eE][mM][oO][tT][eE][tT][hH][rR][eE][aA][dD]|[pP][rR][oO][cC][eE][sS][sS]\\.[tT][aA][mM][pP][eE][rR][iI][nN][gG][eE][vV][eE][nN][tT]|[fF][iI][lL][eE]\\.[cC][hH][aA][nN][gG][eE][cC][rR][eE][aA][tT][iI][oO][nN][tT][iI][mM][eE]|[fF][iI][lL][eE]\\.[rR][aA][wW][aA][cC][cC][eE][sS][sS][rR][eE][aA][dD]|[fF][iI][lL][eE]\\.[cC][rR][eE][aA][tT][eE]|[fF][iI][lL][eE]\\.[cC][rR][eE][aA][tT][eE][sS][tT][rR][eE][aA][mM]|[fF][iI][lL][eE]\\.[pP][iI][pP][eE][cC][rR][eE][aA][tT][eE]|[fF][iI][lL][eE]\\.[pP][iI][pP][eE][cC][oO][nN][nN][eE][cC][tT][eE][dD]|[fF][iI][lL][eE]\\.[dD][eE][lL][eE][tT][eE]|[fF][iI][lL][eE]\\.[rR][eE][nN][aA][mM][eE]|[fF][iI][lL][eE]\\.[wW][rR][iI][tT][eE]|[fF][iI][lL][eE]\\.[rR][eE][aA][dD]|[fF][iI][lL][eE]\\.[sS][eE][cC][uU][rR][iI][tT][yY][cC][hH][aA][nN][gG][eE]|[dD][rR][iI][vV][eE][rR]\\.[lL][oO][aA][dD]|[dD][rR][iI][vV][eE][rR][lL][oO][aA][dD])$",
+              "type": "string"
+            }
+          ]
+        },
+        "event-types": {
+          "description": "Additional event types (when a rule covers multiple types).",
+          "oneOf": [
+            {
+              "oneOf": [
+                {
+                  "enum": [
+                    "Process.Start",
+                    "ProcessStart",
+                    "Process.Stop",
+                    "ProcessStop",
+                    "Image.Load",
+                    "ImageLoad",
+                    "Net.Connect",
+                    "NetConnect",
+                    "Net.Receive",
+                    "NetReceive",
+                    "Net.Reconnect",
+                    "NetReconnect",
+                    "Net.Retransmit",
+                    "NetRetransmit",
+                    "Net.Send",
+                    "NetSend",
+                    "Net.Any",
+                    "NetAny",
+                    "Reg.Key.Create",
+                    "Reg_Key_Create",
+                    "Reg.Value.Write",
+                    "Reg_Value_Write",
+                    "Reg.Delete",
+                    "Reg_Delete",
+                    "Reg.Key.Delete",
+                    "Reg_Key_Delete",
+                    "Reg.Value.Delete",
+                    "Reg_Value_Delete",
+                    "Reg.Key.SecurityChange",
+                    "Reg_Key_SecurityChange",
+                    "Reg.Key.Rename",
+                    "Reg_Key_Rename",
+                    "Reg.Key.SetInformation",
+                    "Reg_Key_SetInformation",
+                    "Reg.Key.Load",
+                    "Reg_Key_Load",
+                    "Reg.Key.Unload",
+                    "Reg_Key_Unload",
+                    "Reg.Key.Restore",
+                    "Reg_Key_Restore",
+                    "Reg.Key.Save",
+                    "Reg_Key_Save",
+                    "Reg.Key.Replace",
+                    "Reg_Key_Replace",
+                    "Reg.Any",
+                    "Reg_Any",
+                    "Dns.Query",
+                    "Process.CreateRemoteThread",
+                    "Process.TamperingEvent",
+                    "File.ChangeCreationTime",
+                    "File.RawAccessRead",
+                    "File.Create",
+                    "File.CreateStream",
+                    "File.PipeCreate",
+                    "File.PipeConnected",
+                    "File.Delete",
+                    "File.Rename",
+                    "File.Write",
+                    "File.Read",
+                    "File.SecurityChange",
+                    "Driver.Load",
+                    "DriverLoad"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "not": {
+                    "pattern": "^(?:Process\\.Start|ProcessStart|Process\\.Stop|ProcessStop|Image\\.Load|ImageLoad|Net\\.Connect|NetConnect|Net\\.Receive|NetReceive|Net\\.Reconnect|NetReconnect|Net\\.Retransmit|NetRetransmit|Net\\.Send|NetSend|Net\\.Any|NetAny|Reg\\.Key\\.Create|Reg_Key_Create|Reg\\.Value\\.Write|Reg_Value_Write|Reg\\.Delete|Reg_Delete|Reg\\.Key\\.Delete|Reg_Key_Delete|Reg\\.Value\\.Delete|Reg_Value_Delete|Reg\\.Key\\.SecurityChange|Reg_Key_SecurityChange|Reg\\.Key\\.Rename|Reg_Key_Rename|Reg\\.Key\\.SetInformation|Reg_Key_SetInformation|Reg\\.Key\\.Load|Reg_Key_Load|Reg\\.Key\\.Unload|Reg_Key_Unload|Reg\\.Key\\.Restore|Reg_Key_Restore|Reg\\.Key\\.Save|Reg_Key_Save|Reg\\.Key\\.Replace|Reg_Key_Replace|Reg\\.Any|Reg_Any|Dns\\.Query|Process\\.CreateRemoteThread|Process\\.TamperingEvent|File\\.ChangeCreationTime|File\\.RawAccessRead|File\\.Create|File\\.CreateStream|File\\.PipeCreate|File\\.PipeConnected|File\\.Delete|File\\.Rename|File\\.Write|File\\.Read|File\\.SecurityChange|Driver\\.Load|DriverLoad)$"
+                  },
+                  "pattern": "^(?:[pP][rR][oO][cC][eE][sS][sS]\\.[sS][tT][aA][rR][tT]|[pP][rR][oO][cC][eE][sS][sS][sS][tT][aA][rR][tT]|[pP][rR][oO][cC][eE][sS][sS]\\.[sS][tT][oO][pP]|[pP][rR][oO][cC][eE][sS][sS][sS][tT][oO][pP]|[iI][mM][aA][gG][eE]\\.[lL][oO][aA][dD]|[iI][mM][aA][gG][eE][lL][oO][aA][dD]|[nN][eE][tT]\\.[cC][oO][nN][nN][eE][cC][tT]|[nN][eE][tT][cC][oO][nN][nN][eE][cC][tT]|[nN][eE][tT]\\.[rR][eE][cC][eE][iI][vV][eE]|[nN][eE][tT][rR][eE][cC][eE][iI][vV][eE]|[nN][eE][tT]\\.[rR][eE][cC][oO][nN][nN][eE][cC][tT]|[nN][eE][tT][rR][eE][cC][oO][nN][nN][eE][cC][tT]|[nN][eE][tT]\\.[rR][eE][tT][rR][aA][nN][sS][mM][iI][tT]|[nN][eE][tT][rR][eE][tT][rR][aA][nN][sS][mM][iI][tT]|[nN][eE][tT]\\.[sS][eE][nN][dD]|[nN][eE][tT][sS][eE][nN][dD]|[nN][eE][tT]\\.[aA][nN][yY]|[nN][eE][tT][aA][nN][yY]|[rR][eE][gG]\\.[kK][eE][yY]\\.[cC][rR][eE][aA][tT][eE]|[rR][eE][gG]_[kK][eE][yY]_[cC][rR][eE][aA][tT][eE]|[rR][eE][gG]\\.[vV][aA][lL][uU][eE]\\.[wW][rR][iI][tT][eE]|[rR][eE][gG]_[vV][aA][lL][uU][eE]_[wW][rR][iI][tT][eE]|[rR][eE][gG]\\.[dD][eE][lL][eE][tT][eE]|[rR][eE][gG]_[dD][eE][lL][eE][tT][eE]|[rR][eE][gG]\\.[kK][eE][yY]\\.[dD][eE][lL][eE][tT][eE]|[rR][eE][gG]_[kK][eE][yY]_[dD][eE][lL][eE][tT][eE]|[rR][eE][gG]\\.[vV][aA][lL][uU][eE]\\.[dD][eE][lL][eE][tT][eE]|[rR][eE][gG]_[vV][aA][lL][uU][eE]_[dD][eE][lL][eE][tT][eE]|[rR][eE][gG]\\.[kK][eE][yY]\\.[sS][eE][cC][uU][rR][iI][tT][yY][cC][hH][aA][nN][gG][eE]|[rR][eE][gG]_[kK][eE][yY]_[sS][eE][cC][uU][rR][iI][tT][yY][cC][hH][aA][nN][gG][eE]|[rR][eE][gG]\\.[kK][eE][yY]\\.[rR][eE][nN][aA][mM][eE]|[rR][eE][gG]_[kK][eE][yY]_[rR][eE][nN][aA][mM][eE]|[rR][eE][gG]\\.[kK][eE][yY]\\.[sS][eE][tT][iI][nN][fF][oO][rR][mM][aA][tT][iI][oO][nN]|[rR][eE][gG]_[kK][eE][yY]_[sS][eE][tT][iI][nN][fF][oO][rR][mM][aA][tT][iI][oO][nN]|[rR][eE][gG]\\.[kK][eE][yY]\\.[lL][oO][aA][dD]|[rR][eE][gG]_[kK][eE][yY]_[lL][oO][aA][dD]|[rR][eE][gG]\\.[kK][eE][yY]\\.[uU][nN][lL][oO][aA][dD]|[rR][eE][gG]_[kK][eE][yY]_[uU][nN][lL][oO][aA][dD]|[rR][eE][gG]\\.[kK][eE][yY]\\.[rR][eE][sS][tT][oO][rR][eE]|[rR][eE][gG]_[kK][eE][yY]_[rR][eE][sS][tT][oO][rR][eE]|[rR][eE][gG]\\.[kK][eE][yY]\\.[sS][aA][vV][eE]|[rR][eE][gG]_[kK][eE][yY]_[sS][aA][vV][eE]|[rR][eE][gG]\\.[kK][eE][yY]\\.[rR][eE][pP][lL][aA][cC][eE]|[rR][eE][gG]_[kK][eE][yY]_[rR][eE][pP][lL][aA][cC][eE]|[rR][eE][gG]\\.[aA][nN][yY]|[rR][eE][gG]_[aA][nN][yY]|[dD][nN][sS]\\.[qQ][uU][eE][rR][yY]|[pP][rR][oO][cC][eE][sS][sS]\\.[cC][rR][eE][aA][tT][eE][rR][eE][mM][oO][tT][eE][tT][hH][rR][eE][aA][dD]|[pP][rR][oO][cC][eE][sS][sS]\\.[tT][aA][mM][pP][eE][rR][iI][nN][gG][eE][vV][eE][nN][tT]|[fF][iI][lL][eE]\\.[cC][hH][aA][nN][gG][eE][cC][rR][eE][aA][tT][iI][oO][nN][tT][iI][mM][eE]|[fF][iI][lL][eE]\\.[rR][aA][wW][aA][cC][cC][eE][sS][sS][rR][eE][aA][dD]|[fF][iI][lL][eE]\\.[cC][rR][eE][aA][tT][eE]|[fF][iI][lL][eE]\\.[cC][rR][eE][aA][tT][eE][sS][tT][rR][eE][aA][mM]|[fF][iI][lL][eE]\\.[pP][iI][pP][eE][cC][rR][eE][aA][tT][eE]|[fF][iI][lL][eE]\\.[pP][iI][pP][eE][cC][oO][nN][nN][eE][cC][tT][eE][dD]|[fF][iI][lL][eE]\\.[dD][eE][lL][eE][tT][eE]|[fF][iI][lL][eE]\\.[rR][eE][nN][aA][mM][eE]|[fF][iI][lL][eE]\\.[wW][rR][iI][tT][eE]|[fF][iI][lL][eE]\\.[rR][eE][aA][dD]|[fF][iI][lL][eE]\\.[sS][eE][cC][uU][rR][iI][tT][yY][cC][hH][aA][nN][gG][eE]|[dD][rR][iI][vV][eE][rR]\\.[lL][oO][aA][dD]|[dD][rR][iI][vV][eE][rR][lL][oO][aA][dD])$",
+                  "type": "string"
+                }
+              ]
+            },
+            {
+              "items": {
+                "oneOf": [
+                  {
+                    "enum": [
+                      "Process.Start",
+                      "ProcessStart",
+                      "Process.Stop",
+                      "ProcessStop",
+                      "Image.Load",
+                      "ImageLoad",
+                      "Net.Connect",
+                      "NetConnect",
+                      "Net.Receive",
+                      "NetReceive",
+                      "Net.Reconnect",
+                      "NetReconnect",
+                      "Net.Retransmit",
+                      "NetRetransmit",
+                      "Net.Send",
+                      "NetSend",
+                      "Net.Any",
+                      "NetAny",
+                      "Reg.Key.Create",
+                      "Reg_Key_Create",
+                      "Reg.Value.Write",
+                      "Reg_Value_Write",
+                      "Reg.Delete",
+                      "Reg_Delete",
+                      "Reg.Key.Delete",
+                      "Reg_Key_Delete",
+                      "Reg.Value.Delete",
+                      "Reg_Value_Delete",
+                      "Reg.Key.SecurityChange",
+                      "Reg_Key_SecurityChange",
+                      "Reg.Key.Rename",
+                      "Reg_Key_Rename",
+                      "Reg.Key.SetInformation",
+                      "Reg_Key_SetInformation",
+                      "Reg.Key.Load",
+                      "Reg_Key_Load",
+                      "Reg.Key.Unload",
+                      "Reg_Key_Unload",
+                      "Reg.Key.Restore",
+                      "Reg_Key_Restore",
+                      "Reg.Key.Save",
+                      "Reg_Key_Save",
+                      "Reg.Key.Replace",
+                      "Reg_Key_Replace",
+                      "Reg.Any",
+                      "Reg_Any",
+                      "Dns.Query",
+                      "Process.CreateRemoteThread",
+                      "Process.TamperingEvent",
+                      "File.ChangeCreationTime",
+                      "File.RawAccessRead",
+                      "File.Create",
+                      "File.CreateStream",
+                      "File.PipeCreate",
+                      "File.PipeConnected",
+                      "File.Delete",
+                      "File.Rename",
+                      "File.Write",
+                      "File.Read",
+                      "File.SecurityChange",
+                      "Driver.Load",
+                      "DriverLoad"
+                    ],
+                    "type": "string"
+                  },
+                  {
+                    "not": {
+                      "pattern": "^(?:Process\\.Start|ProcessStart|Process\\.Stop|ProcessStop|Image\\.Load|ImageLoad|Net\\.Connect|NetConnect|Net\\.Receive|NetReceive|Net\\.Reconnect|NetReconnect|Net\\.Retransmit|NetRetransmit|Net\\.Send|NetSend|Net\\.Any|NetAny|Reg\\.Key\\.Create|Reg_Key_Create|Reg\\.Value\\.Write|Reg_Value_Write|Reg\\.Delete|Reg_Delete|Reg\\.Key\\.Delete|Reg_Key_Delete|Reg\\.Value\\.Delete|Reg_Value_Delete|Reg\\.Key\\.SecurityChange|Reg_Key_SecurityChange|Reg\\.Key\\.Rename|Reg_Key_Rename|Reg\\.Key\\.SetInformation|Reg_Key_SetInformation|Reg\\.Key\\.Load|Reg_Key_Load|Reg\\.Key\\.Unload|Reg_Key_Unload|Reg\\.Key\\.Restore|Reg_Key_Restore|Reg\\.Key\\.Save|Reg_Key_Save|Reg\\.Key\\.Replace|Reg_Key_Replace|Reg\\.Any|Reg_Any|Dns\\.Query|Process\\.CreateRemoteThread|Process\\.TamperingEvent|File\\.ChangeCreationTime|File\\.RawAccessRead|File\\.Create|File\\.CreateStream|File\\.PipeCreate|File\\.PipeConnected|File\\.Delete|File\\.Rename|File\\.Write|File\\.Read|File\\.SecurityChange|Driver\\.Load|DriverLoad)$"
+                    },
+                    "pattern": "^(?:[pP][rR][oO][cC][eE][sS][sS]\\.[sS][tT][aA][rR][tT]|[pP][rR][oO][cC][eE][sS][sS][sS][tT][aA][rR][tT]|[pP][rR][oO][cC][eE][sS][sS]\\.[sS][tT][oO][pP]|[pP][rR][oO][cC][eE][sS][sS][sS][tT][oO][pP]|[iI][mM][aA][gG][eE]\\.[lL][oO][aA][dD]|[iI][mM][aA][gG][eE][lL][oO][aA][dD]|[nN][eE][tT]\\.[cC][oO][nN][nN][eE][cC][tT]|[nN][eE][tT][cC][oO][nN][nN][eE][cC][tT]|[nN][eE][tT]\\.[rR][eE][cC][eE][iI][vV][eE]|[nN][eE][tT][rR][eE][cC][eE][iI][vV][eE]|[nN][eE][tT]\\.[rR][eE][cC][oO][nN][nN][eE][cC][tT]|[nN][eE][tT][rR][eE][cC][oO][nN][nN][eE][cC][tT]|[nN][eE][tT]\\.[rR][eE][tT][rR][aA][nN][sS][mM][iI][tT]|[nN][eE][tT][rR][eE][tT][rR][aA][nN][sS][mM][iI][tT]|[nN][eE][tT]\\.[sS][eE][nN][dD]|[nN][eE][tT][sS][eE][nN][dD]|[nN][eE][tT]\\.[aA][nN][yY]|[nN][eE][tT][aA][nN][yY]|[rR][eE][gG]\\.[kK][eE][yY]\\.[cC][rR][eE][aA][tT][eE]|[rR][eE][gG]_[kK][eE][yY]_[cC][rR][eE][aA][tT][eE]|[rR][eE][gG]\\.[vV][aA][lL][uU][eE]\\.[wW][rR][iI][tT][eE]|[rR][eE][gG]_[vV][aA][lL][uU][eE]_[wW][rR][iI][tT][eE]|[rR][eE][gG]\\.[dD][eE][lL][eE][tT][eE]|[rR][eE][gG]_[dD][eE][lL][eE][tT][eE]|[rR][eE][gG]\\.[kK][eE][yY]\\.[dD][eE][lL][eE][tT][eE]|[rR][eE][gG]_[kK][eE][yY]_[dD][eE][lL][eE][tT][eE]|[rR][eE][gG]\\.[vV][aA][lL][uU][eE]\\.[dD][eE][lL][eE][tT][eE]|[rR][eE][gG]_[vV][aA][lL][uU][eE]_[dD][eE][lL][eE][tT][eE]|[rR][eE][gG]\\.[kK][eE][yY]\\.[sS][eE][cC][uU][rR][iI][tT][yY][cC][hH][aA][nN][gG][eE]|[rR][eE][gG]_[kK][eE][yY]_[sS][eE][cC][uU][rR][iI][tT][yY][cC][hH][aA][nN][gG][eE]|[rR][eE][gG]\\.[kK][eE][yY]\\.[rR][eE][nN][aA][mM][eE]|[rR][eE][gG]_[kK][eE][yY]_[rR][eE][nN][aA][mM][eE]|[rR][eE][gG]\\.[kK][eE][yY]\\.[sS][eE][tT][iI][nN][fF][oO][rR][mM][aA][tT][iI][oO][nN]|[rR][eE][gG]_[kK][eE][yY]_[sS][eE][tT][iI][nN][fF][oO][rR][mM][aA][tT][iI][oO][nN]|[rR][eE][gG]\\.[kK][eE][yY]\\.[lL][oO][aA][dD]|[rR][eE][gG]_[kK][eE][yY]_[lL][oO][aA][dD]|[rR][eE][gG]\\.[kK][eE][yY]\\.[uU][nN][lL][oO][aA][dD]|[rR][eE][gG]_[kK][eE][yY]_[uU][nN][lL][oO][aA][dD]|[rR][eE][gG]\\.[kK][eE][yY]\\.[rR][eE][sS][tT][oO][rR][eE]|[rR][eE][gG]_[kK][eE][yY]_[rR][eE][sS][tT][oO][rR][eE]|[rR][eE][gG]\\.[kK][eE][yY]\\.[sS][aA][vV][eE]|[rR][eE][gG]_[kK][eE][yY]_[sS][aA][vV][eE]|[rR][eE][gG]\\.[kK][eE][yY]\\.[rR][eE][pP][lL][aA][cC][eE]|[rR][eE][gG]_[kK][eE][yY]_[rR][eE][pP][lL][aA][cC][eE]|[rR][eE][gG]\\.[aA][nN][yY]|[rR][eE][gG]_[aA][nN][yY]|[dD][nN][sS]\\.[qQ][uU][eE][rR][yY]|[pP][rR][oO][cC][eE][sS][sS]\\.[cC][rR][eE][aA][tT][eE][rR][eE][mM][oO][tT][eE][tT][hH][rR][eE][aA][dD]|[pP][rR][oO][cC][eE][sS][sS]\\.[tT][aA][mM][pP][eE][rR][iI][nN][gG][eE][vV][eE][nN][tT]|[fF][iI][lL][eE]\\.[cC][hH][aA][nN][gG][eE][cC][rR][eE][aA][tT][iI][oO][nN][tT][iI][mM][eE]|[fF][iI][lL][eE]\\.[rR][aA][wW][aA][cC][cC][eE][sS][sS][rR][eE][aA][dD]|[fF][iI][lL][eE]\\.[cC][rR][eE][aA][tT][eE]|[fF][iI][lL][eE]\\.[cC][rR][eE][aA][tT][eE][sS][tT][rR][eE][aA][mM]|[fF][iI][lL][eE]\\.[pP][iI][pP][eE][cC][rR][eE][aA][tT][eE]|[fF][iI][lL][eE]\\.[pP][iI][pP][eE][cC][oO][nN][nN][eE][cC][tT][eE][dD]|[fF][iI][lL][eE]\\.[dD][eE][lL][eE][tT][eE]|[fF][iI][lL][eE]\\.[rR][eE][nN][aA][mM][eE]|[fF][iI][lL][eE]\\.[wW][rR][iI][tT][eE]|[fF][iI][lL][eE]\\.[rR][eE][aA][dD]|[fF][iI][lL][eE]\\.[sS][eE][cC][uU][rR][iI][tT][yY][cC][hH][aA][nN][gG][eE]|[dD][rR][iI][vV][eE][rR]\\.[lL][oO][aA][dD]|[dD][rR][iI][vV][eE][rR][lL][oO][aA][dD])$",
+                    "type": "string"
+                  }
+                ]
+              },
+              "minItems": 1,
+              "type": "array"
+            }
+          ]
+        },
+        "generic-properties": {
+          "description": "Additional properties to extract from matching events.",
+          "oneOf": [
+            {
+              "items": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "maxItems": 10,
+              "minItems": 1,
+              "type": "array"
+            },
+            {
+              "additionalProperties": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "minProperties": 1,
+              "propertyNames": {
+                "pattern": "^([1-9]|10)$"
+              },
+              "type": "object"
+            }
+          ]
+        },
+        "hive": {
+          "description": "Registry hive filter for registry-based detections.",
+          "oneOf": [
+            {
+              "pattern": "^[A-Za-z]+(,[A-Za-z]+)*,?$|^\\*$",
+              "type": "string"
+            },
+            {
+              "items": {
+                "pattern": "^[A-Za-z]+(,[A-Za-z]+)*,?$|^\\*$",
+                "type": "string"
+              },
+              "minItems": 1,
+              "type": "array"
+            }
+          ]
+        },
+        "platform": {
+          "$ref": "#/$defs/platform",
+          "description": "Restrict this rule to specific platforms."
+        },
+        "query": {
+          "description": "uAQL detection query.",
+          "minLength": 1,
+          "type": [
+            "string",
+            "boolean"
+          ]
+        },
+        "risk-score": {
+          "description": "Numeric risk score (0–100) assigned to detections from this rule.",
+          "maximum": 100,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "rule-id": {
+          "description": "Unique rule identifier (GUID).",
+          "minLength": 1,
+          "type": "string"
+        },
+        "rule-name": {
+          "description": "Human-readable rule name.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "tag": {
+          "description": "Classification tag (e.g. MITRE ATT&CK technique ID).",
+          "minLength": 1,
+          "type": "string"
+        },
+        "verbose-logging": {
+          "description": "Enable verbose logging for this rule.",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "rule-id",
+        "rule-name",
+        "query",
+        "tag"
+      ],
+      "type": "object"
+    },
+    "threat-detection-rule-extension": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "rule-id",
+                  "event-type"
+                ]
+              },
+              {
+                "required": [
+                  "rule-id",
+                  "event-types"
+                ]
+              },
+              {
+                "required": [
+                  "rule-id",
+                  "tag"
+                ]
+              },
+              {
+                "required": [
+                  "event-type",
+                  "event-types"
+                ]
+              },
+              {
+                "required": [
+                  "event-type",
+                  "tag"
+                ]
+              },
+              {
+                "required": [
+                  "event-types",
+                  "tag"
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "description": "Per-rule overrides and exclusions for threat detection rules. Each entry targets a rule by id, event-type, or tag and refines its outcome (ESA only).",
+      "properties": {
+        "altitude": {
+          "anyOf": [
+            {
+              "maximum": 100.0,
+              "minimum": 0.0,
+              "not": {
+                "anyOf": [
+                  {
+                    "exclusiveMinimum": 100.0
+                  },
+                  {
+                    "exclusiveMaximum": 0.0
+                  }
+                ]
+              },
+              "type": "number"
+            },
+            {
+              "pattern": "^[\\t\\n\\v\\f\\r ]*[+-]?(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)",
+              "type": "string"
+            }
+          ],
+          "description": "Extension ordering altitude (0.0 to 100.0 inclusive; default 50.0)."
+        },
+        "event-type": {
+          "description": "Event type override.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "event-types": {
+          "description": "Event types override.",
+          "oneOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "items": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "maxItems": 1,
+              "minItems": 1,
+              "type": "array"
+            }
+          ]
+        },
+        "name": {
+          "description": "Extension name.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "platform": {
+          "$ref": "#/$defs/platform",
+          "description": "Restrict this extension to specific platforms."
+        },
+        "query": {
+          "description": "Override uAQL query.",
+          "minLength": 1,
+          "type": [
+            "string",
+            "boolean"
+          ]
+        },
+        "rule-id": {
+          "description": "Rule ID (GUID) of the rule to extend.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "tag": {
+          "description": "Tag override.",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "query"
+      ],
+      "type": "object"
+    },
+    "threat-detection-rule-filter-entry": {
+      "additionalProperties": false,
+      "description": "Filter for threat detection rules. Allow or deny rules by a regular expression matched against the full rule ID.",
+      "properties": {
+        "action": {
+          "description": "Filter action.",
+          "oneOf": [
+            {
+              "enum": [
+                "allow",
+                "deny"
+              ],
+              "type": "string"
+            },
+            {
+              "not": {
+                "pattern": "^(?:allow|deny)$"
+              },
+              "pattern": "^(?:[aA][lL][lL][oO][wW]|[dD][eE][nN][yY])$",
+              "type": "string"
+            }
+          ]
+        },
+        "platform": {
+          "$ref": "#/$defs/platform"
+        },
+        "regex": {
+          "description": "Regular expression matched against the full rule ID (not the rule name); matching rules are allowed or denied by action.",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "regex",
+        "action"
+      ],
+      "type": "object"
+    },
+    "timer": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "anyOf": [
+            {
+              "required": [
+                "interval"
+              ]
+            },
+            {
+              "required": [
+                "event-trigger"
+              ]
+            }
+          ]
+        },
+        {
+          "if": {
+            "properties": {
+              "platform": {
+                "anyOf": [
+                  {
+                    "pattern": "^(?:[mM][aA][cC][oO][sS]|[lL][iI][nN][uU][xX])$",
+                    "type": "string"
+                  },
+                  {
+                    "items": {
+                      "pattern": "^(?:[mM][aA][cC][oO][sS]|[lL][iI][nN][uU][xX])$",
+                      "type": "string"
+                    },
+                    "type": "array"
+                  }
+                ]
+              },
+              "script-context": {
+                "pattern": "^(?:[sS][eE][sS][sS][iI][oO][nN]-0-[aA][sS]-[sS][yY][sS][tT][eE][mM]|[uU][sS][eE][rR]-[sS][eE][sS][sS][iI][oO][nN]-[aA][sS]-[sS][yY][sS][tT][eE][mM]|[uU][sS][eE][rR]-[sS][eE][sS][sS][iI][oO][nN]-[aA][sS]-[uU][sS][eE][rR])$",
+                "type": "string"
+              }
+            },
+            "required": [
+              "script-context",
+              "platform"
+            ]
+          },
+          "then": {
+            "properties": {
+              "script-context": false
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "platform": {
+                "anyOf": [
+                  {
+                    "pattern": "^(?:[wW][iI][nN][dD][oO][wW][sS])$",
+                    "type": "string"
+                  },
+                  {
+                    "items": {
+                      "pattern": "^(?:[wW][iI][nN][dD][oO][wW][sS])$",
+                      "type": "string"
+                    },
+                    "type": "array"
+                  }
+                ]
+              },
+              "script-context": {
+                "pattern": "^(?:[rR][oO][oO][tT]|[uU][sS][eE][rR])$",
+                "type": "string"
+              }
+            },
+            "required": [
+              "script-context",
+              "platform"
+            ]
+          },
+          "then": {
+            "properties": {
+              "script-context": false
+            }
+          }
+        }
+      ],
+      "description": "Collection timers. Each timer wakes up periodically, computes configured metrics, and sends results to receivers.",
+      "properties": {
+        "comment": {
+          "description": "Optional human-readable comment.",
+          "type": "string"
+        },
+        "event-logs": {
+          "description": "One or more event-log names to forward on this timer's schedule (overrides the default event log timer).",
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          ]
+        },
+        "event-trigger": {
+          "description": "Name of an event-trigger that additionally fires this timer, or a list of them.",
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "items": {
+                "type": "string"
+              },
+              "minItems": 1,
+              "type": "array"
+            }
+          ]
+        },
+        "interval": {
+          "$ref": "#/$defs/duration",
+          "description": "Collection interval. Specifies how often the timer collects metrics."
+        },
+        "name": {
+          "description": "Timer name. Must be unique across all timers.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "perf-counters": {
+          "description": "One or more performance counter paths (Windows-only).",
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          ]
+        },
+        "persist-interval": {
+          "description": "When true, the timer interval is persisted across agent restarts so that collections resume on schedule.",
+          "type": "boolean"
+        },
+        "platform": {
+          "$ref": "#/$defs/platform",
+          "description": "Restrict this timer to specific platforms."
+        },
+        "receivers": {
+          "description": "Override the default receiver list for this timer. Specify one or more receiver names.",
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          ]
+        },
+        "script-context": {
+          "description": "Execution context for all scripts of this timer. Windows: session-0-as-system, user-session-as-system, user-session-as-user. macOS and Linux: root, user.",
+          "oneOf": [
+            {
+              "enum": [
+                "session-0-as-system",
+                "user-session-as-system",
+                "user-session-as-user",
+                "root",
+                "user"
+              ],
+              "type": "string"
+            },
+            {
+              "not": {
+                "pattern": "^(?:session-0-as-system|user-session-as-system|user-session-as-user|root|user)$"
+              },
+              "pattern": "^(?:[sS][eE][sS][sS][iI][oO][nN]-0-[aA][sS]-[sS][yY][sS][tT][eE][mM]|[uU][sS][eE][rR]-[sS][eE][sS][sS][iI][oO][nN]-[aA][sS]-[sS][yY][sS][tT][eE][mM]|[uU][sS][eE][rR]-[sS][eE][sS][sS][iI][oO][nN]-[aA][sS]-[uU][sS][eE][rR]|[rR][oO][oO][tT]|[uU][sS][eE][rR])$",
+              "type": "string"
+            }
+          ]
+        },
+        "script-timeout": {
+          "$ref": "#/$defs/duration",
+          "description": "Maximum execution time before a script is terminated. Applies to all scripts of this timer."
+        },
+        "scripts": {
+          "description": "Scripts to execute on each timer tick.",
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "command": {
+                "description": "Script command line to execute.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "command"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "start-delay": {
+          "$ref": "#/$defs/duration",
+          "description": "Delay before the timer starts after agent launch."
+        },
+        "ua-metrics": {
+          "description": "One or more uberAgent metric names to collect.",
+          "oneOf": [
+            {
+              "$ref": "#/$defs/timer-ua-metric-name"
+            },
+            {
+              "items": {
+                "$ref": "#/$defs/timer-ua-metric-name"
+              },
+              "type": "array"
+            }
+          ]
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "type": "object"
+    },
+    "timer-ua-metric-name": {
+      "description": "A valid uberAgent timer metric name.",
+      "oneOf": [
+        {
+          "const": "ActivityMonitoring",
+          "description": "User and process activity monitoring for endpoint security"
+        },
+        {
+          "const": "AppNameIdMapping",
+          "description": "Maps application process IDs to application names for lookups"
+        },
+        {
+          "const": "ApplicationInventory",
+          "description": "Software inventory including name, version, and installation info"
+        },
+        {
+          "const": "BrowserPerformanceChrome",
+          "description": "Chrome process performance, memory, and resource attribution"
+        },
+        {
+          "const": "BrowserPerformanceEdge",
+          "description": "Edge process performance, memory, and resource attribution"
+        },
+        {
+          "const": "BrowserPerformanceFirefox",
+          "description": "Firefox process performance, memory, and resource attribution"
+        },
+        {
+          "const": "BrowserPerformanceIE",
+          "description": "Internet Explorer process performance and resource usage"
+        },
+        {
+          "const": "CitrixADCGateways",
+          "description": "Citrix NetScaler gateway performance and configuration metrics"
+        },
+        {
+          "const": "CitrixADCInventory",
+          "description": "NetScaler appliance inventory including model and firmware info"
+        },
+        {
+          "const": "CitrixADCPerformance",
+          "description": "NetScaler appliance CPU, memory, and disk performance metrics"
+        },
+        {
+          "const": "CitrixADCvServer",
+          "description": "NetScaler virtual server performance and throughput metrics"
+        },
+        {
+          "const": "CitrixConnectionFailureLogs",
+          "description": "Session connection failures recorded by the Citrix Virtual Apps & Desktops site"
+        },
+        {
+          "const": "CitrixDCApplication",
+          "description": "Published applications in Citrix Virtual Apps & Desktops site"
+        },
+        {
+          "const": "CitrixDCCatalog",
+          "description": "Machine catalogs in Citrix Virtual Apps & Desktops site"
+        },
+        {
+          "const": "CitrixDCDesktopGroup",
+          "description": "Delivery groups in Citrix Virtual Apps & Desktops site"
+        },
+        {
+          "const": "CitrixDCGeneralInformation",
+          "description": "Citrix site configuration including database and licensing info"
+        },
+        {
+          "const": "CitrixDCHypervisor",
+          "description": "Hypervisors registered in Citrix Virtual Apps & Desktops site"
+        },
+        {
+          "const": "CitrixDCLicenseInformation",
+          "description": "License information and usage from Citrix site"
+        },
+        {
+          "const": "CitrixDCMachine",
+          "description": "Machines registered in Citrix Virtual Apps & Desktops site"
+        },
+        {
+          "const": "CitrixDCPublishedDesktops",
+          "description": "Published desktops in Citrix Virtual Apps & Desktops site"
+        },
+        {
+          "const": "CitrixSessionConfig",
+          "description": "Citrix session configuration, HDX policies, and settings"
+        },
+        {
+          "const": "CitrixSessionGatewayDetail",
+          "description": "Per-hop network latency of Citrix sessions as measured by Citrix Gateway"
+        },
+        {
+          "const": "CitrixSessionVirtualChannelDetail",
+          "description": "Citrix virtual channel data volumes per session"
+        },
+        {
+          "const": "DnsMonitoring",
+          "description": "DNS queries, responses, and threat indicators (ESA)"
+        },
+        {
+          "const": "GpuUsage",
+          "description": "GPU compute and memory utilization per graphics adapter"
+        },
+        {
+          "const": "HostTags",
+          "description": "Custom machine tags from AD, environment, or registry"
+        },
+        {
+          "const": "MachineInventory",
+          "description": "OS, hardware, BIOS, and Active Directory information"
+        },
+        {
+          "const": "NetworkConfigInformation",
+          "description": "Network interfaces, IP addresses, DNS, and SSID configuration"
+        },
+        {
+          "const": "NetworkTargetPerformanceProcess",
+          "description": "Process network communication performance and latency metrics"
+        },
+        {
+          "const": "ProcessDetailFull",
+          "description": "Full process CPU, memory, I/O, network, and GPU metrics"
+        },
+        {
+          "const": "ProcessDetailTop",
+          "description": "Top N processes by CPU/memory with performance metrics"
+        },
+        {
+          "const": "ProcessStartup",
+          "description": "Process launch performance including duration and I/O metrics"
+        },
+        {
+          "const": "ProcessStatistics",
+          "description": "Process handles, threads, and priority information"
+        },
+        {
+          "const": "ProcessStop",
+          "description": "Process termination details and lifetime measurement (ESA)"
+        },
+        {
+          "const": "SecurityInventory",
+          "description": "Security configuration compliance tests and risk scores (ESA)"
+        },
+        {
+          "const": "SessionDetail",
+          "description": "User session ID, protocol, latency, and application metrics"
+        },
+        {
+          "const": "SMBClientSharePerformance",
+          "description": "SMB share I/O performance, latency, and throughput metrics"
+        },
+        {
+          "const": "SoftwareUpdateInventory",
+          "description": "Installed patches, updates, and software inventory"
+        },
+        {
+          "const": "SystemPerformanceSummary",
+          "description": "CPU, memory, disk, network, and system-wide performance summary"
+        },
+        {
+          "const": "UserTags",
+          "description": "Custom user tags from AD, environment, or registry"
+        },
+        {
+          "description": "Top N processes by CPU/memory with performance metrics; the trailing number is N, where 0 means all processes",
+          "pattern": "^ProcessDetailTop[0-9]+$",
+          "type": "string"
+        },
+        {
+          "description": "A single Security Inventory category, e.g. SecurityInventory.Firewall; only the tests of that category run in this timer (ESA)",
+          "pattern": "^SecurityInventory\\.[A-Za-z0-9_-]+$",
+          "type": "string"
+        }
+      ],
+      "type": "string"
+    },
+    "user-host-tag": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "not": {
+              "propertyNames": {
+                "const": "platform"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "name",
+              "type",
+              "source",
+              "value"
+            ]
+          }
+        }
+      ],
+      "description": "Company-defined metadata tags for hosts or users (Windows-only).",
+      "properties": {
+        "name": {
+          "description": "Tag name.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "platform": {
+          "$ref": "#/$defs/platform",
+          "description": "Restrict to specific platforms."
+        },
+        "source": {
+          "description": "Tag source.",
+          "oneOf": [
+            {
+              "enum": [
+                "registry",
+                "environment",
+                "ad"
+              ],
+              "type": "string"
+            },
+            {
+              "not": {
+                "pattern": "^(?:registry|environment|ad)$"
+              },
+              "pattern": "^(?:[rR][eE][gG][iI][sS][tT][rR][yY]|[eE][nN][vV][iI][rR][oO][nN][mM][eE][nN][tT]|[aA][dD])$",
+              "type": "string"
+            }
+          ]
+        },
+        "type": {
+          "description": "Tag type.",
+          "oneOf": [
+            {
+              "enum": [
+                "host",
+                "user"
+              ],
+              "type": "string"
+            },
+            {
+              "not": {
+                "pattern": "^(?:host|user)$"
+              },
+              "pattern": "^(?:[hH][oO][sS][tT]|[uU][sS][eE][rR])$",
+              "type": "string"
+            }
+          ]
+        },
+        "value": {
+          "description": "Tag value.",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "$id": "https://uberagent.com/schemas/uberAgent-config.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "JSON Schema for uberAgent YAML configuration files. Generated from the configuration contract.",
+  "properties": {
+    "application-mapping-ignored-processes": {
+      "description": "List of regex patterns for processes to ignore in application lookup. An entry is a regex string, or a mapping with regex and an optional platform gate.",
+      "items": {
+        "else": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "if": {
+          "type": "object"
+        },
+        "then": {
+          "$ref": "#/$defs/application-mapping-ignored-process-entry"
+        }
+      },
+      "type": "array"
+    },
+    "azure-event-hubs-configurations": {
+      "description": "Azure Event Hubs credential and endpoint blocks. Referenced from receivers via azure-event-hubs-configuration-id.",
+      "items": {
+        "$ref": "#/$defs/azure-event-hubs-configuration"
+      },
+      "type": "array"
+    },
+    "browser-web-app-url-component-detail": {
+      "description": "Browser web app URL component detail configuration.",
+      "items": {
+        "$ref": "#/$defs/browser-web-app-url-component-detail-entry"
+      },
+      "type": "array"
+    },
+    "browser-web-app-url-filter": {
+      "description": "Filter for browser web app metrics and SessionFgBrowserActiveTabHost. URLs can be allowed or denied.",
+      "items": {
+        "$ref": "#/$defs/browser-web-app-url-filter-entry"
+      },
+      "type": "array"
+    },
+    "citrix-adc-configs": {
+      "description": "Citrix NetScaler / ADC configuration (Windows-only). One entry per ADC pair.",
+      "items": {
+        "$ref": "#/$defs/citrix-adc-config"
+      },
+      "type": "array"
+    },
+    "citrix-cloud-configs": {
+      "description": "Citrix Cloud configuration (Windows-only).",
+      "items": {
+        "$ref": "#/$defs/citrix-cloud-config"
+      },
+      "type": "array"
+    },
+    "config-version": {
+      "anyOf": [
+        {
+          "enum": [
+            9.0
+          ],
+          "type": "number"
+        },
+        {
+          "pattern": "^(?:(?:0{0,8}9)\\.(?:0{0,8}0))(?![\\s\\S])",
+          "type": "string"
+        }
+      ],
+      "description": "The configuration format version this file is written against: the agent release as major.minor, for example 9.0, the first release that reads YAML configuration. An agent loads every version from 9.0 up to its own release and rejects a newer one. Required in the top-level configuration file; an included file may omit it, but must declare a supported version when it declares one.",
+      "examples": [
+        "9.0"
+      ]
+    },
+    "configuration-settings": {
+      "else": {
+        "$ref": "#/$defs/configuration-settings"
+      },
+      "if": {
+        "type": "array"
+      },
+      "then": {
+        "items": {
+          "$ref": "#/$defs/configuration-settings"
+        },
+        "minItems": 1
+      }
+    },
+    "event-data-filters": {
+      "description": "Per-sourcetype event-shaping filters. Each entry drops, allows, redacts, or defers events whose payload matches a uAQL query.",
+      "items": {
+        "$ref": "#/$defs/event-data-filter"
+      },
+      "type": "array"
+    },
+    "event-logs": {
+      "description": "Event log forwarding entries. Each entry configures platform-specific event log collection (Windows Event Log or macOS Unified Log).",
+      "items": {
+        "$ref": "#/$defs/event-log"
+      },
+      "type": "array"
+    },
+    "event-triggers": {
+      "description": "Event triggers that can additionally trigger timers on specific events (Windows only).",
+      "items": {
+        "$ref": "#/$defs/event-trigger"
+      },
+      "type": "array"
+    },
+    "filesystem-monitoring": {
+      "else": {
+        "$ref": "#/$defs/filesystem-monitoring"
+      },
+      "if": {
+        "type": "array"
+      },
+      "then": {
+        "items": {
+          "$ref": "#/$defs/filesystem-monitoring"
+        },
+        "minItems": 1
+      }
+    },
+    "ignore-logon-monitoring-processes": {
+      "description": "List of process name patterns to ignore during logon monitoring (Windows-only). An entry is a regex string, or a mapping with regex and an optional platform gate.",
+      "items": {
+        "else": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "if": {
+          "type": "object"
+        },
+        "then": {
+          "$ref": "#/$defs/ignore-logon-monitoring-process-entry"
+        }
+      },
+      "type": "array"
+    },
+    "includes": {
+      "description": "Additional configuration files to include. Replaces the legacy @ConfigInclude directive.",
+      "items": {
+        "$ref": "#/$defs/include-entry"
+      },
+      "type": "array"
+    },
+    "miscellaneous": {
+      "else": {
+        "$ref": "#/$defs/miscellaneous"
+      },
+      "if": {
+        "type": "array"
+      },
+      "then": {
+        "items": {
+          "$ref": "#/$defs/miscellaneous"
+        },
+        "minItems": 1
+      }
+    },
+    "network-target-performance-process-config": {
+      "else": {
+        "$ref": "#/$defs/network-target-performance-process-config"
+      },
+      "if": {
+        "type": "array"
+      },
+      "then": {
+        "items": {
+          "$ref": "#/$defs/network-target-performance-process-config"
+        },
+        "minItems": 1
+      }
+    },
+    "nutanix-frame": {
+      "else": {
+        "$ref": "#/$defs/nutanix-frame"
+      },
+      "if": {
+        "type": "array"
+      },
+      "then": {
+        "items": {
+          "$ref": "#/$defs/nutanix-frame"
+        },
+        "minItems": 1
+      }
+    },
+    "on-demand": {
+      "else": {
+        "$ref": "#/$defs/on-demand"
+      },
+      "if": {
+        "type": "array"
+      },
+      "then": {
+        "items": {
+          "$ref": "#/$defs/on-demand"
+        },
+        "minItems": 1
+      }
+    },
+    "process-detail-send-commandline": {
+      "description": "Optionally add the command line to the ProcessDetail metrics. Use allow/deny lists to control which processes include command lines.",
+      "items": {
+        "$ref": "#/$defs/process-detail-send-commandline-entry"
+      },
+      "type": "array"
+    },
+    "process-startup-duration-wait-interval-override": {
+      "else": {
+        "$ref": "#/$defs/process-startup-duration-wait-interval-override"
+      },
+      "if": {
+        "type": "array"
+      },
+      "then": {
+        "items": {
+          "$ref": "#/$defs/process-startup-duration-wait-interval-override"
+        },
+        "minItems": 1
+      }
+    },
+    "process-startup-settings": {
+      "else": {
+        "$ref": "#/$defs/process-startup-settings"
+      },
+      "if": {
+        "type": "array"
+      },
+      "then": {
+        "items": {
+          "$ref": "#/$defs/process-startup-settings"
+        },
+        "minItems": 1
+      }
+    },
+    "process-to-application-mapping": {
+      "description": "Override uberAgent's automatic application identification. Each entry maps a regex pattern (matched against the full executable path) to an application name.",
+      "items": {
+        "$ref": "#/$defs/process-to-application-mapping-entry"
+      },
+      "type": "array"
+    },
+    "product-components": {
+      "else": {
+        "$ref": "#/$defs/product-components"
+      },
+      "if": {
+        "type": "array"
+      },
+      "then": {
+        "items": {
+          "$ref": "#/$defs/product-components"
+        },
+        "minItems": 1
+      }
+    },
+    "proxy": {
+      "else": {
+        "$ref": "#/$defs/proxy"
+      },
+      "if": {
+        "type": "array"
+      },
+      "then": {
+        "items": {
+          "$ref": "#/$defs/proxy"
+        },
+        "minItems": 1
+      }
+    },
+    "proxy-credentials": {
+      "description": "Proxy authentication credentials. Each entry maps a proxy endpoint to a credential (plaintext, XOR/Base64, or platform credential store reference).",
+      "items": {
+        "$ref": "#/$defs/proxy-credential"
+      },
+      "type": "array"
+    },
+    "proxy-routes": {
+      "description": "Proxy routing rules. Each entry maps a hostname regex to a proxy endpoint. Evaluated in declaration order; first match wins.",
+      "items": {
+        "$ref": "#/$defs/proxy-route"
+      },
+      "type": "array"
+    },
+    "receivers": {
+      "description": "Data receivers. uberAgent sends data to each configured receiver. Override per timer with the timer-level 'receivers' field.",
+      "items": {
+        "$ref": "#/$defs/receiver"
+      },
+      "type": "array"
+    },
+    "remote-configuration": {
+      "else": {
+        "$ref": "#/$defs/remote-configuration"
+      },
+      "if": {
+        "type": "array"
+      },
+      "then": {
+        "items": {
+          "$ref": "#/$defs/remote-configuration"
+        },
+        "minItems": 1
+      }
+    },
+    "script-interpreters": {
+      "description": "Script interpreter definitions for Security & Compliance Inventory test execution. Each entry maps a name to an executable and an argv template.",
+      "items": {
+        "$ref": "#/$defs/script-interpreter"
+      },
+      "type": "array"
+    },
+    "security-inventory-tests": {
+      "description": "Security & Compliance Inventory test definitions.",
+      "items": {
+        "$ref": "#/$defs/security-inventory-test"
+      },
+      "type": "array"
+    },
+    "session-detail-config": {
+      "else": {
+        "$ref": "#/$defs/session-detail-config"
+      },
+      "if": {
+        "type": "array"
+      },
+      "then": {
+        "items": {
+          "$ref": "#/$defs/session-detail-config"
+        },
+        "minItems": 1
+      }
+    },
+    "threat-detection-expressions": {
+      "description": "Reusable named uAQL functions referenced from threat-detection-rules and other expressions (ESA only).",
+      "items": {
+        "$ref": "#/$defs/threat-detection-expression"
+      },
+      "type": "array"
+    },
+    "threat-detection-rule-extensions": {
+      "description": "Per-rule overrides and exclusions for threat detection rules. Each entry targets a rule by id, event-type, or tag and refines its outcome (ESA only).",
+      "items": {
+        "$ref": "#/$defs/threat-detection-rule-extension"
+      },
+      "type": "array"
+    },
+    "threat-detection-rule-filter": {
+      "description": "Filter for threat detection rules. Allow or deny rules by a regular expression matched against the full rule ID.",
+      "items": {
+        "$ref": "#/$defs/threat-detection-rule-filter-entry"
+      },
+      "type": "array"
+    },
+    "threat-detection-rules": {
+      "description": "Threat detection engine rules. Each entry is a uAQL-based detection over a specific event type (ESA only).",
+      "items": {
+        "$ref": "#/$defs/threat-detection-rule"
+      },
+      "type": "array"
+    },
+    "timers": {
+      "description": "Collection timers. Each timer wakes up periodically, computes configured metrics, and sends results to receivers.",
+      "items": {
+        "$ref": "#/$defs/timer"
+      },
+      "type": "array"
+    },
+    "user-host-tags": {
+      "description": "Company-defined metadata tags for hosts or users (Windows-only).",
+      "items": {
+        "$ref": "#/$defs/user-host-tag"
+      },
+      "type": "array"
+    }
+  },
+  "title": "uberAgent YAML Configuration",
+  "type": "object"
+}

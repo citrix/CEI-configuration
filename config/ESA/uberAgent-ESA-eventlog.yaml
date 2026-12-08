@@ -1,0 +1,5 @@
+includes:
+  - path: uberAgent-ESA-eventlog-windows.yaml
+    platform: windows
+  - path: uberAgent-ESA-eventlog-macOS.yaml
+    platform: macos

@@ -1,0 +1,12 @@
+includes:
+  - path: uberAgent-eventdata-filter-citrix-Windows.yaml
+    platform: windows
+  - path: uberAgent-eventdata-filter-citrix-macOS.yaml
+    platform: macos
+  - path: uberAgent-eventdata-filter-citrix-Linux.yaml
+    platform: linux
+  - path: uberAgent-eventdata-filter-citrix-DNS.yaml
+    platform: windows
+  - path: uberAgent-eventdata-filter-citrix-DNS.yaml
+    platform: macos
+  - path: uberAgent-eventdata-filter-clear-extended-info.yaml

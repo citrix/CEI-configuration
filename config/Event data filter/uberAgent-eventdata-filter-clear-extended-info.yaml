@@ -1,0 +1,18 @@
+event-data-filters:
+  - action: clear
+    field:
+      - ProcID
+      - ProcGUID
+      - ProcParentID
+      - SessionID
+      - SessionGUID
+      - ProcParentName
+      - ProcPath
+      - ProcCmdline
+    query: Receiver.EnableExtendedInfo == false
+    sourcetypes:
+      - Process:ProcessDetail
+      - Process:ProcessStartup
+      - Application:Errors
+      - Process:DnsQuery
+      - Process:ProcessStatistics

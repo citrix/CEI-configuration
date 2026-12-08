@@ -1,0 +1,3307 @@
+{
+  "configVersion": {
+    "current": "9.0",
+    "oldest": "9.0"
+  },
+  "contractVersion": 3,
+  "stanzas": [
+    {
+      "diagnosticCodePrefix": "UA-YAML-CONFIG-VERSION",
+      "fields": [],
+      "key": "config-version",
+      "kind": "string",
+      "source": "Agent/Shared/Configuration/YamlCore/ConfigurationYamlCore.cpp"
+    },
+    {
+      "diagnosticCodePrefix": "UA-YAML-RECEIVERS",
+      "fields": [
+        {
+          "confKey": "ReceiverName",
+          "diagnosticCode": "UA-YAML-RECEIVER-NAME",
+          "key": "name",
+          "kind": "string",
+          "required": false
+        },
+        {
+          "confKey": "ReceiverPlatform",
+          "diagnosticCode": "UA-YAML-RECEIVER-PLATFORM",
+          "enumValues": [
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "key": "platform",
+          "kind": "enum-string-or-array",
+          "required": false
+        },
+        {
+          "confKey": "ReceiverType",
+          "diagnosticCode": "UA-YAML-RECEIVER-TYPE",
+          "enumValues": [
+            "splunk-tcp",
+            "splunk-http",
+            "elasticsearch",
+            "kafka",
+            "azure-event-hubs",
+            "uaes",
+            "etw",
+            "azure-monitor"
+          ],
+          "key": "type",
+          "kind": "enum-string",
+          "required": true
+        },
+        {
+          "confKey": "ReceiverServers",
+          "diagnosticCode": "UA-YAML-RECEIVER-SERVERS",
+          "key": "servers",
+          "kind": "string-or-string-array",
+          "required": false
+        },
+        {
+          "acceptsRuntimeQuery": false,
+          "confKey": "ReceiverRESTToken",
+          "credentialStoreReference": true,
+          "diagnosticCode": "UA-YAML-RECEIVER-REST-TOKEN",
+          "key": "rest-token",
+          "kind": "string",
+          "required": false,
+          "runtimeQueryResolved": true,
+          "runtimeQueryUnsupportedReason": "The YAML key 'rest-token' cannot be set by a uAQL query because uAQL variable names cannot contain '-'; use a literal value."
+        },
+        {
+          "acceptsRuntimeQuery": false,
+          "confKey": "ReceiverTLSClientCertificate",
+          "credentialStoreReference": true,
+          "diagnosticCode": "UA-YAML-RECEIVER-TLS-CLIENT-CERTIFICATE",
+          "key": "tls-client-certificate",
+          "kind": "string",
+          "required": false,
+          "runtimeQueryResolved": true,
+          "runtimeQueryUnsupportedReason": "The YAML key 'tls-client-certificate' cannot be set by a uAQL query because uAQL variable names cannot contain '-'; use a literal value."
+        },
+        {
+          "acceptsRuntimeQuery": false,
+          "confKey": "ReceiverElasticIngestPipeline",
+          "diagnosticCode": "UA-YAML-RECEIVER-ELASTIC-INGEST-PIPELINE",
+          "key": "elastic-ingest-pipeline",
+          "kind": "string",
+          "required": false,
+          "runtimeQueryResolved": true,
+          "runtimeQueryUnsupportedReason": "The YAML key 'elastic-ingest-pipeline' cannot be set by a uAQL query because uAQL variable names cannot contain '-'; use a literal value."
+        },
+        {
+          "acceptsRuntimeQuery": true,
+          "confKey": "ReceiverIndex",
+          "diagnosticCode": "UA-YAML-RECEIVER-INDEX",
+          "key": "index",
+          "kind": "string",
+          "required": false,
+          "runtimeQueryResolved": true
+        },
+        {
+          "acceptsRuntimeQuery": true,
+          "confKey": "ReceiverHost",
+          "diagnosticCode": "UA-YAML-RECEIVER-HOST",
+          "key": "host",
+          "kind": "string",
+          "required": false,
+          "runtimeQueryResolved": true
+        },
+        {
+          "acceptsRuntimeQuery": true,
+          "confKey": "ReceiverSource",
+          "diagnosticCode": "UA-YAML-RECEIVER-SOURCE",
+          "key": "source",
+          "kind": "string",
+          "required": false,
+          "runtimeQueryResolved": true
+        },
+        {
+          "acceptsRuntimeQuery": true,
+          "confKey": "ReceiverKafkaTopicName",
+          "diagnosticCode": "UA-YAML-RECEIVER-KAFKA-TOPIC-NAME",
+          "key": "kafka-topic-name",
+          "kind": "string",
+          "queryOnly": true,
+          "required": false
+        },
+        {
+          "acceptsRuntimeQuery": false,
+          "confKey": "ReceiverAzureEventHubsConfigurationID",
+          "diagnosticCode": "UA-YAML-RECEIVER-AZURE-EVENT-HUBS-CONFIGURATION-ID",
+          "key": "azure-event-hubs-configuration-id",
+          "kind": "guid",
+          "required": false,
+          "runtimeQueryResolved": true,
+          "runtimeQueryUnsupportedReason": "The YAML key 'azure-event-hubs-configuration-id' cannot be set by a uAQL query because uAQL variable names cannot contain '-'; use a literal value."
+        },
+        {
+          "confKey": "ReceiverETWProviderGuid",
+          "diagnosticCode": "UA-YAML-RECEIVER-ETW-PROVIDER-GUID",
+          "key": "etw-provider-guid",
+          "kind": "guid",
+          "required": false
+        },
+        {
+          "confKey": "ReceiverMaxQueueSizeRAMMB",
+          "diagnosticCode": "UA-YAML-RECEIVER-MAX-QUEUE-SIZE-RAM-MB",
+          "integerRange": {
+            "maximum": 17592186044415,
+            "minimum": 0
+          },
+          "key": "max-queue-size-ram-mb",
+          "kind": "unsigned-integer",
+          "required": false
+        },
+        {
+          "confKey": "ReceiverMaxEventsPerSendOperation",
+          "diagnosticCode": "UA-YAML-RECEIVER-MAX-EVENTS-PER-SEND-OPERATION",
+          "integerRange": {
+            "maximum": 4294967295,
+            "minimum": 0
+          },
+          "key": "max-events-per-send-operation",
+          "kind": "unsigned-integer",
+          "required": false
+        },
+        {
+          "confKey": "ReceiverMaxEventLengthBytes",
+          "description": "Optional event-length override in bytes. Splunk's effective default is 10000 bytes when unset; 0 disables the limit. Valid range: 0..4294967295 bytes. Other receiver types accept but ignore the option. Configuration-only; this setting is not enforced at runtime.",
+          "diagnosticCode": "UA-YAML-RECEIVER-MAX-EVENT-LENGTH-BYTES",
+          "integerRange": {
+            "maximum": 4294967295,
+            "minimum": 0
+          },
+          "key": "max-event-length-bytes",
+          "kind": "unsigned-integer",
+          "required": false
+        },
+        {
+          "confKey": "Receiver.EnableExtendedInfo",
+          "diagnosticCode": "UA-YAML-RECEIVER-ENABLE-EXTENDED-INFO",
+          "key": "enable-extended-info",
+          "kind": "boolean",
+          "required": false
+        },
+        {
+          "confKey": "ReceiverPersistentOutputQueue",
+          "diagnosticCode": "UA-YAML-RECEIVER-PERSISTENT-OUTPUT-QUEUE",
+          "fields": [
+            {
+              "confKey": "PersistentOutputQueueBackend",
+              "diagnosticCode": "UA-YAML-RECEIVER-POQ-BACKEND",
+              "enumValues": [
+                "SQLite",
+                "Off"
+              ],
+              "key": "backend",
+              "kind": "enum-string",
+              "required": false
+            },
+            {
+              "confKey": "PersistentOutputQueueErrorHandling",
+              "diagnosticCode": "UA-YAML-RECEIVER-POQ-ERROR-HANDLING",
+              "enumValues": [
+                "None",
+                "IgnoreFile",
+                "StopReceiver",
+                "Shutdown"
+              ],
+              "key": "error-handling",
+              "kind": "enum-string",
+              "required": false
+            },
+            {
+              "acceptsRuntimeQuery": false,
+              "confKey": "PersistentOutputQueuePathWindows",
+              "diagnosticCode": "UA-YAML-RECEIVER-POQ-PATH-WINDOWS",
+              "key": "path-windows",
+              "kind": "string",
+              "required": false,
+              "runtimeQueryResolved": true,
+              "runtimeQueryUnsupportedReason": "The YAML key 'path-windows' cannot be set by a uAQL query because uAQL variable names cannot contain '-'; use a literal value."
+            },
+            {
+              "acceptsRuntimeQuery": false,
+              "confKey": "PersistentOutputQueuePathMacOS",
+              "diagnosticCode": "UA-YAML-RECEIVER-POQ-PATH-MACOS",
+              "key": "path-macos",
+              "kind": "string",
+              "required": false,
+              "runtimeQueryResolved": true,
+              "runtimeQueryUnsupportedReason": "The YAML key 'path-macos' cannot be set by a uAQL query because uAQL variable names cannot contain '-'; use a literal value."
+            },
+            {
+              "acceptsRuntimeQuery": false,
+              "confKey": "PersistentOutputQueuePathLinux",
+              "diagnosticCode": "UA-YAML-RECEIVER-POQ-PATH-LINUX",
+              "key": "path-linux",
+              "kind": "string",
+              "required": false,
+              "runtimeQueryResolved": true,
+              "runtimeQueryUnsupportedReason": "The YAML key 'path-linux' cannot be set by a uAQL query because uAQL variable names cannot contain '-'; use a literal value."
+            },
+            {
+              "confKey": "PersistentOutputQueueMaxAge",
+              "diagnosticCode": "UA-YAML-RECEIVER-POQ-MAX-AGE",
+              "durationRange": {
+                "maxMs": null,
+                "minMs": 3600000,
+                "warnOnSubsecondRemainder": false,
+                "zeroAllowed": true
+              },
+              "key": "max-age",
+              "kind": "duration",
+              "required": false
+            },
+            {
+              "confKey": "PersistentOutputQueueNextSendAttempt",
+              "diagnosticCode": "UA-YAML-RECEIVER-POQ-NEXT-SEND-ATTEMPT",
+              "durationRange": {
+                "maxMs": null,
+                "minMs": 1000,
+                "warnOnSubsecondRemainder": false,
+                "zeroAllowed": true
+              },
+              "key": "next-send-attempt",
+              "kind": "duration",
+              "required": false
+            },
+            {
+              "confKey": "PersistentOutputQueueMaxSizeMB",
+              "diagnosticCode": "UA-YAML-RECEIVER-POQ-MAX-SIZE-MB",
+              "integerRange": {
+                "maximum": 4294967295,
+                "minimum": 0
+              },
+              "key": "max-size-mb",
+              "kind": "unsigned-integer",
+              "required": false
+            },
+            {
+              "confKey": "PersistentOutputQueueMaxInMemoryBulkOperations",
+              "diagnosticCode": "UA-YAML-RECEIVER-POQ-MAX-IN-MEMORY-BULK-OPERATIONS",
+              "integerRange": {
+                "maximum": 4294967295,
+                "minimum": 0
+              },
+              "key": "max-in-memory-bulk-operations",
+              "kind": "unsigned-integer",
+              "required": false
+            }
+          ],
+          "key": "persistent-output-queue",
+          "kind": "object",
+          "required": false
+        }
+      ],
+      "key": "receivers",
+      "kind": "object-array",
+      "requireIf": [
+        {
+          "diagnosticCode": "UA-YAML-RECEIVER-AZURE-EVENT-HUBS-CONFIGURATION-ID-REQUIRED",
+          "if": {
+            "equals": "azure-event-hubs",
+            "key": "type"
+          },
+          "message": "An azure-event-hubs receiver needs azure-event-hubs-configuration-id, the id of an entry in azure-event-hubs-configurations; without it the agent discards the receiver and sends it no data.",
+          "require": [
+            "azure-event-hubs-configuration-id"
+          ]
+        }
+      ],
+      "source": "Agent/Shared/Configuration/YamlCore/ConfigurationYamlCore.cpp"
+    },
+    {
+      "diagnosticCodePrefix": "UA-YAML-ON-DEMAND",
+      "fields": [
+        {
+          "confKey": "OnDemandUAMetrics",
+          "diagnosticCode": "UA-YAML-ON-DEMAND-UA-METRICS",
+          "key": "ua-metrics",
+          "kind": "string-or-string-array",
+          "required": false
+        },
+        {
+          "confKey": "OnDemandReceivers",
+          "diagnosticCode": "UA-YAML-ON-DEMAND-RECEIVERS",
+          "key": "receivers",
+          "kind": "string-or-string-array",
+          "required": false
+        },
+        {
+          "confKey": "OnDemand.Platform",
+          "diagnosticCode": "UA-YAML-ON-DEMAND-PLATFORM",
+          "enumValues": [
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "key": "platform",
+          "kind": "enum-string-or-array",
+          "required": false
+        }
+      ],
+      "key": "on-demand",
+      "kind": "object",
+      "platformBlocks": true,
+      "source": "Agent/Shared/Configuration/YamlCore/ConfigurationYamlCore.cpp"
+    },
+    {
+      "diagnosticCodePrefix": "UA-YAML-TIMERS",
+      "fields": [
+        {
+          "confKey": "TimerName",
+          "diagnosticCode": "UA-YAML-TIMER-NAME",
+          "key": "name",
+          "kind": "string",
+          "nonEmpty": true,
+          "required": true
+        },
+        {
+          "confKey": "TimerComment",
+          "diagnosticCode": "UA-YAML-TIMER-COMMENT",
+          "key": "comment",
+          "kind": "string",
+          "required": false
+        },
+        {
+          "confKey": "TimerEventTrigger",
+          "diagnosticCode": "UA-YAML-TIMER-EVENT-TRIGGER",
+          "key": "event-trigger",
+          "kind": "string-or-string-array",
+          "rejectsEmptyList": true,
+          "required": false
+        },
+        {
+          "confKey": "TimerInterval",
+          "diagnosticCode": "UA-YAML-TIMER-INTERVAL",
+          "durationRange": {
+            "maxMs": null,
+            "minMs": 0,
+            "warnOnSubsecondRemainder": false,
+            "zeroAllowed": true
+          },
+          "key": "interval",
+          "kind": "duration",
+          "required": false
+        },
+        {
+          "confKey": "TimerStartDelay",
+          "diagnosticCode": "UA-YAML-TIMER-START-DELAY",
+          "durationRange": {
+            "maxMs": null,
+            "minMs": 0,
+            "warnOnSubsecondRemainder": false,
+            "zeroAllowed": true
+          },
+          "key": "start-delay",
+          "kind": "duration",
+          "required": false
+        },
+        {
+          "confKey": "TimerPersistInterval",
+          "diagnosticCode": "UA-YAML-TIMER-PERSIST-INTERVAL",
+          "key": "persist-interval",
+          "kind": "boolean",
+          "required": false
+        },
+        {
+          "confKey": "TimerUAMetrics",
+          "diagnosticCode": "UA-YAML-TIMER-UA-METRICS",
+          "key": "ua-metrics",
+          "kind": "string-or-string-array",
+          "required": false
+        },
+        {
+          "confKey": "TimerPerfCounters",
+          "diagnosticCode": "UA-YAML-TIMER-PERF-COUNTERS",
+          "key": "perf-counters",
+          "kind": "string-or-string-array",
+          "required": false
+        },
+        {
+          "confKey": "TimerScripts",
+          "diagnosticCode": "UA-YAML-TIMER-SCRIPTS",
+          "fields": [
+            {
+              "confKey": "TimerScriptCommand",
+              "diagnosticCode": "UA-YAML-TIMER-SCRIPT-COMMAND",
+              "key": "command",
+              "kind": "string",
+              "required": true
+            }
+          ],
+          "key": "scripts",
+          "kind": "object-array",
+          "required": false
+        },
+        {
+          "confKey": "TimerScriptContext",
+          "diagnosticCode": "UA-YAML-TIMER-SCRIPT-CONTEXT",
+          "enumPlatforms": {
+            "root": [
+              "macos",
+              "linux"
+            ],
+            "session-0-as-system": [
+              "windows"
+            ],
+            "user": [
+              "macos",
+              "linux"
+            ],
+            "user-session-as-system": [
+              "windows"
+            ],
+            "user-session-as-user": [
+              "windows"
+            ]
+          },
+          "enumValues": [
+            "session-0-as-system",
+            "user-session-as-system",
+            "user-session-as-user",
+            "root",
+            "user"
+          ],
+          "key": "script-context",
+          "kind": "enum-string",
+          "required": false
+        },
+        {
+          "confKey": "TimerScriptTimeout",
+          "diagnosticCode": "UA-YAML-TIMER-SCRIPT-TIMEOUT",
+          "durationRange": {
+            "maxMs": null,
+            "minMs": 0,
+            "warnOnSubsecondRemainder": false,
+            "zeroAllowed": true
+          },
+          "key": "script-timeout",
+          "kind": "duration",
+          "required": false
+        },
+        {
+          "confKey": "TimerEventLogs",
+          "diagnosticCode": "UA-YAML-TIMER-EVENT-LOGS",
+          "key": "event-logs",
+          "kind": "string-or-string-array",
+          "required": false
+        },
+        {
+          "confKey": "TimerReceivers",
+          "diagnosticCode": "UA-YAML-TIMER-RECEIVERS",
+          "key": "receivers",
+          "kind": "string-or-string-array",
+          "required": false
+        },
+        {
+          "confKey": "TimerPlatform",
+          "diagnosticCode": "UA-YAML-TIMER-PLATFORM",
+          "enumValues": [
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "key": "platform",
+          "kind": "enum-string-or-array",
+          "required": false
+        }
+      ],
+      "key": "timers",
+      "kind": "object-array",
+      "requireAnyOf": [
+        {
+          "diagnosticCode": "UA-YAML-TIMER-INTERVAL-OR-EVENT-TRIGGER",
+          "keys": [
+            "interval",
+            "event-trigger"
+          ],
+          "message": "A timer must specify 'interval', 'event-trigger', or both"
+        }
+      ],
+      "source": "Agent/Shared/Configuration/YamlCore/ConfigurationYamlCore.cpp"
+    },
+    {
+      "description": "Event triggers that can additionally trigger timers on specific events (Windows only).",
+      "diagnosticCodePrefix": "UA-YAML-EVENT-TRIGGERS",
+      "fields": [
+        {
+          "confKey": "EventTriggerName",
+          "diagnosticCode": "UA-YAML-EVENT-TRIGGER-NAME",
+          "key": "name",
+          "kind": "string",
+          "nonEmpty": true,
+          "required": true
+        },
+        {
+          "confKey": "EventTriggerTypes",
+          "diagnosticCode": "UA-YAML-EVENT-TRIGGER-TYPES",
+          "enumValues": [
+            "user-logon",
+            "session-connection-state-change",
+            "session-roaming"
+          ],
+          "key": "types",
+          "kind": "enum-string-or-array",
+          "rejectsEmptyList": true,
+          "required": true
+        },
+        {
+          "confKey": "EventTriggerQuery",
+          "diagnosticCode": "UA-YAML-EVENT-TRIGGER-QUERY",
+          "key": "query",
+          "kind": "string-or-boolean",
+          "required": false
+        },
+        {
+          "confKey": "EventTriggerPlatform",
+          "diagnosticCode": "UA-YAML-EVENT-TRIGGER-PLATFORM",
+          "enumValues": [
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "key": "platform",
+          "kind": "enum-string-or-array",
+          "required": false
+        }
+      ],
+      "key": "event-triggers",
+      "kind": "object-array",
+      "platforms": [
+        "windows"
+      ],
+      "source": "Agent/Shared/Configuration/YamlCore/ConfigurationYamlCore.cpp"
+    },
+    {
+      "diagnosticCodePrefix": "UA-YAML-MISCELLANEOUS",
+      "fields": [
+        {
+          "confKey": "DebugMode",
+          "diagnosticCode": "UA-YAML-MISCELLANEOUS-DEBUG-MODE",
+          "key": "debug-mode",
+          "kind": "boolean",
+          "required": false
+        },
+        {
+          "confKey": "NoTelemetry",
+          "diagnosticCode": "UA-YAML-MISCELLANEOUS-NO-TELEMETRY",
+          "hidden": true,
+          "key": "no-telemetry",
+          "kind": "boolean",
+          "required": false
+        },
+        {
+          "confKey": "TelemetryStaging",
+          "diagnosticCode": "UA-YAML-MISCELLANEOUS-TELEMETRY-STAGING",
+          "hidden": true,
+          "key": "telemetry-staging",
+          "kind": "boolean",
+          "required": false
+        },
+        {
+          "confKey": "LogFileCount",
+          "diagnosticCode": "UA-YAML-MISCELLANEOUS-LOG-FILE-COUNT",
+          "integerRange": {
+            "maximum": 4294967295,
+            "minimum": 1
+          },
+          "key": "log-file-count",
+          "kind": "unsigned-integer",
+          "required": false
+        },
+        {
+          "confKey": "EncryptUserNames",
+          "diagnosticCode": "UA-YAML-MISCELLANEOUS-ENCRYPT-USER-NAMES",
+          "key": "encrypt-user-names",
+          "kind": "boolean",
+          "required": false
+        },
+        {
+          "confKey": "RegisterIEAddon",
+          "diagnosticCode": "UA-YAML-MISCELLANEOUS-REGISTER-IE-ADDON",
+          "enumValues": [
+            "do-nothing",
+            "register",
+            "deregister"
+          ],
+          "key": "register-ie-addon",
+          "kind": "enum-string",
+          "platforms": [
+            "windows"
+          ],
+          "required": false
+        },
+        {
+          "confKey": "BrowserDataCollection",
+          "diagnosticCode": "UA-YAML-MISCELLANEOUS-BROWSER-DATA-COLLECTION",
+          "enumValues": [
+            "do-nothing",
+            "enable",
+            "disable"
+          ],
+          "key": "browser-data-collection",
+          "kind": "enum-string",
+          "required": false
+        },
+        {
+          "confKey": "LicenseFilePath",
+          "diagnosticCode": "UA-YAML-MISCELLANEOUS-LICENSE-FILE-PATH",
+          "key": "license-file-path",
+          "kind": "string",
+          "required": false
+        },
+        {
+          "confKey": "RegistryMonitoring",
+          "diagnosticCode": "UA-YAML-MISCELLANEOUS-REGISTRY-MONITORING",
+          "key": "registry-monitoring",
+          "kind": "boolean",
+          "platforms": [
+            "windows"
+          ],
+          "required": false
+        },
+        {
+          "confKey": "RemoteThreadMonitoring",
+          "diagnosticCode": "UA-YAML-MISCELLANEOUS-REMOTE-THREAD-MONITORING",
+          "key": "remote-thread-monitoring",
+          "kind": "boolean",
+          "platforms": [
+            "windows"
+          ],
+          "required": false
+        },
+        {
+          "confKey": "WmiProvider",
+          "diagnosticCode": "UA-YAML-MISCELLANEOUS-WMI-PROVIDER",
+          "enumValues": [
+            "powershell",
+            "uberAgent"
+          ],
+          "key": "wmi-provider",
+          "kind": "enum-string",
+          "platforms": [
+            "windows"
+          ],
+          "required": false
+        },
+        {
+          "confKey": "CitrixMonitorODataProtocol",
+          "diagnosticCode": "UA-YAML-MISCELLANEOUS-CITRIX-MONITOR-ODATA-PROTOCOL",
+          "enumValues": [
+            "http",
+            "https"
+          ],
+          "key": "citrix-monitor-odata-protocol",
+          "kind": "enum-string",
+          "platforms": [
+            "windows"
+          ],
+          "required": false
+        },
+        {
+          "confKey": "ConfigFlags",
+          "diagnosticCode": "UA-YAML-MISCELLANEOUS-CONFIG-FLAGS",
+          "fields": [
+            {
+              "confKey": "ConfigFlags.NoGatewayCheck",
+              "diagnosticCode": "UA-YAML-CONFIG-FLAGS-NO-GATEWAY-CHECK",
+              "key": "no-gateway-check",
+              "kind": "boolean",
+              "required": false
+            },
+            {
+              "confKey": "ConfigFlags.AppNameIsAppID",
+              "diagnosticCode": "UA-YAML-CONFIG-FLAGS-APP-NAME-IS-APP-ID",
+              "key": "app-name-is-app-id",
+              "kind": "boolean",
+              "required": false
+            },
+            {
+              "confKey": "ConfigFlags.IEIgnoreFrames",
+              "diagnosticCode": "UA-YAML-CONFIG-FLAGS-IE-IGNORE-FRAMES",
+              "key": "ie-ignore-frames",
+              "kind": "boolean",
+              "platforms": [
+                "windows"
+              ],
+              "required": false
+            },
+            {
+              "confKey": "ConfigFlags.RegMonSvcDebugOutput",
+              "diagnosticCode": "UA-YAML-CONFIG-FLAGS-REG-MON-SVC-DEBUG-OUTPUT",
+              "key": "reg-mon-svc-debug-output",
+              "kind": "boolean",
+              "required": false
+            },
+            {
+              "confKey": "ConfigFlags.TLSRevocationChecksDisabled",
+              "diagnosticCode": "UA-YAML-CONFIG-FLAGS-TLS-REVOCATION-CHECKS-DISABLED",
+              "key": "tls-revocation-checks-disabled",
+              "kind": "boolean",
+              "required": false
+            },
+            {
+              "confKey": "ConfigFlags.TLSRevocationChecksBestEffort",
+              "diagnosticCode": "UA-YAML-CONFIG-FLAGS-TLS-REVOCATION-CHECKS-BEST-EFFORT",
+              "key": "tls-revocation-checks-best-effort",
+              "kind": "boolean",
+              "required": false
+            },
+            {
+              "confKey": "ConfigFlags.TLSVerifyPeerDisabled",
+              "diagnosticCode": "UA-YAML-CONFIG-FLAGS-TLS-VERIFY-PEER-DISABLED",
+              "key": "tls-verify-peer-disabled",
+              "kind": "boolean",
+              "required": false
+            },
+            {
+              "confKey": "ConfigFlags.TLSVerifyHostDisabled",
+              "diagnosticCode": "UA-YAML-CONFIG-FLAGS-TLS-VERIFY-HOST-DISABLED",
+              "key": "tls-verify-host-disabled",
+              "kind": "boolean",
+              "required": false
+            },
+            {
+              "confKey": "ConfigFlags.HttpRedirectRestrictionsDisabled",
+              "diagnosticCode": "UA-YAML-CONFIG-FLAGS-HTTP-REDIRECT-RESTRICTIONS-DISABLED",
+              "key": "http-redirect-restrictions-disabled",
+              "kind": "boolean",
+              "required": false
+            },
+            {
+              "confKey": "ConfigFlags.ForceCitrixMetricsDetermination",
+              "diagnosticCode": "UA-YAML-CONFIG-FLAGS-FORCE-CITRIX-METRICS-DETERMINATION",
+              "key": "force-citrix-metrics-determination",
+              "kind": "boolean",
+              "required": false
+            },
+            {
+              "confKey": "ConfigFlags.EnableSystemLog",
+              "diagnosticCode": "UA-YAML-CONFIG-FLAGS-ENABLE-SYSTEM-LOG",
+              "key": "enable-system-log",
+              "kind": "boolean",
+              "required": false
+            },
+            {
+              "confKey": "ConfigFlags.TraceLocking",
+              "diagnosticCode": "UA-YAML-CONFIG-FLAGS-TRACE-LOCKING",
+              "key": "trace-locking",
+              "kind": "boolean",
+              "required": false
+            },
+            {
+              "confKey": "ConfigFlags.NoInterpretedVM",
+              "diagnosticCode": "UA-YAML-CONFIG-FLAGS-NO-INTERPRETED-VM",
+              "key": "no-interpreted-vm",
+              "kind": "boolean",
+              "required": false
+            },
+            {
+              "confKey": "ConfigFlags.DisableSetFilePermissionsOnExec",
+              "diagnosticCode": "UA-YAML-CONFIG-FLAGS-DISABLE-SET-FILE-PERMISSIONS-ON-EXEC",
+              "key": "disable-set-file-permissions-on-exec",
+              "kind": "boolean",
+              "required": false
+            },
+            {
+              "confKey": "ConfigFlags.DisableUserInputDelay",
+              "diagnosticCode": "UA-YAML-CONFIG-FLAGS-DISABLE-USER-INPUT-DELAY",
+              "key": "disable-user-input-delay",
+              "kind": "boolean",
+              "required": false
+            },
+            {
+              "confKey": "ConfigFlags.DisableBrowserIntegrityCheck",
+              "diagnosticCode": "UA-YAML-CONFIG-FLAGS-DISABLE-BROWSER-INTEGRITY-CHECK",
+              "key": "disable-browser-integrity-check",
+              "kind": "boolean",
+              "required": false
+            },
+            {
+              "confKey": "ConfigFlags.DisableCitrixNsapIntegrityCheck",
+              "diagnosticCode": "UA-YAML-CONFIG-FLAGS-DISABLE-CITRIX-NSAP-INTEGRITY-CHECK",
+              "key": "disable-citrix-nsap-integrity-check",
+              "kind": "boolean",
+              "platforms": [
+                "windows"
+              ],
+              "required": false
+            },
+            {
+              "confKey": "ConfigFlags.SessionHelperQueryDelayMs",
+              "diagnosticCode": "UA-YAML-CONFIG-FLAGS-SESSION-HELPER-QUERY-DELAY",
+              "durationRange": {
+                "maxMs": null,
+                "minMs": 0,
+                "warnOnSubsecondRemainder": false,
+                "zeroAllowed": false
+              },
+              "key": "session-helper-query-delay",
+              "kind": "duration",
+              "required": false
+            },
+            {
+              "confKey": "ConfigFlags.POQSendWaitDelayMs",
+              "diagnosticCode": "UA-YAML-CONFIG-FLAGS-POQ-SEND-WAIT-DELAY",
+              "durationRange": {
+                "maxMs": 10000,
+                "minMs": 100,
+                "warnOnSubsecondRemainder": false,
+                "zeroAllowed": false
+              },
+              "key": "poq-send-wait-delay",
+              "kind": "duration",
+              "required": false
+            },
+            {
+              "confKey": "ConfigFlags.POQTimeoutMs",
+              "diagnosticCode": "UA-YAML-CONFIG-FLAGS-POQ-TIMEOUT",
+              "durationRange": {
+                "maxMs": 100000,
+                "minMs": 100,
+                "warnOnSubsecondRemainder": false,
+                "zeroAllowed": false
+              },
+              "key": "poq-timeout",
+              "kind": "duration",
+              "required": false
+            },
+            {
+              "confKey": "ConfigFlags.NetworkCommunicationTimeoutMs",
+              "diagnosticCode": "UA-YAML-CONFIG-FLAGS-NETWORK-COMMUNICATION-TIMEOUT",
+              "durationRange": {
+                "maxMs": 1000000,
+                "minMs": 100,
+                "warnOnSubsecondRemainder": false,
+                "zeroAllowed": false
+              },
+              "key": "network-communication-timeout",
+              "kind": "duration",
+              "required": false
+            },
+            {
+              "confKey": "ConfigFlags.LockEnterMaxWaitMs",
+              "diagnosticCode": "UA-YAML-CONFIG-FLAGS-LOCK-ENTER-MAX-WAIT",
+              "durationRange": {
+                "maxMs": null,
+                "minMs": 100,
+                "warnOnSubsecondRemainder": false,
+                "zeroAllowed": false
+              },
+              "key": "lock-enter-max-wait",
+              "kind": "duration",
+              "required": false
+            },
+            {
+              "confKey": "ConfigFlags.LockHeldMaxWaitMs",
+              "diagnosticCode": "UA-YAML-CONFIG-FLAGS-LOCK-HELD-MAX-WAIT",
+              "durationRange": {
+                "maxMs": null,
+                "minMs": 100,
+                "warnOnSubsecondRemainder": false,
+                "zeroAllowed": false
+              },
+              "key": "lock-held-max-wait",
+              "kind": "duration",
+              "required": false
+            },
+            {
+              "confKey": "ConfigFlags.InternalScriptTimeoutMs",
+              "diagnosticCode": "UA-YAML-CONFIG-FLAGS-INTERNAL-SCRIPT-TIMEOUT",
+              "durationRange": {
+                "maxMs": null,
+                "minMs": 100,
+                "warnOnSubsecondRemainder": false,
+                "zeroAllowed": true
+              },
+              "key": "internal-script-timeout",
+              "kind": "duration",
+              "required": false
+            },
+            {
+              "confKey": "ConfigFlags.BootDetailTimeoutMs",
+              "diagnosticCode": "UA-YAML-CONFIG-FLAGS-BOOT-DETAIL-TIMEOUT",
+              "durationRange": {
+                "maxMs": null,
+                "minMs": 60000,
+                "warnOnSubsecondRemainder": false,
+                "zeroAllowed": false
+              },
+              "key": "boot-detail-timeout",
+              "kind": "duration",
+              "required": false
+            },
+            {
+              "confKey": "ConfigFlags.RegistryEventsCacheTtlSec",
+              "diagnosticCode": "UA-YAML-CONFIG-FLAGS-REGISTRY-EVENTS-CACHE-TTL",
+              "durationRange": {
+                "maxMs": null,
+                "minMs": 1000,
+                "warnOnSubsecondRemainder": false,
+                "zeroAllowed": false
+              },
+              "key": "registry-events-cache-ttl",
+              "kind": "duration",
+              "platforms": [
+                "windows"
+              ],
+              "required": false
+            },
+            {
+              "confKey": "ConfigFlags.CitrixODataAPIMaximumAttempts",
+              "diagnosticCode": "UA-YAML-CONFIG-FLAGS-CITRIX-ODATA-API-MAXIMUM-ATTEMPTS",
+              "integerRange": {
+                "maximum": 9223372036854775807,
+                "minimum": 1
+              },
+              "key": "citrix-odata-api-maximum-attempts",
+              "kind": "unsigned-integer",
+              "required": false
+            },
+            {
+              "confKey": "ConfigFlags.CitrixSDKMaxRecordCount",
+              "diagnosticCode": "UA-YAML-CONFIG-FLAGS-CITRIX-SDK-MAX-RECORD-COUNT",
+              "integerRange": {
+                "maximum": 9223372036854775807,
+                "minimum": 0
+              },
+              "key": "citrix-sdk-max-record-count",
+              "kind": "unsigned-integer",
+              "required": false
+            },
+            {
+              "confKey": "ConfigFlags.NetworkDriverMaximumConnectionLimit",
+              "diagnosticCode": "UA-YAML-CONFIG-FLAGS-NETWORK-DRIVER-MAXIMUM-CONNECTION-LIMIT",
+              "integerRange": {
+                "maximum": 65535,
+                "minimum": 1
+              },
+              "key": "network-driver-maximum-connection-limit",
+              "kind": "unsigned-integer",
+              "platforms": [
+                "windows"
+              ],
+              "required": false
+            },
+            {
+              "confKey": "ConfigFlags.RegDataMaxLength",
+              "description": "Maximum registry value data length in bytes. The agent rounds an odd value down to the next even number.",
+              "diagnosticCode": "UA-YAML-CONFIG-FLAGS-REG-DATA-MAX-LENGTH",
+              "integerRange": {
+                "maximum": 18446744073709551615,
+                "minimum": 0
+              },
+              "key": "reg-data-max-length",
+              "kind": "unsigned-integer",
+              "required": false,
+              "roundsDownToEven": true
+            },
+            {
+              "confKey": "ConfigFlags.MaxProcessEventQueueSize",
+              "diagnosticCode": "UA-YAML-CONFIG-FLAGS-MAX-PROCESS-EVENT-QUEUE-SIZE",
+              "integerRange": {
+                "maximum": 9223372036854775807,
+                "minimum": 100
+              },
+              "key": "max-process-event-queue-size",
+              "kind": "unsigned-integer",
+              "required": false
+            },
+            {
+              "confKey": "ConfigFlags.MaxLibraryEventQueueSize",
+              "diagnosticCode": "UA-YAML-CONFIG-FLAGS-MAX-LIBRARY-EVENT-QUEUE-SIZE",
+              "integerRange": {
+                "maximum": 9223372036854775807,
+                "minimum": 100
+              },
+              "key": "max-library-event-queue-size",
+              "kind": "unsigned-integer",
+              "required": false
+            },
+            {
+              "confKey": "ConfigFlags.MaxThreadEventQueueSize",
+              "diagnosticCode": "UA-YAML-CONFIG-FLAGS-MAX-THREAD-EVENT-QUEUE-SIZE",
+              "integerRange": {
+                "maximum": 9223372036854775807,
+                "minimum": 100
+              },
+              "key": "max-thread-event-queue-size",
+              "kind": "unsigned-integer",
+              "required": false
+            },
+            {
+              "confKey": "ConfigFlags.MaxRegistryEventQueueSize",
+              "diagnosticCode": "UA-YAML-CONFIG-FLAGS-MAX-REGISTRY-EVENT-QUEUE-SIZE",
+              "integerRange": {
+                "maximum": 9223372036854775807,
+                "minimum": 100
+              },
+              "key": "max-registry-event-queue-size",
+              "kind": "unsigned-integer",
+              "required": false
+            },
+            {
+              "confKey": "ConfigFlags.MaxProcessBatchSize",
+              "diagnosticCode": "UA-YAML-CONFIG-FLAGS-MAX-PROCESS-BATCH-SIZE",
+              "integerRange": {
+                "maximum": 4294967295,
+                "minimum": 100
+              },
+              "key": "max-process-batch-size",
+              "kind": "unsigned-integer",
+              "required": false
+            },
+            {
+              "confKey": "ConfigFlags.MaxLibrariesBatchSize",
+              "diagnosticCode": "UA-YAML-CONFIG-FLAGS-MAX-LIBRARIES-BATCH-SIZE",
+              "integerRange": {
+                "maximum": 4294967295,
+                "minimum": 100
+              },
+              "key": "max-libraries-batch-size",
+              "kind": "unsigned-integer",
+              "required": false
+            },
+            {
+              "confKey": "ConfigFlags.AzureEventHubsMaxEventSizeKB",
+              "diagnosticCode": "UA-YAML-CONFIG-FLAGS-AZURE-EVENT-HUBS-MAX-EVENT-SIZE-KB",
+              "integerRange": {
+                "maximum": 9223372036854775807,
+                "minimum": 10
+              },
+              "key": "azure-event-hubs-max-event-size-kb",
+              "kind": "unsigned-integer",
+              "required": false
+            },
+            {
+              "confKey": "ConfigFlags.RegistryEventsCacheSize",
+              "diagnosticCode": "UA-YAML-CONFIG-FLAGS-REGISTRY-EVENTS-CACHE-SIZE",
+              "integerRange": {
+                "maximum": 18446744073709551615,
+                "minimum": 1
+              },
+              "key": "registry-events-cache-size",
+              "kind": "unsigned-integer",
+              "platforms": [
+                "windows"
+              ],
+              "required": false
+            },
+            {
+              "confKey": "ConfigFlags.CredentialStoreServiceName",
+              "diagnosticCode": "UA-YAML-CONFIG-FLAGS-CREDENTIAL-STORE-SERVICE-NAME",
+              "key": "credential-store-service-name",
+              "kind": "string",
+              "required": false
+            },
+            {
+              "confKey": "ConfigFlags.TraceLogFilterExpression",
+              "diagnosticCode": "UA-YAML-CONFIG-FLAGS-TRACE-LOG-FILTER-EXPRESSION",
+              "key": "trace-log-filter-expression",
+              "kind": "string",
+              "regex": {
+                "engine": "boost-regex",
+                "ignoreCase": true,
+                "syntax": "perl"
+              },
+              "required": false
+            }
+          ],
+          "key": "config-flags",
+          "kind": "object",
+          "required": false
+        },
+        {
+          "confKey": "Miscellaneous.Platform",
+          "diagnosticCode": "UA-YAML-MISCELLANEOUS-PLATFORM",
+          "enumValues": [
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "key": "platform",
+          "kind": "enum-string-or-array",
+          "required": false
+        }
+      ],
+      "key": "miscellaneous",
+      "kind": "object",
+      "platformBlocks": true,
+      "source": "Agent/Shared/Configuration/YamlCore/ConfigurationYamlCore.cpp"
+    },
+    {
+      "diagnosticCodePrefix": "UA-YAML-AZURE-EVENT-HUBS-CONFIGURATIONS",
+      "fields": [
+        {
+          "acceptsRuntimeQuery": true,
+          "confKey": "AzureEventHubsConfiguration.ID",
+          "diagnosticCode": "UA-YAML-AZURE-EVENT-HUBS-CONFIGURATION-ID",
+          "key": "id",
+          "kind": "guid",
+          "required": false,
+          "runtimeQueryResolved": true,
+          "uniqueAcrossEntries": true
+        },
+        {
+          "confKey": "AzureEventHubsConfiguration.Platform",
+          "diagnosticCode": "UA-YAML-AZURE-EVENT-HUBS-CONFIGURATION-PLATFORM",
+          "enumValues": [
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "key": "platform",
+          "kind": "enum-string-or-array",
+          "required": false
+        },
+        {
+          "acceptsRuntimeQuery": false,
+          "confKey": "AzureEventHubsConfiguration.AuthenticationURL",
+          "diagnosticCode": "UA-YAML-AZURE-EVENT-HUBS-CONFIGURATION-AUTHENTICATION-URL",
+          "key": "authentication-url",
+          "kind": "uri",
+          "nonEmpty": true,
+          "required": false,
+          "runtimeQueryResolved": true,
+          "runtimeQueryUnsupportedReason": "The YAML key 'authentication-url' cannot be set by a uAQL query because uAQL variable names cannot contain '-'; use a literal value."
+        },
+        {
+          "acceptsRuntimeQuery": false,
+          "confKey": "AzureEventHubsConfiguration.SendDataURL",
+          "diagnosticCode": "UA-YAML-AZURE-EVENT-HUBS-CONFIGURATION-SEND-DATA-URL",
+          "key": "send-data-url",
+          "kind": "uri",
+          "nonEmpty": true,
+          "required": false,
+          "runtimeQueryResolved": true,
+          "runtimeQueryUnsupportedReason": "The YAML key 'send-data-url' cannot be set by a uAQL query because uAQL variable names cannot contain '-'; use a literal value."
+        },
+        {
+          "acceptsRuntimeQuery": true,
+          "confKey": "AzureEventHubsConfiguration.Namespace",
+          "diagnosticCode": "UA-YAML-AZURE-EVENT-HUBS-CONFIGURATION-NAMESPACE",
+          "key": "namespace",
+          "kind": "string",
+          "nonEmpty": true,
+          "required": false,
+          "runtimeQueryResolved": true
+        },
+        {
+          "acceptsRuntimeQuery": false,
+          "confKey": "AzureEventHubsConfiguration.HubName",
+          "diagnosticCode": "UA-YAML-AZURE-EVENT-HUBS-CONFIGURATION-HUB-NAME",
+          "key": "hub-name",
+          "kind": "string",
+          "nonEmpty": true,
+          "required": false,
+          "runtimeQueryResolved": true,
+          "runtimeQueryUnsupportedReason": "The YAML key 'hub-name' cannot be set by a uAQL query because uAQL variable names cannot contain '-'; use a literal value."
+        },
+        {
+          "acceptsRuntimeQuery": false,
+          "confKey": "AzureEventHubsConfiguration.TenantID",
+          "diagnosticCode": "UA-YAML-AZURE-EVENT-HUBS-CONFIGURATION-TENANT-ID",
+          "key": "tenant-id",
+          "kind": "guid",
+          "nonEmpty": true,
+          "required": false,
+          "runtimeQueryResolved": true,
+          "runtimeQueryUnsupportedReason": "The YAML key 'tenant-id' cannot be set by a uAQL query because uAQL variable names cannot contain '-'; use a literal value."
+        },
+        {
+          "acceptsRuntimeQuery": false,
+          "confKey": "AzureEventHubsConfiguration.ClientID",
+          "diagnosticCode": "UA-YAML-AZURE-EVENT-HUBS-CONFIGURATION-CLIENT-ID",
+          "key": "client-id",
+          "kind": "guid",
+          "nonEmpty": true,
+          "required": false,
+          "runtimeQueryResolved": true,
+          "runtimeQueryUnsupportedReason": "The YAML key 'client-id' cannot be set by a uAQL query because uAQL variable names cannot contain '-'; use a literal value."
+        },
+        {
+          "acceptsRuntimeQuery": false,
+          "confKey": "AzureEventHubsConfiguration.ClientSecret",
+          "credentialStoreReference": true,
+          "diagnosticCode": "UA-YAML-AZURE-EVENT-HUBS-CONFIGURATION-CLIENT-SECRET",
+          "key": "client-secret",
+          "kind": "string",
+          "nonEmpty": true,
+          "required": false,
+          "runtimeQueryResolved": true,
+          "runtimeQueryUnsupportedReason": "The YAML key 'client-secret' cannot be set by a uAQL query because uAQL variable names cannot contain '-'; use a literal value."
+        }
+      ],
+      "inertPlaceholderEntries": true,
+      "key": "azure-event-hubs-configurations",
+      "kind": "object-array",
+      "source": "Agent/Shared/Configuration/YamlCore/ConfigurationYamlCore.cpp",
+      "uniqueAcrossEntries": [
+        {
+          "caseInsensitive": true,
+          "diagnosticCode": "UA-YAML-AZURE-EVENT-HUBS-CONFIGURATION-DUPLICATE-ID",
+          "field": "id",
+          "message": "Duplicate Azure Event Hubs configuration id"
+        }
+      ]
+    },
+    {
+      "diagnosticCodePrefix": "UA-YAML-EVENT-LOGS",
+      "discriminator": "platform",
+      "fields": [
+        {
+          "confKey": "EventLog.Name",
+          "diagnosticCode": "UA-YAML-EVENT-LOG-NAME",
+          "key": "name",
+          "kind": "string",
+          "nonEmpty": true,
+          "required": true
+        },
+        {
+          "confKey": "EventLog.Platform",
+          "diagnosticCode": "UA-YAML-EVENT-LOG-PLATFORM",
+          "enumValues": [
+            "windows",
+            "macos"
+          ],
+          "key": "platform",
+          "kind": "enum-string",
+          "required": true
+        }
+      ],
+      "key": "event-logs",
+      "kind": "object-array",
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "source": "Agent/Shared/Configuration/YamlCore/ConfigurationYamlCore.cpp",
+      "variants": [
+        {
+          "fields": [
+            {
+              "confKey": "EventLog.Channel",
+              "diagnosticCode": "UA-YAML-EVENT-LOG-CHANNEL",
+              "key": "channel",
+              "kind": "string",
+              "nonEmpty": true,
+              "required": true
+            },
+            {
+              "confKey": "EventLog.Providers",
+              "diagnosticCode": "UA-YAML-EVENT-LOG-PROVIDERS",
+              "key": "providers",
+              "kind": "string-or-string-array",
+              "required": false
+            },
+            {
+              "confKey": "EventLog.EventFilterXPaths",
+              "diagnosticCode": "UA-YAML-EVENT-LOG-EVENT-FILTER-XPATHS",
+              "key": "event-filter-xpaths",
+              "kind": "string-or-string-array",
+              "required": false
+            },
+            {
+              "confKey": "EventLog.EventIDs",
+              "diagnosticCode": "UA-YAML-EVENT-LOG-EVENT-IDS",
+              "key": "event-ids",
+              "kind": "scalar-or-scalar-array",
+              "required": false
+            },
+            {
+              "confKey": "EventLog.Levels",
+              "diagnosticCode": "UA-YAML-EVENT-LOG-LEVELS",
+              "enumValues": [
+                "critical",
+                "error",
+                "warning",
+                "information",
+                "verbose"
+              ],
+              "key": "levels",
+              "kind": "enum-string-or-array",
+              "required": false
+            }
+          ],
+          "value": "windows"
+        },
+        {
+          "fields": [
+            {
+              "confKey": "EventLog.Predicate",
+              "diagnosticCode": "UA-YAML-EVENT-LOG-PREDICATE",
+              "key": "predicate",
+              "kind": "string",
+              "nonEmpty": true,
+              "required": true
+            },
+            {
+              "confKey": "EventLog.MaxMessageLengthBytes",
+              "diagnosticCode": "UA-YAML-EVENT-LOG-MAX-MESSAGE-LENGTH-BYTES",
+              "integerRange": {
+                "maximum": 9223372036854775807,
+                "minimum": 1
+              },
+              "key": "max-message-length-bytes",
+              "kind": "unsigned-integer",
+              "required": false
+            },
+            {
+              "confKey": "EventLog.RateLimit",
+              "diagnosticCode": "UA-YAML-EVENT-LOG-RATE-LIMIT",
+              "integerRange": {
+                "maximum": 9223372036854775807,
+                "minimum": 1
+              },
+              "key": "rate-limit",
+              "kind": "unsigned-integer",
+              "required": false
+            }
+          ],
+          "value": "macos"
+        }
+      ]
+    },
+    {
+      "diagnosticCodePrefix": "UA-YAML-SCRIPT-INTERPRETERS",
+      "fields": [
+        {
+          "confKey": "ScriptInterpreter.Name",
+          "diagnosticCode": "UA-YAML-SCRIPT-INTERPRETER-NAME",
+          "key": "name",
+          "kind": "string",
+          "nonEmpty": true,
+          "required": true,
+          "uniqueAcrossEntries": true
+        },
+        {
+          "confKey": "ScriptInterpreter.Platform",
+          "diagnosticCode": "UA-YAML-SCRIPT-INTERPRETER-PLATFORM",
+          "enumValues": [
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "key": "platform",
+          "kind": "enum-string-or-array",
+          "required": false
+        },
+        {
+          "confKey": "ScriptInterpreter.Executable",
+          "diagnosticCode": "UA-YAML-SCRIPT-INTERPRETER-EXECUTABLE",
+          "key": "executable",
+          "kind": "string",
+          "nonEmpty": true,
+          "required": true
+        },
+        {
+          "confKey": "ScriptInterpreter.ArgsTemplate",
+          "description": "Argument template for the interpreter's command line. Use ###UA_SCRIPT### as the placeholder for the script path.",
+          "diagnosticCode": "UA-YAML-SCRIPT-INTERPRETER-ARGS-TEMPLATE",
+          "key": "args-template",
+          "kind": "string",
+          "required": false
+        }
+      ],
+      "key": "script-interpreters",
+      "kind": "object-array",
+      "source": "Agent/Shared/Configuration/YamlCore/ConfigurationYamlCore.cpp",
+      "uniqueAcrossEntries": [
+        {
+          "caseInsensitive": true,
+          "diagnosticCode": "UA-YAML-SCRIPT-INTERPRETER-DUPLICATE-NAME",
+          "field": "name",
+          "message": "Duplicate script-interpreter name"
+        }
+      ]
+    },
+    {
+      "diagnosticCodePrefix": "UA-YAML-PROXY",
+      "fields": [
+        {
+          "confKey": "Proxy.HonorEnvironmentProxy",
+          "description": "Honor proxy settings from environment variables when no configured proxy route matches (all platforms).",
+          "diagnosticCode": "UA-YAML-PROXY-HONOR-ENVIRONMENT-PROXY",
+          "key": "honor-environment-proxy",
+          "kind": "boolean",
+          "required": false
+        },
+        {
+          "confKey": "Proxy.Platform",
+          "diagnosticCode": "UA-YAML-PROXY-PLATFORM",
+          "enumValues": [
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "key": "platform",
+          "kind": "enum-string-or-array",
+          "required": false
+        }
+      ],
+      "key": "proxy",
+      "kind": "object",
+      "platformBlocks": true,
+      "source": "Agent/Shared/Configuration/Yaml/"
+    },
+    {
+      "diagnosticCodePrefix": "UA-YAML-PROXY-ROUTES",
+      "fields": [
+        {
+          "confKey": "ProxyList.HostnameRegex",
+          "diagnosticCode": "UA-YAML-PROXY-ROUTE-HOST-PATTERN",
+          "key": "host-pattern",
+          "kind": "string",
+          "nonEmpty": true,
+          "nonEmptyTrimmed": true,
+          "regex": {
+            "engine": "boost-regex",
+            "ignoreCase": true,
+            "syntax": "perl"
+          },
+          "required": true
+        },
+        {
+          "confKey": "ProxyList.Proxy",
+          "diagnosticCode": "UA-YAML-PROXY-ROUTE-PROXY",
+          "key": "proxy",
+          "kind": "string",
+          "nonEmpty": true,
+          "nonEmptyTrimmed": true,
+          "required": true
+        },
+        {
+          "confKey": "ProxyList.Platform",
+          "diagnosticCode": "UA-YAML-PROXY-ROUTE-PLATFORM",
+          "enumValues": [
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "key": "platform",
+          "kind": "enum-string-or-array",
+          "required": false
+        }
+      ],
+      "key": "proxy-routes",
+      "kind": "object-array",
+      "source": "Agent/Shared/Configuration/Yaml/"
+    },
+    {
+      "diagnosticCodePrefix": "UA-YAML-PROXY-CREDENTIALS",
+      "fields": [
+        {
+          "confKey": "ProxyAuth.Proxy",
+          "diagnosticCode": "UA-YAML-PROXY-CREDENTIAL-PROXY",
+          "key": "proxy",
+          "kind": "string",
+          "nonEmpty": true,
+          "nonEmptyTrimmed": true,
+          "proxyHostRequired": true,
+          "required": true
+        },
+        {
+          "confKey": "ProxyAuth.ProxyAuth",
+          "credentialStoreReference": true,
+          "diagnosticCode": "UA-YAML-PROXY-CREDENTIAL-CREDENTIAL",
+          "key": "credential",
+          "kind": "string",
+          "nonEmpty": true,
+          "required": true
+        },
+        {
+          "confKey": "ProxyAuth.Platform",
+          "diagnosticCode": "UA-YAML-PROXY-CREDENTIAL-PLATFORM",
+          "enumValues": [
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "key": "platform",
+          "kind": "enum-string-or-array",
+          "required": false
+        }
+      ],
+      "key": "proxy-credentials",
+      "kind": "object-array",
+      "source": "Agent/Shared/Configuration/Yaml/"
+    },
+    {
+      "diagnosticCodePrefix": "UA-YAML-NUTANIX-FRAME",
+      "fields": [
+        {
+          "confKey": "NutanixFrame.IntegrationEnabled",
+          "diagnosticCode": "UA-YAML-NUTANIX-FRAME-ENABLE-INTEGRATION",
+          "key": "enable-integration",
+          "kind": "boolean",
+          "required": false
+        },
+        {
+          "confKey": "NutanixFrame.AgentDetectionPath",
+          "description": "Registry key below HKLM whose presence tells the agent that the Frame agent is installed (default SOFTWARE\\Nutanix\\Frame\\FGA).",
+          "diagnosticCode": "UA-YAML-NUTANIX-FRAME-AGENT-DETECTION-PATH",
+          "key": "frame-agent-detection-path",
+          "kind": "string",
+          "required": false
+        },
+        {
+          "confKey": "NutanixFrame.Platform",
+          "diagnosticCode": "UA-YAML-NUTANIX-FRAME-PLATFORM",
+          "enumValues": [
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "key": "platform",
+          "kind": "enum-string-or-array",
+          "required": false
+        }
+      ],
+      "key": "nutanix-frame",
+      "kind": "object",
+      "platformBlocks": true,
+      "platforms": [
+        "windows"
+      ],
+      "source": "Agent/Shared/Configuration/Yaml/"
+    },
+    {
+      "description": "macOS/Linux remote-configuration descriptor only (uberAgent-remote-config-macOS.yaml or uberAgent-remote-config-linux.yaml); a main configuration ignores it. Windows uses the registry-based central configuration instead.",
+      "diagnosticCodePrefix": "UA-YAML-REMOTE-CONFIGURATION",
+      "fields": [
+        {
+          "confKey": "RemoteConfiguration.ConfigFilePath",
+          "diagnosticCode": "UA-YAML-REMOTE-CONFIGURATION-CONFIG-FILE-PATH",
+          "key": "config-file-path",
+          "kind": "string",
+          "required": false
+        },
+        {
+          "confKey": "RemoteConfiguration.Platform",
+          "diagnosticCode": "UA-YAML-REMOTE-CONFIGURATION-PLATFORM",
+          "enumValues": [
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "key": "platform",
+          "kind": "enum-string-or-array",
+          "required": false
+        }
+      ],
+      "key": "remote-configuration",
+      "kind": "object",
+      "platformBlocks": true,
+      "platforms": [
+        "macos",
+        "linux"
+      ],
+      "source": "Agent/Shared/Configuration/Yaml/"
+    },
+    {
+      "diagnosticCodePrefix": "UA-YAML-INCLUDES",
+      "fields": [
+        {
+          "confKey": "Include.Path",
+          "diagnosticCode": "UA-YAML-INCLUDE-PATH",
+          "key": "path",
+          "kind": "string",
+          "nonEmpty": true,
+          "required": true
+        },
+        {
+          "confKey": "Include.Platform",
+          "diagnosticCode": "UA-YAML-INCLUDE-PLATFORM",
+          "enumValues": [
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "key": "platform",
+          "kind": "enum-string-or-array",
+          "required": false
+        }
+      ],
+      "key": "includes",
+      "kind": "object-array",
+      "source": "Agent/Shared/Configuration/Yaml/"
+    },
+    {
+      "diagnosticCodePrefix": "UA-YAML-PRODUCT-COMPONENTS",
+      "fields": [
+        {
+          "confKey": "EnableESA",
+          "diagnosticCode": "UA-YAML-PRODUCT-COMPONENTS-ENABLE-ESA",
+          "key": "enable-esa",
+          "kind": "boolean",
+          "required": false
+        },
+        {
+          "confKey": "ProductComponents.Platform",
+          "diagnosticCode": "UA-YAML-PRODUCT-COMPONENTS-PLATFORM",
+          "enumValues": [
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "key": "platform",
+          "kind": "enum-string-or-array",
+          "required": false
+        }
+      ],
+      "key": "product-components",
+      "kind": "object",
+      "platformBlocks": true,
+      "source": "Agent/Shared/Configuration/Yaml/"
+    },
+    {
+      "diagnosticCodePrefix": "UA-YAML-CONFIGURATION-SETTINGS",
+      "fields": [
+        {
+          "confKey": "ConfigCachePollInterval",
+          "diagnosticCode": "UA-YAML-CONFIGURATION-SETTINGS-CONFIG-CACHE-POLL-INTERVAL",
+          "durationRange": {
+            "maxMs": null,
+            "minMs": 60000,
+            "warnOnSubsecondRemainder": false,
+            "zeroAllowed": true
+          },
+          "key": "config-cache-poll-interval",
+          "kind": "duration",
+          "required": false
+        },
+        {
+          "confKey": "LicenseCachePollInterval",
+          "diagnosticCode": "UA-YAML-CONFIGURATION-SETTINGS-LICENSE-CACHE-POLL-INTERVAL",
+          "durationRange": {
+            "maxMs": null,
+            "minMs": 60000,
+            "warnOnSubsecondRemainder": false,
+            "zeroAllowed": false
+          },
+          "key": "license-cache-poll-interval",
+          "kind": "duration",
+          "required": false
+        },
+        {
+          "confKey": "ConfigChangeRestartTimeout",
+          "diagnosticCode": "UA-YAML-CONFIGURATION-SETTINGS-CONFIG-CHANGE-RESTART-TIMEOUT",
+          "durationRange": {
+            "maxMs": null,
+            "minMs": 1000,
+            "warnOnSubsecondRemainder": true,
+            "zeroAllowed": true
+          },
+          "key": "config-change-restart-timeout",
+          "kind": "duration",
+          "required": false
+        },
+        {
+          "confKey": "Version",
+          "diagnosticCode": "UA-YAML-CONFIGURATION-SETTINGS-VERSION",
+          "key": "version",
+          "kind": "string",
+          "required": false
+        },
+        {
+          "confKey": "Configuration_Settings.Platform",
+          "diagnosticCode": "UA-YAML-CONFIGURATION-SETTINGS-PLATFORM",
+          "enumValues": [
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "key": "platform",
+          "kind": "enum-string-or-array",
+          "required": false
+        }
+      ],
+      "key": "configuration-settings",
+      "kind": "object",
+      "platformBlocks": true,
+      "source": "Agent/Shared/Configuration/Yaml/"
+    },
+    {
+      "diagnosticCodePrefix": "UA-YAML-SESSION-DETAIL-CONFIG",
+      "fields": [
+        {
+          "confKey": "SessionFgWindowTitleMaxLength",
+          "description": "Maximum number of characters of the foreground window title to include in SessionDetail; 0 sends no window title.",
+          "diagnosticCode": "UA-YAML-SESSION-DETAIL-CONFIG-SESSION-FG-WINDOW-TITLE-MAX-LENGTH",
+          "integerRange": {
+            "maximum": 2147483647,
+            "minimum": 0
+          },
+          "key": "session-fg-window-title-max-length",
+          "kind": "unsigned-integer",
+          "required": false
+        },
+        {
+          "confKey": "SessionDetail_Config.Platform",
+          "diagnosticCode": "UA-YAML-SESSION-DETAIL-CONFIG-PLATFORM",
+          "enumValues": [
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "key": "platform",
+          "kind": "enum-string-or-array",
+          "required": false
+        }
+      ],
+      "key": "session-detail-config",
+      "kind": "object",
+      "platformBlocks": true,
+      "source": "Agent/Shared/Configuration/Yaml/"
+    },
+    {
+      "diagnosticCodePrefix": "UA-YAML-FILESYSTEM-MONITORING",
+      "fields": [
+        {
+          "confKey": "FilesystemMonitoring.Enabled",
+          "diagnosticCode": "UA-YAML-FILESYSTEM-MONITORING-ENABLED",
+          "key": "enabled",
+          "kind": "boolean",
+          "required": false
+        },
+        {
+          "confKey": "FilesystemMonitoring.Hotplug",
+          "diagnosticCode": "UA-YAML-FILESYSTEM-MONITORING-HOTPLUG",
+          "key": "hotplug",
+          "kind": "boolean",
+          "required": false
+        },
+        {
+          "confKey": "FilesystemMonitoring.QueuePriority",
+          "description": "Scheduling priority of the macOS filesystem event queue. Defaults to background (QOS_CLASS_BACKGROUND). Use default (QOS_CLASS_DEFAULT) or higher to reduce event loss under CPU load. Requires an agent restart. Applies to macOS only.",
+          "diagnosticCode": "UA-YAML-FILESYSTEM-MONITORING-QUEUE-PRIORITY",
+          "enumValues": [
+            "background",
+            "utility",
+            "default",
+            "user-initiated",
+            "user-interactive"
+          ],
+          "key": "queue-priority",
+          "kind": "enum-string",
+          "platforms": [
+            "macos"
+          ],
+          "required": false
+        },
+        {
+          "confKey": "FilesystemMonitoring.EnableBypassIO",
+          "diagnosticCode": "UA-YAML-FILESYSTEM-MONITORING-ENABLE-BYPASS-IO",
+          "key": "enable-bypass-io",
+          "kind": "boolean",
+          "platforms": [
+            "windows"
+          ],
+          "required": false
+        },
+        {
+          "confKey": "FilesystemMonitoring.Monitor",
+          "diagnosticCode": "UA-YAML-FILESYSTEM-MONITORING-MONITOR",
+          "enumPlatforms": {
+            "mailslots": [
+              "windows"
+            ],
+            "named-pipes": [
+              "windows"
+            ]
+          },
+          "enumValues": [
+            "disks",
+            "network-shares",
+            "named-pipes",
+            "mailslots"
+          ],
+          "key": "monitor",
+          "kind": "enum-string-or-array",
+          "required": false
+        },
+        {
+          "confKey": "FilesystemMonitoring.Platform",
+          "diagnosticCode": "UA-YAML-FILESYSTEM-MONITORING-PLATFORM",
+          "enumValues": [
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "key": "platform",
+          "kind": "enum-string-or-array",
+          "required": false
+        }
+      ],
+      "key": "filesystem-monitoring",
+      "kind": "object",
+      "platformBlocks": true,
+      "source": "Agent/Shared/Configuration/Yaml/"
+    },
+    {
+      "diagnosticCodePrefix": "UA-YAML-PROCESS-STARTUP-SETTINGS",
+      "fields": [
+        {
+          "confKey": "ProcessStartup.EnableExtendedInfo",
+          "diagnosticCode": "UA-YAML-PROCESS-STARTUP-SETTINGS-ENABLE-EXTENDED-INFO",
+          "key": "enable-extended-info",
+          "kind": "boolean",
+          "required": false
+        },
+        {
+          "confKey": "ProcessStartup.EnableCalculateHash",
+          "diagnosticCode": "UA-YAML-PROCESS-STARTUP-SETTINGS-ENABLE-CALCULATE-HASH",
+          "key": "enable-calculate-hash",
+          "kind": "boolean",
+          "platforms": [
+            "windows"
+          ],
+          "required": false
+        },
+        {
+          "confKey": "ProcessStartup.EnableCdHash",
+          "diagnosticCode": "UA-YAML-PROCESS-STARTUP-SETTINGS-ENABLE-CD-HASH",
+          "key": "enable-cd-hash",
+          "kind": "boolean",
+          "platforms": [
+            "macos"
+          ],
+          "required": false
+        },
+        {
+          "confKey": "ProcessStartup.EnableBlockedExecs",
+          "diagnosticCode": "UA-YAML-PROCESS-STARTUP-SETTINGS-ENABLE-BLOCKED-EXECS",
+          "key": "enable-blocked-execs",
+          "kind": "boolean",
+          "platforms": [
+            "macos"
+          ],
+          "required": false
+        },
+        {
+          "confKey": "ProcessStartup.HashImageTypes",
+          "diagnosticCode": "UA-YAML-PROCESS-STARTUP-SETTINGS-HASH-IMAGE-TYPES",
+          "enumValues": [
+            "processes",
+            "libraries",
+            "processes-and-libraries"
+          ],
+          "key": "hash-image-types",
+          "kind": "enum-string",
+          "platforms": [
+            "windows"
+          ],
+          "required": false
+        },
+        {
+          "confKey": "ProcessStartup.HashAlgorithm",
+          "diagnosticCode": "UA-YAML-PROCESS-STARTUP-SETTINGS-HASH-ALGORITHM",
+          "enumValues": [
+            "sha-1",
+            "sha-256",
+            "md5",
+            "imphash"
+          ],
+          "key": "hash-algorithm",
+          "kind": "enum-string-or-array",
+          "platforms": [
+            "windows"
+          ],
+          "rejectsEmptyList": true,
+          "required": false
+        },
+        {
+          "confKey": "ProcessStartup.HashesCacheMaxSize",
+          "diagnosticCode": "UA-YAML-PROCESS-STARTUP-SETTINGS-HASHES-CACHE-MAX-SIZE",
+          "integerRange": {
+            "maximum": 2000000,
+            "minimum": 0
+          },
+          "key": "hashes-cache-max-size",
+          "kind": "unsigned-integer",
+          "platforms": [
+            "windows"
+          ],
+          "required": false
+        },
+        {
+          "confKey": "ProcessStartup.EnableAuthenticode",
+          "diagnosticCode": "UA-YAML-PROCESS-STARTUP-SETTINGS-ENABLE-AUTHENTICODE",
+          "key": "enable-authenticode",
+          "kind": "boolean",
+          "platforms": [
+            "windows"
+          ],
+          "required": false
+        },
+        {
+          "confKey": "ProcessStartup.AuthenticodeImageTypes",
+          "diagnosticCode": "UA-YAML-PROCESS-STARTUP-SETTINGS-AUTHENTICODE-IMAGE-TYPES",
+          "enumValues": [
+            "processes",
+            "libraries",
+            "processes-and-libraries"
+          ],
+          "key": "authenticode-image-types",
+          "kind": "enum-string",
+          "platforms": [
+            "windows"
+          ],
+          "required": false
+        },
+        {
+          "confKey": "ProcessStartup.AuthenticodeCacheMaxSize",
+          "diagnosticCode": "UA-YAML-PROCESS-STARTUP-SETTINGS-AUTHENTICODE-CACHE-MAX-SIZE",
+          "integerRange": {
+            "maximum": 2000000,
+            "minimum": 0
+          },
+          "key": "authenticode-cache-max-size",
+          "kind": "unsigned-integer",
+          "platforms": [
+            "windows"
+          ],
+          "required": false
+        },
+        {
+          "confKey": "ProcessStartup.EnableProcessTampering",
+          "diagnosticCode": "UA-YAML-PROCESS-STARTUP-SETTINGS-ENABLE-PROCESS-TAMPERING",
+          "key": "enable-process-tampering",
+          "kind": "boolean",
+          "platforms": [
+            "windows"
+          ],
+          "required": false
+        },
+        {
+          "confKey": "ProcessStartupSettings.Platform",
+          "diagnosticCode": "UA-YAML-PROCESS-STARTUP-SETTINGS-PLATFORM",
+          "enumValues": [
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "key": "platform",
+          "kind": "enum-string-or-array",
+          "required": false
+        }
+      ],
+      "key": "process-startup-settings",
+      "kind": "object",
+      "platformBlocks": true,
+      "source": "Agent/Shared/Configuration/Yaml/"
+    },
+    {
+      "diagnosticCodePrefix": "UA-YAML-PROCESS-STARTUP-DURATION-WAIT-INTERVAL-OVERRIDE",
+      "fields": [
+        {
+          "confKey": "ProcessStartupDurationWaitIntervalOverride.DllLoadWaitDurationGlobal",
+          "diagnosticCode": "UA-YAML-PROCESS-STARTUP-DURATION-WAIT-INTERVAL-OVERRIDE-DLL-LOAD-WAIT-DURATION-GLOBAL",
+          "key": "dll-load-wait-duration-global",
+          "kind": "duration",
+          "required": false
+        },
+        {
+          "confKey": "ProcessStartupDurationWaitIntervalOverride.IopsDropoffDurationGlobal",
+          "diagnosticCode": "UA-YAML-PROCESS-STARTUP-DURATION-WAIT-INTERVAL-OVERRIDE-IOPS-DROPOFF-DURATION-GLOBAL",
+          "key": "iops-dropoff-duration-global",
+          "kind": "duration",
+          "required": false
+        },
+        {
+          "confKey": "ProcessStartupDurationWaitIntervalOverride.PerProcess",
+          "diagnosticCode": "UA-YAML-PROCESS-STARTUP-DURATION-WAIT-INTERVAL-OVERRIDE-PER-PROCESS",
+          "fields": [
+            {
+              "confKey": "ProcessStartupDurationWaitIntervalOverride.Executable",
+              "diagnosticCode": "UA-YAML-PROCESS-STARTUP-DURATION-WAIT-INTERVAL-OVERRIDE-PER-PROCESS-EXECUTABLE",
+              "key": "executable",
+              "kind": "string",
+              "required": true
+            },
+            {
+              "confKey": "ProcessStartupDurationWaitIntervalOverride.DllLoadWaitDuration",
+              "diagnosticCode": "UA-YAML-PROCESS-STARTUP-DURATION-WAIT-INTERVAL-OVERRIDE-PER-PROCESS-DLL-LOAD-WAIT-DURATION",
+              "key": "dll-load-wait-duration",
+              "kind": "duration",
+              "required": true
+            }
+          ],
+          "key": "per-process",
+          "kind": "object-array",
+          "required": false
+        },
+        {
+          "confKey": "ProcessStartupDurationWaitIntervalOverride.Platform",
+          "diagnosticCode": "UA-YAML-PROCESS-STARTUP-DURATION-WAIT-INTERVAL-OVERRIDE-PLATFORM",
+          "enumValues": [
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "key": "platform",
+          "kind": "enum-string-or-array",
+          "required": false
+        }
+      ],
+      "key": "process-startup-duration-wait-interval-override",
+      "kind": "object",
+      "platformBlocks": true,
+      "platforms": [
+        "windows"
+      ],
+      "source": "Agent/Shared/Configuration/Yaml/"
+    },
+    {
+      "diagnosticCodePrefix": "UA-YAML-NETWORK-TARGET-PERFORMANCE-PROCESS-CONFIG",
+      "fields": [
+        {
+          "confKey": "NetworkTargetPerformanceProcessConfig.Key",
+          "description": "Grouping key: process-id or process-name (the aliases id and name are accepted, case-insensitive).",
+          "diagnosticCode": "UA-YAML-NETWORK-TARGET-PERFORMANCE-PROCESS-CONFIG-KEY",
+          "enumAliases": {
+            "process-id": [
+              "id"
+            ],
+            "process-name": [
+              "name"
+            ]
+          },
+          "enumValues": [
+            "process-id",
+            "process-name"
+          ],
+          "key": "key",
+          "kind": "enum-string",
+          "required": false
+        },
+        {
+          "confKey": "NetworkTargetPerformanceProcessConfig.IgnoreLowActivity",
+          "diagnosticCode": "UA-YAML-NETWORK-TARGET-PERFORMANCE-PROCESS-CONFIG-IGNORE-LOW-ACTIVITY",
+          "key": "ignore-low-activity",
+          "kind": "boolean",
+          "required": false
+        },
+        {
+          "confKey": "NetworkTargetPerformanceProcessConfig.IgnoreLoopbackTraffic",
+          "diagnosticCode": "UA-YAML-NETWORK-TARGET-PERFORMANCE-PROCESS-CONFIG-IGNORE-LOOPBACK-TRAFFIC",
+          "key": "ignore-loopback-traffic",
+          "kind": "boolean",
+          "required": false
+        },
+        {
+          "confKey": "NetworkTargetPerformanceProcessConfig.NetworkDriverEnabled",
+          "diagnosticCode": "UA-YAML-NETWORK-TARGET-PERFORMANCE-PROCESS-CONFIG-NETWORK-DRIVER-ENABLED",
+          "key": "network-driver-enabled",
+          "kind": "boolean",
+          "platforms": [
+            "windows"
+          ],
+          "required": false
+        },
+        {
+          "confKey": "NetworkTargetPerformanceProcessConfig.NetworkDriverLegacyApi",
+          "diagnosticCode": "UA-YAML-NETWORK-TARGET-PERFORMANCE-PROCESS-CONFIG-NETWORK-DRIVER-LEGACY-API",
+          "key": "network-driver-legacy-api",
+          "kind": "boolean",
+          "platforms": [
+            "windows"
+          ],
+          "required": false
+        },
+        {
+          "confKey": "NetworkTargetPerformanceProcessConfig.TestCompareNetworkDriverAndEtw",
+          "diagnosticCode": "UA-YAML-NETWORK-TARGET-PERFORMANCE-PROCESS-CONFIG-TEST-COMPARE-NETWORK-DRIVER-AND-ETW",
+          "key": "test-compare-network-driver-and-etw",
+          "kind": "boolean",
+          "platforms": [
+            "windows"
+          ],
+          "required": false
+        },
+        {
+          "confKey": "NetworkTargetPerformanceProcess_Config.Platform",
+          "diagnosticCode": "UA-YAML-NETWORK-TARGET-PERFORMANCE-PROCESS-CONFIG-PLATFORM",
+          "enumValues": [
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "key": "platform",
+          "kind": "enum-string-or-array",
+          "required": false
+        }
+      ],
+      "key": "network-target-performance-process-config",
+      "kind": "object",
+      "platformBlocks": true,
+      "source": "Agent/Shared/Configuration/Yaml/"
+    },
+    {
+      "diagnosticCodePrefix": "UA-YAML-PROCESS-TO-APPLICATION-MAPPING",
+      "fields": [
+        {
+          "confKey": "ProcessToApplicationMapping.Regex",
+          "diagnosticCode": "UA-YAML-PROCESS-TO-APPLICATION-MAPPING-ENTRY-REGEX",
+          "key": "regex",
+          "kind": "string",
+          "nonEmpty": true,
+          "regex": {
+            "engine": "boost-regex",
+            "ignoreCase": true,
+            "syntax": "perl"
+          },
+          "required": true
+        },
+        {
+          "confKey": "ProcessToApplicationMapping.Name",
+          "diagnosticCode": "UA-YAML-PROCESS-TO-APPLICATION-MAPPING-ENTRY-NAME",
+          "key": "name",
+          "kind": "string",
+          "nonEmpty": true,
+          "required": true
+        },
+        {
+          "confKey": "ProcessToApplicationMapping.Platform",
+          "diagnosticCode": "UA-YAML-PROCESS-TO-APPLICATION-MAPPING-ENTRY-PLATFORM",
+          "enumValues": [
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "key": "platform",
+          "kind": "enum-string-or-array",
+          "required": false
+        }
+      ],
+      "key": "process-to-application-mapping",
+      "kind": "object-array",
+      "source": "Agent/Shared/Configuration/Yaml/"
+    },
+    {
+      "diagnosticCodePrefix": "UA-YAML-APPLICATION-MAPPING-IGNORED-PROCESSES",
+      "fields": [
+        {
+          "confKey": "ApplicationMappingIgnoredProcesses.Regex",
+          "diagnosticCode": "UA-YAML-APPLICATION-MAPPING-IGNORED-PROCESSES-ENTRY-REGEX",
+          "key": "regex",
+          "kind": "string",
+          "nonEmpty": true,
+          "regex": {
+            "engine": "boost-regex",
+            "ignoreCase": true,
+            "syntax": "perl"
+          },
+          "required": true
+        },
+        {
+          "confKey": "ApplicationMappingIgnoredProcesses.Platform",
+          "diagnosticCode": "UA-YAML-APPLICATION-MAPPING-IGNORED-PROCESSES-ENTRY-PLATFORM",
+          "enumValues": [
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "key": "platform",
+          "kind": "enum-string-or-array",
+          "required": false
+        }
+      ],
+      "key": "application-mapping-ignored-processes",
+      "kind": "object-array",
+      "scalarItemField": "regex",
+      "source": "Agent/Shared/Configuration/Yaml/"
+    },
+    {
+      "diagnosticCodePrefix": "UA-YAML-BROWSER-WEB-APP-URL-FILTER",
+      "fields": [
+        {
+          "confKey": "BrowserWebAppUrlFilter.Regex",
+          "diagnosticCode": "UA-YAML-BROWSER-WEB-APP-URL-FILTER-ENTRY-REGEX",
+          "key": "regex",
+          "kind": "string",
+          "nonEmpty": true,
+          "regex": {
+            "engine": "boost-regex",
+            "ignoreCase": true,
+            "syntax": "perl"
+          },
+          "required": true
+        },
+        {
+          "confKey": "BrowserWebAppUrlFilter.Action",
+          "diagnosticCode": "UA-YAML-BROWSER-WEB-APP-URL-FILTER-ENTRY-ACTION",
+          "enumValues": [
+            "allow",
+            "deny"
+          ],
+          "key": "action",
+          "kind": "enum-string",
+          "required": true
+        },
+        {
+          "confKey": "BrowserWebAppUrlFilter.Platform",
+          "diagnosticCode": "UA-YAML-BROWSER-WEB-APP-URL-FILTER-ENTRY-PLATFORM",
+          "enumValues": [
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "key": "platform",
+          "kind": "enum-string-or-array",
+          "required": false
+        }
+      ],
+      "key": "browser-web-app-url-filter",
+      "kind": "object-array",
+      "source": "Agent/Shared/Configuration/Yaml/"
+    },
+    {
+      "diagnosticCodePrefix": "UA-YAML-BROWSER-WEB-APP-URL-COMPONENT-DETAIL",
+      "fields": [
+        {
+          "confKey": "BrowserWebAppUrlComponentDetail.Regex",
+          "diagnosticCode": "UA-YAML-BROWSER-WEB-APP-URL-COMPONENT-DETAIL-ENTRY-REGEX",
+          "key": "regex",
+          "kind": "string",
+          "nonEmpty": true,
+          "regex": {
+            "engine": "boost-regex",
+            "ignoreCase": true,
+            "syntax": "perl"
+          },
+          "required": true
+        },
+        {
+          "confKey": "BrowserWebAppUrlComponentDetail.Component",
+          "description": "Component detail spec for URLs that match the entry's regex: host[:path[(depth)]][:query[(parameters)]], case-insensitive. path(2) keeps the first two path segments; query(id,page) keeps only the query parameters whose names match one of these comma-separated regular expressions. Two specs separated by ';' apply to tab URLs and to request URLs respectively.",
+          "diagnosticCode": "UA-YAML-BROWSER-WEB-APP-URL-COMPONENT-DETAIL-ENTRY-COMPONENT",
+          "key": "component",
+          "kind": "string",
+          "nonEmpty": true,
+          "pattern": "^host(?::path(?:\\([0-9]+\\)?)?)?(?::query(?:\\([^)]+\\)?)?)?(?:;host(?::path(?:\\([0-9]+\\)?)?)?(?::query(?:\\([^)]+\\)?)?)?)?$",
+          "required": true
+        },
+        {
+          "confKey": "BrowserWebAppUrlComponentDetail.Platform",
+          "diagnosticCode": "UA-YAML-BROWSER-WEB-APP-URL-COMPONENT-DETAIL-ENTRY-PLATFORM",
+          "enumValues": [
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "key": "platform",
+          "kind": "enum-string-or-array",
+          "required": false
+        }
+      ],
+      "key": "browser-web-app-url-component-detail",
+      "kind": "object-array",
+      "source": "Agent/Shared/Configuration/Yaml/"
+    },
+    {
+      "diagnosticCodePrefix": "UA-YAML-PROCESS-DETAIL-SEND-COMMANDLINE",
+      "fields": [
+        {
+          "confKey": "ProcessDetailSendCommandline.Regex",
+          "diagnosticCode": "UA-YAML-PROCESS-DETAIL-SEND-COMMANDLINE-ENTRY-REGEX",
+          "key": "regex",
+          "kind": "string",
+          "nonEmpty": true,
+          "regex": {
+            "engine": "boost-regex",
+            "ignoreCase": true,
+            "syntax": "perl"
+          },
+          "required": true
+        },
+        {
+          "confKey": "ProcessDetailSendCommandline.Action",
+          "diagnosticCode": "UA-YAML-PROCESS-DETAIL-SEND-COMMANDLINE-ENTRY-ACTION",
+          "enumValues": [
+            "allow",
+            "deny"
+          ],
+          "key": "action",
+          "kind": "enum-string",
+          "required": true
+        },
+        {
+          "confKey": "ProcessDetailSendCommandline.Platform",
+          "diagnosticCode": "UA-YAML-PROCESS-DETAIL-SEND-COMMANDLINE-ENTRY-PLATFORM",
+          "enumValues": [
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "key": "platform",
+          "kind": "enum-string-or-array",
+          "required": false
+        }
+      ],
+      "key": "process-detail-send-commandline",
+      "kind": "object-array",
+      "source": "Agent/Shared/Configuration/Yaml/"
+    },
+    {
+      "description": "Filter for threat detection rules. Allow or deny rules by a regular expression matched against the full rule ID.",
+      "diagnosticCodePrefix": "UA-YAML-THREAT-DETECTION-RULE-FILTER",
+      "fields": [
+        {
+          "confKey": "ThreatDetectionRuleFilter.Regex",
+          "description": "Regular expression matched against the full rule ID (not the rule name); matching rules are allowed or denied by action.",
+          "diagnosticCode": "UA-YAML-THREAT-DETECTION-RULE-FILTER-ENTRY-REGEX",
+          "key": "regex",
+          "kind": "string",
+          "nonEmpty": true,
+          "regex": {
+            "engine": "boost-regex",
+            "ignoreCase": true,
+            "syntax": "perl"
+          },
+          "required": true
+        },
+        {
+          "confKey": "ThreatDetectionRuleFilter.Action",
+          "diagnosticCode": "UA-YAML-THREAT-DETECTION-RULE-FILTER-ENTRY-ACTION",
+          "enumValues": [
+            "allow",
+            "deny"
+          ],
+          "key": "action",
+          "kind": "enum-string",
+          "required": true
+        },
+        {
+          "confKey": "ThreatDetectionRuleFilter.Platform",
+          "diagnosticCode": "UA-YAML-THREAT-DETECTION-RULE-FILTER-ENTRY-PLATFORM",
+          "enumValues": [
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "key": "platform",
+          "kind": "enum-string-or-array",
+          "required": false
+        }
+      ],
+      "key": "threat-detection-rule-filter",
+      "kind": "object-array",
+      "source": "Agent/Shared/Configuration/Yaml/"
+    },
+    {
+      "diagnosticCodePrefix": "UA-YAML-IGNORE-LOGON-MONITORING-PROCESSES",
+      "fields": [
+        {
+          "confKey": "IgnoreLogonMonitoringProcesses.Regex",
+          "diagnosticCode": "UA-YAML-IGNORE-LOGON-MONITORING-PROCESSES-ENTRY-REGEX",
+          "key": "regex",
+          "kind": "string",
+          "nonEmpty": true,
+          "regex": {
+            "engine": "boost-regex",
+            "ignoreCase": true,
+            "syntax": "perl"
+          },
+          "required": true
+        },
+        {
+          "confKey": "IgnoreLogonMonitoringProcesses.Platform",
+          "diagnosticCode": "UA-YAML-IGNORE-LOGON-MONITORING-PROCESSES-ENTRY-PLATFORM",
+          "enumValues": [
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "key": "platform",
+          "kind": "enum-string-or-array",
+          "required": false
+        }
+      ],
+      "key": "ignore-logon-monitoring-processes",
+      "kind": "object-array",
+      "platforms": [
+        "windows"
+      ],
+      "scalarItemField": "regex",
+      "source": "Agent/Shared/Configuration/Yaml/"
+    },
+    {
+      "diagnosticCodePrefix": "UA-YAML-CITRIX-ADC-CONFIGS",
+      "fields": [
+        {
+          "confKey": "CitrixADCConfig.Servers",
+          "diagnosticCode": "UA-YAML-CITRIX-ADC-CONFIG-SERVERS",
+          "key": "servers",
+          "kind": "string-or-string-array",
+          "maxItems": 2,
+          "nameSeparators": ",;",
+          "nonEmpty": true,
+          "rejectsEmptyList": true,
+          "required": false,
+          "shapeHint": "Write one appliance, or the two appliances of one HA pair as a list, for example adc1.local or [adc1.local, adc1b.local], and write each further pair as its own citrix-adc-configs entry."
+        },
+        {
+          "confKey": "CitrixADCConfig.Username",
+          "diagnosticCode": "UA-YAML-CITRIX-ADC-CONFIG-USERNAME",
+          "key": "username",
+          "kind": "string",
+          "required": false
+        },
+        {
+          "confKey": "CitrixADCConfig.Password",
+          "credentialStoreReference": true,
+          "diagnosticCode": "UA-YAML-CITRIX-ADC-CONFIG-PASSWORD",
+          "key": "password",
+          "kind": "string",
+          "required": false
+        },
+        {
+          "confKey": "CitrixADCConfig.HTTPS",
+          "diagnosticCode": "UA-YAML-CITRIX-ADC-CONFIG-HTTPS",
+          "key": "https",
+          "kind": "boolean",
+          "required": false
+        },
+        {
+          "confKey": "CitrixADCConfig.CollectADCInformation",
+          "diagnosticCode": "UA-YAML-CITRIX-ADC-CONFIG-COLLECT-ADC-INFORMATION",
+          "enumValues": [
+            "true",
+            "false",
+            "none",
+            "DDCOnly",
+            "MachineList"
+          ],
+          "key": "collect-adc-information",
+          "kind": "enum-string",
+          "required": false
+        },
+        {
+          "confKey": "CitrixADCConfig.CollectADCInformationMachines",
+          "diagnosticCode": "UA-YAML-CITRIX-ADC-CONFIG-COLLECT-ADC-INFORMATION-MACHINES",
+          "key": "collect-adc-information-machines",
+          "kind": "string-array",
+          "nameSeparators": ",",
+          "nonEmpty": true,
+          "required": false,
+          "shapeHint": "List each machine as its own entry, for example [DDC01, DDC02]."
+        },
+        {
+          "confKey": "CitrixADCConfig.Platform",
+          "diagnosticCode": "UA-YAML-CITRIX-ADC-CONFIG-PLATFORM",
+          "enumValues": [
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "key": "platform",
+          "kind": "enum-string-or-array",
+          "required": false
+        }
+      ],
+      "inertPlaceholderEntries": true,
+      "key": "citrix-adc-configs",
+      "kind": "object-array",
+      "platforms": [
+        "windows"
+      ],
+      "requireIf": [
+        {
+          "diagnosticCode": "UA-YAML-CITRIX-ADC-CONFIG-MACHINELIST-MACHINES",
+          "if": {
+            "equals": "machinelist",
+            "key": "collect-adc-information"
+          },
+          "message": "collect-adc-information: MachineList needs at least one machine name in collect-adc-information-machines; without one the agent discards this ADC configuration. Add the machine names, or choose another collect-adc-information value.",
+          "require": [
+            "collect-adc-information-machines"
+          ]
+        }
+      ],
+      "source": "Agent/Shared/Configuration/Yaml/"
+    },
+    {
+      "diagnosticCodePrefix": "UA-YAML-CITRIX-CLOUD-CONFIGS",
+      "fields": [
+        {
+          "confKey": "CitrixCloudConfig.ApiEndpoint",
+          "diagnosticCode": "UA-YAML-CITRIX-CLOUD-CONFIG-API-ENDPOINT",
+          "key": "api-endpoint",
+          "kind": "string",
+          "required": false
+        },
+        {
+          "confKey": "CitrixCloudConfig.CustomerId",
+          "diagnosticCode": "UA-YAML-CITRIX-CLOUD-CONFIG-CUSTOMER-ID",
+          "key": "customer-id",
+          "kind": "string",
+          "nonEmpty": true,
+          "required": false
+        },
+        {
+          "confKey": "CitrixCloudConfig.ClientId",
+          "diagnosticCode": "UA-YAML-CITRIX-CLOUD-CONFIG-CLIENT-ID",
+          "key": "client-id",
+          "kind": "string",
+          "nonEmpty": true,
+          "required": false
+        },
+        {
+          "confKey": "CitrixCloudConfig.ClientSecret",
+          "credentialStoreReference": true,
+          "diagnosticCode": "UA-YAML-CITRIX-CLOUD-CONFIG-CLIENT-SECRET",
+          "key": "client-secret",
+          "kind": "string",
+          "nonEmpty": true,
+          "required": false
+        },
+        {
+          "confKey": "CitrixCloudConfig.CollectCitrixCloudInformation",
+          "diagnosticCode": "UA-YAML-CITRIX-CLOUD-CONFIG-COLLECT-CITRIX-CLOUD-INFORMATION",
+          "enumValues": [
+            "true",
+            "false",
+            "DDCOnly",
+            "MachineList"
+          ],
+          "key": "collect-citrix-cloud-information",
+          "kind": "enum-string",
+          "required": false
+        },
+        {
+          "confKey": "CitrixCloudConfig.CollectCitrixCloudInformationMachines",
+          "diagnosticCode": "UA-YAML-CITRIX-CLOUD-CONFIG-COLLECT-CITRIX-CLOUD-INFORMATION-MACHINES",
+          "key": "collect-citrix-cloud-information-machines",
+          "kind": "string-array",
+          "nameSeparators": ",",
+          "nonEmpty": true,
+          "required": false,
+          "shapeHint": "List each machine as its own entry, for example [DDC01, DDC02]."
+        },
+        {
+          "confKey": "CitrixCloudConfig.Platform",
+          "diagnosticCode": "UA-YAML-CITRIX-CLOUD-CONFIG-PLATFORM",
+          "enumValues": [
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "key": "platform",
+          "kind": "enum-string-or-array",
+          "required": false
+        }
+      ],
+      "inertPlaceholderEntries": true,
+      "key": "citrix-cloud-configs",
+      "kind": "object-array",
+      "platforms": [
+        "windows"
+      ],
+      "requireIf": [
+        {
+          "diagnosticCode": "UA-YAML-CITRIX-CLOUD-CONFIG-MACHINELIST-MACHINES",
+          "if": {
+            "equals": "machinelist",
+            "key": "collect-citrix-cloud-information"
+          },
+          "message": "collect-citrix-cloud-information: MachineList needs at least one machine name in collect-citrix-cloud-information-machines; without one the agent discards this Citrix Cloud configuration. Add the machine names, or choose another collect-citrix-cloud-information value.",
+          "require": [
+            "collect-citrix-cloud-information-machines"
+          ]
+        }
+      ],
+      "source": "Agent/Shared/Configuration/Yaml/"
+    },
+    {
+      "diagnosticCodePrefix": "UA-YAML-USER-HOST-TAGS",
+      "fields": [
+        {
+          "confKey": "UserHostTag.Name",
+          "diagnosticCode": "UA-YAML-USER-HOST-TAG-NAME",
+          "key": "name",
+          "kind": "string",
+          "nonEmpty": true,
+          "required": false
+        },
+        {
+          "confKey": "UserHostTag.Type",
+          "diagnosticCode": "UA-YAML-USER-HOST-TAG-TYPE",
+          "enumValues": [
+            "host",
+            "user"
+          ],
+          "key": "type",
+          "kind": "enum-string",
+          "required": false
+        },
+        {
+          "confKey": "UserHostTag.Source",
+          "diagnosticCode": "UA-YAML-USER-HOST-TAG-SOURCE",
+          "enumValues": [
+            "registry",
+            "environment",
+            "ad"
+          ],
+          "key": "source",
+          "kind": "enum-string",
+          "required": false
+        },
+        {
+          "confKey": "UserHostTag.Value",
+          "diagnosticCode": "UA-YAML-USER-HOST-TAG-VALUE",
+          "key": "value",
+          "kind": "string",
+          "nonEmpty": true,
+          "required": false
+        },
+        {
+          "confKey": "UserHostTag.Platform",
+          "diagnosticCode": "UA-YAML-USER-HOST-TAG-PLATFORM",
+          "enumValues": [
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "key": "platform",
+          "kind": "enum-string-or-array",
+          "required": false
+        }
+      ],
+      "inertPlaceholderEntries": true,
+      "key": "user-host-tags",
+      "kind": "object-array",
+      "platforms": [
+        "windows"
+      ],
+      "source": "Agent/Shared/Configuration/Yaml/"
+    },
+    {
+      "diagnosticCodePrefix": "UA-YAML-SECURITY-INVENTORY-TESTS",
+      "fields": [
+        {
+          "confKey": "SecurityInventoryTest.Name",
+          "diagnosticCode": "UA-YAML-SECURITY-INVENTORY-TEST-NAME",
+          "key": "name",
+          "kind": "string",
+          "required": false
+        },
+        {
+          "confKey": "SecurityInventoryTest.ScriptId",
+          "diagnosticCode": "UA-YAML-SECURITY-INVENTORY-TEST-SCRIPT-ID",
+          "key": "script-id",
+          "kind": "guid",
+          "required": false,
+          "uniqueAcrossEntries": true
+        },
+        {
+          "confKey": "SecurityInventoryTest.Category",
+          "diagnosticCode": "UA-YAML-SECURITY-INVENTORY-TEST-CATEGORY",
+          "key": "category",
+          "kind": "string",
+          "required": false
+        },
+        {
+          "confKey": "SecurityInventoryTest.ScriptCommandline",
+          "diagnosticCode": "UA-YAML-SECURITY-INVENTORY-TEST-SCRIPT-COMMANDLINE",
+          "key": "script-commandline",
+          "kind": "string",
+          "nonEmpty": true,
+          "required": false
+        },
+        {
+          "confKey": "SecurityInventoryTest.Interpreter",
+          "diagnosticCode": "UA-YAML-SECURITY-INVENTORY-TEST-INTERPRETER",
+          "key": "interpreter",
+          "kind": "string",
+          "required": false
+        },
+        {
+          "confKey": "SecurityInventoryTest.OutputFormat",
+          "diagnosticCode": "UA-YAML-SECURITY-INVENTORY-TEST-OUTPUT-FORMAT",
+          "enumValues": [
+            "json",
+            "kv"
+          ],
+          "key": "output-format",
+          "kind": "enum-string",
+          "required": false
+        },
+        {
+          "confKey": "SecurityInventoryTest.ScriptContext",
+          "diagnosticCode": "UA-YAML-SECURITY-INVENTORY-TEST-SCRIPT-CONTEXT",
+          "enumPlatforms": {
+            "root": [
+              "macos",
+              "linux"
+            ],
+            "session-0-as-system": [
+              "windows"
+            ],
+            "user": [
+              "macos",
+              "linux"
+            ],
+            "user-session-as-system": [
+              "windows"
+            ],
+            "user-session-as-user": [
+              "windows"
+            ]
+          },
+          "enumValues": [
+            "session-0-as-system",
+            "user-session-as-system",
+            "user-session-as-user",
+            "root",
+            "user"
+          ],
+          "key": "script-context",
+          "kind": "enum-string",
+          "required": false
+        },
+        {
+          "confKey": "SecurityInventoryTest.IntegrityLevel",
+          "diagnosticCode": "UA-YAML-SECURITY-INVENTORY-TEST-INTEGRITY-LEVEL",
+          "key": "integrity-level",
+          "kind": "string",
+          "pattern": "^(Low|Medium|High)(?:\\s*[+-]\\s*[A-Za-z]+(?:=[0-9]+)?)*$",
+          "required": false
+        },
+        {
+          "confKey": "SecurityInventoryTest.ScriptTimeout",
+          "diagnosticCode": "UA-YAML-SECURITY-INVENTORY-TEST-SCRIPT-TIMEOUT",
+          "key": "script-timeout",
+          "kind": "duration",
+          "required": false
+        },
+        {
+          "confKey": "SecurityInventoryTest.Platform",
+          "diagnosticCode": "UA-YAML-SECURITY-INVENTORY-TEST-PLATFORM",
+          "enumValues": [
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "key": "platform",
+          "kind": "enum-string-or-array",
+          "required": false
+        }
+      ],
+      "inertPlaceholderEntries": true,
+      "key": "security-inventory-tests",
+      "kind": "object-array",
+      "source": "Agent/Shared/Configuration/Yaml/",
+      "uniqueAcrossEntries": [
+        {
+          "caseInsensitive": true,
+          "diagnosticCode": "UA-YAML-SECURITY-INVENTORY-TEST-DUPLICATE-SCRIPT-ID",
+          "field": "script-id",
+          "message": "Duplicate security inventory script-id"
+        }
+      ]
+    },
+    {
+      "diagnosticCodePrefix": "UA-YAML-THREAT-DETECTION-EXPRESSIONS",
+      "fields": [
+        {
+          "confKey": "ThreatDetectionExpression.Name",
+          "diagnosticCode": "UA-YAML-THREAT-DETECTION-EXPRESSION-NAME",
+          "key": "name",
+          "kind": "string",
+          "nonEmpty": true,
+          "required": true,
+          "uniqueAcrossEntries": true
+        },
+        {
+          "confKey": "ThreatDetectionExpression.Query",
+          "diagnosticCode": "UA-YAML-THREAT-DETECTION-EXPRESSION-QUERY",
+          "key": "query",
+          "kind": "string-or-boolean",
+          "nonEmpty": true,
+          "required": true
+        },
+        {
+          "confKey": "ThreatDetectionExpression.Platform",
+          "diagnosticCode": "UA-YAML-THREAT-DETECTION-EXPRESSION-PLATFORM",
+          "enumValues": [
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "key": "platform",
+          "kind": "enum-string-or-array",
+          "required": false
+        }
+      ],
+      "key": "threat-detection-expressions",
+      "kind": "object-array",
+      "source": "Agent/Shared/Configuration/Yaml/",
+      "uniqueAcrossEntries": [
+        {
+          "caseInsensitive": true,
+          "diagnosticCode": "UA-YAML-THREAT-DETECTION-EXPRESSION-DUPLICATE-NAME",
+          "field": "name",
+          "message": "Duplicate threat-detection expression name"
+        }
+      ]
+    },
+    {
+      "diagnosticCodePrefix": "UA-YAML-THREAT-DETECTION-RULES",
+      "fields": [
+        {
+          "confKey": "ThreatDetectionRule.RuleId",
+          "diagnosticCode": "UA-YAML-THREAT-DETECTION-RULE-RULE-ID",
+          "key": "rule-id",
+          "kind": "string",
+          "nonEmpty": true,
+          "required": true
+        },
+        {
+          "confKey": "ThreatDetectionRule.RuleName",
+          "diagnosticCode": "UA-YAML-THREAT-DETECTION-RULE-RULE-NAME",
+          "key": "rule-name",
+          "kind": "string",
+          "nonEmpty": true,
+          "required": true
+        },
+        {
+          "confKey": "ThreatDetectionRule.EventType",
+          "diagnosticCode": "UA-YAML-THREAT-DETECTION-RULE-EVENT-TYPE",
+          "enumValues": [
+            "Process.Start",
+            "ProcessStart",
+            "Process.Stop",
+            "ProcessStop",
+            "Image.Load",
+            "ImageLoad",
+            "Net.Connect",
+            "NetConnect",
+            "Net.Receive",
+            "NetReceive",
+            "Net.Reconnect",
+            "NetReconnect",
+            "Net.Retransmit",
+            "NetRetransmit",
+            "Net.Send",
+            "NetSend",
+            "Net.Any",
+            "NetAny",
+            "Reg.Key.Create",
+            "Reg.Value.Write",
+            "Reg.Delete",
+            "Reg.Key.Delete",
+            "Reg.Value.Delete",
+            "Reg.Key.SecurityChange",
+            "Reg.Key.Rename",
+            "Reg.Key.SetInformation",
+            "Reg.Key.Load",
+            "Reg.Key.Unload",
+            "Reg.Key.Restore",
+            "Reg.Key.Save",
+            "Reg.Key.Replace",
+            "Reg.Any",
+            "Reg_Key_Create",
+            "Reg_Value_Write",
+            "Reg_Delete",
+            "Reg_Key_Delete",
+            "Reg_Value_Delete",
+            "Reg_Key_SecurityChange",
+            "Reg_Key_Rename",
+            "Reg_Key_SetInformation",
+            "Reg_Key_Load",
+            "Reg_Key_Unload",
+            "Reg_Key_Restore",
+            "Reg_Key_Save",
+            "Reg_Key_Replace",
+            "Reg_Any",
+            "Dns.Query",
+            "Process.CreateRemoteThread",
+            "Process.TamperingEvent",
+            "File.ChangeCreationTime",
+            "File.RawAccessRead",
+            "File.Create",
+            "File.CreateStream",
+            "File.PipeCreate",
+            "File.PipeConnected",
+            "File.Delete",
+            "File.Rename",
+            "File.Write",
+            "File.Read",
+            "File.SecurityChange",
+            "Driver.Load",
+            "DriverLoad"
+          ],
+          "key": "event-type",
+          "kind": "enum-string",
+          "required": false
+        },
+        {
+          "confKey": "ThreatDetectionRule.EventTypes",
+          "diagnosticCode": "UA-YAML-THREAT-DETECTION-RULE-EVENT-TYPES",
+          "enumValues": [
+            "Process.Start",
+            "ProcessStart",
+            "Process.Stop",
+            "ProcessStop",
+            "Image.Load",
+            "ImageLoad",
+            "Net.Connect",
+            "NetConnect",
+            "Net.Receive",
+            "NetReceive",
+            "Net.Reconnect",
+            "NetReconnect",
+            "Net.Retransmit",
+            "NetRetransmit",
+            "Net.Send",
+            "NetSend",
+            "Net.Any",
+            "NetAny",
+            "Reg.Key.Create",
+            "Reg_Key_Create",
+            "Reg.Value.Write",
+            "Reg_Value_Write",
+            "Reg.Delete",
+            "Reg_Delete",
+            "Reg.Key.Delete",
+            "Reg_Key_Delete",
+            "Reg.Value.Delete",
+            "Reg_Value_Delete",
+            "Reg.Key.SecurityChange",
+            "Reg_Key_SecurityChange",
+            "Reg.Key.Rename",
+            "Reg_Key_Rename",
+            "Reg.Key.SetInformation",
+            "Reg_Key_SetInformation",
+            "Reg.Key.Load",
+            "Reg_Key_Load",
+            "Reg.Key.Unload",
+            "Reg_Key_Unload",
+            "Reg.Key.Restore",
+            "Reg_Key_Restore",
+            "Reg.Key.Save",
+            "Reg_Key_Save",
+            "Reg.Key.Replace",
+            "Reg_Key_Replace",
+            "Reg.Any",
+            "Reg_Any",
+            "Dns.Query",
+            "Process.CreateRemoteThread",
+            "Process.TamperingEvent",
+            "File.ChangeCreationTime",
+            "File.RawAccessRead",
+            "File.Create",
+            "File.CreateStream",
+            "File.PipeCreate",
+            "File.PipeConnected",
+            "File.Delete",
+            "File.Rename",
+            "File.Write",
+            "File.Read",
+            "File.SecurityChange",
+            "Driver.Load",
+            "DriverLoad"
+          ],
+          "key": "event-types",
+          "kind": "enum-string-or-array",
+          "nonEmpty": true,
+          "rejectsEmptyList": true,
+          "required": false
+        },
+        {
+          "confKey": "ThreatDetectionRule.Hive",
+          "diagnosticCode": "UA-YAML-THREAT-DETECTION-RULE-HIVE",
+          "key": "hive",
+          "kind": "string-or-string-array",
+          "pattern": "^[A-Za-z]+(,[A-Za-z]+)*,?$|^\\*$",
+          "rejectsEmptyList": true,
+          "required": false
+        },
+        {
+          "confKey": "ThreatDetectionRule.Annotation",
+          "diagnosticCode": "UA-YAML-THREAT-DETECTION-RULE-ANNOTATION",
+          "key": "annotation",
+          "kind": "json-value",
+          "required": false
+        },
+        {
+          "confKey": "ThreatDetectionRule.RiskScore",
+          "diagnosticCode": "UA-YAML-THREAT-DETECTION-RULE-RISK-SCORE",
+          "integerRange": {
+            "maximum": 100,
+            "minimum": 0
+          },
+          "key": "risk-score",
+          "kind": "unsigned-integer",
+          "required": false
+        },
+        {
+          "confKey": "ThreatDetectionRule.Tag",
+          "diagnosticCode": "UA-YAML-THREAT-DETECTION-RULE-TAG",
+          "key": "tag",
+          "kind": "string",
+          "nonEmpty": true,
+          "required": false
+        },
+        {
+          "confKey": "ThreatDetectionRule.Query",
+          "diagnosticCode": "UA-YAML-THREAT-DETECTION-RULE-QUERY",
+          "key": "query",
+          "kind": "string-or-boolean",
+          "nonEmpty": true,
+          "required": true
+        },
+        {
+          "confKey": "ThreatDetectionRule.GenericProperties",
+          "diagnosticCode": "UA-YAML-THREAT-DETECTION-RULE-GENERIC-PROPERTIES",
+          "key": "generic-properties",
+          "kind": "string-array-or-index-map",
+          "rejectsEmptyList": true,
+          "required": false
+        },
+        {
+          "confKey": "ThreatDetectionRule.VerboseLogging",
+          "diagnosticCode": "UA-YAML-THREAT-DETECTION-RULE-VERBOSE-LOGGING",
+          "key": "verbose-logging",
+          "kind": "boolean",
+          "required": false
+        },
+        {
+          "confKey": "ThreatDetectionRule.Platform",
+          "diagnosticCode": "UA-YAML-THREAT-DETECTION-RULE-PLATFORM",
+          "enumValues": [
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "key": "platform",
+          "kind": "enum-string-or-array",
+          "required": false
+        }
+      ],
+      "key": "threat-detection-rules",
+      "kind": "object-array",
+      "source": "Agent/Shared/Configuration/Yaml/"
+    },
+    {
+      "diagnosticCodePrefix": "UA-YAML-THREAT-DETECTION-RULE-EXTENSIONS",
+      "fields": [
+        {
+          "confKey": "ThreatDetectionRuleExtension.Name",
+          "diagnosticCode": "UA-YAML-THREAT-DETECTION-RULE-EXTENSION-NAME",
+          "key": "name",
+          "kind": "string",
+          "nonEmpty": true,
+          "required": true
+        },
+        {
+          "confKey": "ThreatDetectionRuleExtension.RuleId",
+          "diagnosticCode": "UA-YAML-THREAT-DETECTION-RULE-EXTENSION-RULE-ID",
+          "key": "rule-id",
+          "kind": "string",
+          "nonEmpty": true,
+          "required": false
+        },
+        {
+          "confKey": "ThreatDetectionRuleExtension.EventType",
+          "diagnosticCode": "UA-YAML-THREAT-DETECTION-RULE-EXTENSION-EVENT-TYPE",
+          "key": "event-type",
+          "kind": "string",
+          "nonEmpty": true,
+          "required": false
+        },
+        {
+          "confKey": "ThreatDetectionRuleExtension.EventTypes",
+          "diagnosticCode": "UA-YAML-THREAT-DETECTION-RULE-EXTENSION-EVENT-TYPES",
+          "key": "event-types",
+          "kind": "string-or-string-array",
+          "maxItems": 1,
+          "nonEmpty": true,
+          "rejectsEmptyList": true,
+          "required": false
+        },
+        {
+          "confKey": "ThreatDetectionRuleExtension.Tag",
+          "diagnosticCode": "UA-YAML-THREAT-DETECTION-RULE-EXTENSION-TAG",
+          "key": "tag",
+          "kind": "string",
+          "nonEmpty": true,
+          "required": false
+        },
+        {
+          "confKey": "ThreatDetectionRuleExtension.Altitude",
+          "diagnosticCode": "UA-YAML-THREAT-DETECTION-RULE-EXTENSION-ALTITUDE",
+          "key": "altitude",
+          "kind": "number",
+          "maximum": 100.0,
+          "minimum": 0.0,
+          "required": false
+        },
+        {
+          "confKey": "ThreatDetectionRuleExtension.Query",
+          "diagnosticCode": "UA-YAML-THREAT-DETECTION-RULE-EXTENSION-QUERY",
+          "key": "query",
+          "kind": "string-or-boolean",
+          "nonEmpty": true,
+          "required": true
+        },
+        {
+          "confKey": "ThreatDetectionRuleExtension.Platform",
+          "diagnosticCode": "UA-YAML-THREAT-DETECTION-RULE-EXTENSION-PLATFORM",
+          "enumValues": [
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "key": "platform",
+          "kind": "enum-string-or-array",
+          "required": false
+        }
+      ],
+      "key": "threat-detection-rule-extensions",
+      "kind": "object-array",
+      "mutuallyExclusive": [
+        {
+          "diagnosticCode": "UA-YAML-THREAT-DETECTION-RULE-EXTENSION-SELECTOR",
+          "groups": [
+            [
+              "rule-id"
+            ],
+            [
+              "event-type"
+            ],
+            [
+              "event-types"
+            ],
+            [
+              "tag"
+            ]
+          ],
+          "message": "Use exactly one selector: rule-id, event-type, one event-types entry, or tag. The agent drops an extension that combines selector kinds, and of several event types it uses only the first."
+        }
+      ],
+      "source": "Agent/Shared/Configuration/Yaml/"
+    },
+    {
+      "diagnosticCodePrefix": "UA-YAML-EVENT-DATA-FILTERS",
+      "fields": [
+        {
+          "confKey": "EventDataFilter.Comment",
+          "diagnosticCode": "UA-YAML-EVENT-DATA-FILTER-COMMENT",
+          "key": "comment",
+          "kind": "string",
+          "required": false
+        },
+        {
+          "confKey": "EventDataFilter.Sourcetypes",
+          "diagnosticCode": "UA-YAML-EVENT-DATA-FILTER-SOURCETYPES",
+          "key": "sourcetypes",
+          "kind": "string-or-string-array",
+          "nonEmpty": true,
+          "rejectsEmptyList": true,
+          "required": true
+        },
+        {
+          "confKey": "EventDataFilter.Action",
+          "diagnosticCode": "UA-YAML-EVENT-DATA-FILTER-ACTION",
+          "enumValues": [
+            "allow",
+            "deny",
+            "clear",
+            "defer"
+          ],
+          "key": "action",
+          "kind": "enum-string",
+          "required": true
+        },
+        {
+          "confKey": "EventDataFilter.Field",
+          "diagnosticCode": "UA-YAML-EVENT-DATA-FILTER-FIELD",
+          "key": "field",
+          "kind": "string-or-string-array",
+          "nonEmpty": true,
+          "rejectsEmptyList": true,
+          "required": false
+        },
+        {
+          "confKey": "EventDataFilter.Query",
+          "description": "uAQL query (required) that selects the events the action applies to; use true to match every event of the listed sourcetypes.",
+          "diagnosticCode": "UA-YAML-EVENT-DATA-FILTER-QUERY",
+          "key": "query",
+          "kind": "string-or-boolean",
+          "nonEmpty": true,
+          "required": true
+        },
+        {
+          "confKey": "EventDataFilter.Platform",
+          "diagnosticCode": "UA-YAML-EVENT-DATA-FILTER-PLATFORM",
+          "enumValues": [
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "key": "platform",
+          "kind": "enum-string-or-array",
+          "required": false
+        }
+      ],
+      "forbidIf": [
+        {
+          "diagnosticCode": "UA-YAML-EVENT-DATA-FILTER-NONCLEAR-FIELD",
+          "forbid": [
+            "field"
+          ],
+          "if": {
+            "equals": "allow",
+            "key": "action"
+          },
+          "message": "event-data-filters field is only valid with action 'clear'"
+        },
+        {
+          "diagnosticCode": "UA-YAML-EVENT-DATA-FILTER-NONCLEAR-FIELD",
+          "forbid": [
+            "field"
+          ],
+          "if": {
+            "equals": "deny",
+            "key": "action"
+          },
+          "message": "event-data-filters field is only valid with action 'clear'"
+        },
+        {
+          "diagnosticCode": "UA-YAML-EVENT-DATA-FILTER-NONCLEAR-FIELD",
+          "forbid": [
+            "field"
+          ],
+          "if": {
+            "equals": "defer",
+            "key": "action"
+          },
+          "message": "event-data-filters field is only valid with action 'clear'"
+        }
+      ],
+      "key": "event-data-filters",
+      "kind": "object-array",
+      "requireIf": [
+        {
+          "diagnosticCode": "UA-YAML-EVENT-DATA-FILTER-CLEAR-FIELD",
+          "if": {
+            "equals": "clear",
+            "key": "action"
+          },
+          "message": "event-data-filters action 'clear' requires field",
+          "require": [
+            "field"
+          ]
+        }
+      ],
+      "source": "Agent/Shared/Configuration/Yaml/"
+    }
+  ],
+  "status": "generated-schema"
+}
